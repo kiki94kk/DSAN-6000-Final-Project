@@ -1,157 +1,113 @@
 # Business Questions and Technical Approaches
 
-> ⚠️ **IMPORTANT: This is an EXAMPLE template!**
->
-> These example questions provide a starting point, but your project should be unique:
-> - **EDA questions** may have similar themes (temporal patterns, distributions, correlations), but your specific business problem, metrics, and technical approach should reflect your chosen subreddits and analysis goals
-> - **NLP and ML questions** should be novel and tailored to your dataset - aim to find interesting problems rather than reproduce these examples verbatim
-> - Your **high-level problem statement** and how you break it down should be original and relevant to your domain
->
-> Use this template as a guide for structure, format, and level of detail expected.
+# Political Reddit — Business/Policy Research Questions
+
+Below are **10** researchable questions tailored to a politics-focused Reddit dataset (posts and comments).  
+Each item includes an analysis type, a technical approach designed for **Spark** (SQL/DataFrame/MLlib), and the expected outcome.
 
 ---
 
-**Project:** [Your Project Title]
-**Team:** [Team Member Names]
-**Dataset:** [Dataset Name and Scale]
-**High-Level Problem Statement:** [Your overarching business problem]
+## Q1. Can topic momentum predict next-week attention (for example, stock price and other social factors)?
+**Analysis Type:** NLP + Time Series + ML
+**Technical Approach:**  
+- Create weekly features per topic (keywords or LDA): counts, sentiment, domain authority.  
+- Predict next-week `post_count` or `comment_count` using Spark ML with rolling validation.  
+- Match the posts time to the stock price time series to see correlation.
+  - Time seties model choice:
+    - ARIMA
+    - Prophet --> Traditional above
+    - LSTM
+    - TCN
+    - MTCN
+    - Mamba-SSM --> Deep Learning above
+- Report feature importance and error metrics.  
+**Expected Outcome:** One-week-ahead attention forecasts for resource allocation and content planning.
 
 ---
 
-## Question 1: How do posting patterns vary across different subreddits and time periods?
-
-**Analysis Type:** EDA
-
-**Technical Approach:**
-- Extract temporal features (hour, day of week, month) from `created_utc` timestamps using Spark
-- Aggregate post counts by subreddit and time dimensions using groupBy operations
-- Calculate engagement metrics (average score, comment counts) across temporal buckets
-- Create visualizations showing peak activity times and seasonal trends per subreddit
-- Expected outcome: Identify optimal posting times and understand community activity patterns for content strategy
+## Q2. How polarized are left- and right-leaning communities?
+**Analysis Type:** NLP + Comparative Metrics  
+**Technical Approach:**  
+- Label subreddits as left vs. right using a curated list --> we need to think about how to label them efficiently.  
+- Score `body/title` with sentiment (e.g., FinBERT --> scaled from 0 to 1) and summarize external link domains.  
+- Compare sentiment means and variances; compute cross-community author overlap and Jaccard overlap of domains.  
+**Expected Outcome:** Quantified polarization across text and sources to inform moderation and messaging strategy.
 
 ---
 
-## Question 2: What topics are most discussed in technology-focused subreddits?
-
-**Analysis Type:** NLP
-
-**Technical Approach:**
-- Preprocess text data (tokenization, stop word removal, lemmatization) using Spark NLP
-- Apply Latent Dirichlet Allocation (LDA) topic modeling to post titles and body text
-- Extract top keywords and dominant topics using term frequency analysis
-- Visualize topic distributions and track topic evolution over time
-- Expected outcome: Understand trending discussions and emerging technologies to inform product development
-
----
-
-## Question 3: Can we predict which posts will receive high engagement?
-
+## Q3. How fast and how deep do low-credibility links spread?
 **Analysis Type:** ML
-
-**Technical Approach:**
-- Engineer features from post metadata (title length, time of day, author history, subreddit)
-- Extract text features using TF-IDF or word embeddings from post titles
-- Train binary classification model (Random Forest/Gradient Boosting) to predict high-score posts
-- Evaluate model using precision, recall, and F1-score with cross-validation
-- Expected outcome: Build a model to guide content creators on writing engaging posts
+**Technical Approach:**  
+- Tag posts with low-credibility domains; reconstruct threads via `link_id/parent_id`.  
+- Compute depth, time-to-50-comments, and first-hour volume; compare with high credibility controls.  
+- Estimate diffusion half-life using window functions.  
+**Expected Outcome:** Diffusion fingerprints for risky content, with actionable early-response windows.
 
 ---
 
-## Question 4: What is the relationship between post characteristics and comment activity?
-
+## Q4. Do new rules or bans reduce toxic content?
 **Analysis Type:** EDA
-
-**Technical Approach:**
-- Join submissions and comments data on post IDs using Spark SQL
-- Calculate correlation between post features (title length, score, time) and comment metrics
-- Perform statistical analysis to identify significant predictors of discussion volume
-- Create scatter plots and correlation matrices to visualize relationships
-- Expected outcome: Understand what drives community discussions and engagement depth
+**Technical Approach:**  
+- Compile policy effective dates per subreddit.  
+- Measure `toxicity` (lexicon or model) and volume before vs. after; create matched controls.  
+- Estimate differences-in-differences with robustness checks for window size and weighting.  
+**Expected Outcome:** Causal evidence on rule effectiveness and its duration to support policy iteration.
 
 ---
 
-## Question 5: How does sentiment vary across different communities?
-
-**Analysis Type:** NLP
-
-**Technical Approach:**
-- Apply sentiment analysis to comment text using pre-trained models (VADER or transformer-based)
-- Aggregate sentiment scores by subreddit and calculate distribution metrics
-- Compare sentiment patterns across communities using statistical tests
-- Visualize sentiment distributions and identify communities with extreme sentiment patterns
-- Expected outcome: Understand community culture and toxicity levels for moderation strategies
+## Q5. What posting times yield the strongest engagement?
+**Analysis Type:** EDA + Scheduling  
+**Technical Approach:**  
+- Extract hour, day of week, and month from `created_utc`.  
+- `groupBy(subreddit, hour, dow)` to compute `avg_score` and `avg_num_comments`; produce heatmaps.  
+- Rank top-K time slots per subreddit.  
+**Expected Outcome:** Practical posting calendars per community to maximize reach and interaction.
 
 ---
 
-## Question 6: Can we identify bot accounts based on posting behavior?
-
-**Analysis Type:** ML
-
-**Technical Approach:**
-- Extract user-level features (posting frequency, time patterns, text similarity, account age)
-- Calculate behavioral metrics (response times, post diversity, engagement patterns)
-- Train anomaly detection or classification model to identify suspicious accounts
-- Validate results by examining flagged accounts and their posting patterns
-- Expected outcome: Develop system to detect automated accounts for platform integrity
+## Q6. How do activity levels change around major political events?
+**Analysis Type:** EDA + Event Study  
+**Technical Approach:**  
+- Build event windows using `created_utc` (e.g., T−7 … T+7 days).  
+- Aggregate `post_count`, `comment_count`, `avg_score` by `subreddit` and relative day.  
+- Compare pre vs. post means and compute lift with bootstrapped CIs; visualize time profiles.  
+**Expected Outcome:** Identify the most event-sensitive subreddits and peak lags to guide monitoring and content timing.
 
 ---
 
-## Question 7: What factors influence upvote/downvote ratios?
+## Q7. Are there coordinated or bot-like accounts?
+**Analysis Type:** ML + Anomaly detection  
+**Technical Approach:**  
+- For each author compute entropy of subreddit mix, burstiness, repeated-link rate, and crosspost synchronization.  
+- Use Isolation Forest or LOF to flag anomalies; validate links to low-credibility domains.  
+**Expected Outcome:** Ranked list of suspicious accounts with interpretable features for trust and safety review.
 
+---
+
+## Q8. What is the immediate sentiment impact of major policy releases?
+**Analysis Type:** EDA + NLP
+**Technical Approach:**  
+- Build minute/hour bins around release times; aggregate comment sentiment and volume in political subreddits.  
+- Compare to same-time-of-day baselines; estimate abnormal sentiment and abnormal volume.  
+**Expected Outcome:** Shock magnitude and decay curves by policy type and party to inform communications response.
+
+---
+
+## Q9. Which subreddits pose higher brand-safety risk?
 **Analysis Type:** EDA
-
-**Technical Approach:**
-- Analyze score distributions across different post types and subreddits
-- Calculate statistical measures of controversy and polarization
-- Examine relationship between content characteristics and vote patterns using regression
-- Create visualizations comparing vote distributions across categories
-- Expected outcome: Understand what content resonates with different audiences
+**Technical Approach:**  
+- Define a composite index from `toxicity`, low-credibility share, sensitive-term density, and enforcement history.  
+- Compute rolling scores per subreddit and visualize trends.  
+**Expected Outcome:** A ranked risk list and thresholds for ad allow/avoid decisions and partner guidance.
 
 ---
 
-## Question 8: Can we detect emerging trends before they go viral?
-
-**Analysis Type:** NLP + ML
-
-**Technical Approach:**
-- Track keyword frequency changes over rolling time windows using Spark streaming concepts
-- Calculate velocity metrics for topic growth using time-series analysis
-- Apply change point detection algorithms to identify sudden topic surges
-- Build early warning system using threshold-based alerts on trend metrics
-- Expected outcome: Create system to identify trending topics for early content strategy
+## Q10. Does sentiment on reddit effectly reflect the business VIX Score?
+**Analysis Type:** ML + Time series
+**Technical Approach:**  
+- Use FinBERT to compute daily sentiment scores from posts and comments in political subreddits.
+- Align daily sentiment scores with daily VIX scores.
+- Conduct correlation analysis and build regression models to assess predictive power.
+**Expected Outcome:** Evidence of post-policy migration patterns and identification of “landing” communities.
 
 ---
-
-## Question 9: What is the lifecycle of viral posts?
-
-**Analysis Type:** EDA
-
-**Technical Approach:**
-- Track engagement metrics (score, comments) over time for high-performing posts
-- Calculate growth curves and time-to-peak metrics using temporal analysis
-- Compare viral post characteristics to typical posts using statistical tests
-- Visualize engagement trajectories and identify common patterns
-- Expected outcome: Understand virality mechanics for content optimization
-
----
-
-## Question 10: Can we predict user churn or sustained engagement?
-
-**Analysis Type:** ML
-
-**Technical Approach:**
-- Define engagement metrics and churn criteria from user posting history
-- Engineer temporal features (posting frequency trends, engagement decline)
-- Train survival analysis or classification model to predict user retention
-- Use feature importance to identify key drivers of continued engagement
-- Expected outcome: Develop retention strategies by understanding disengagement signals
-
----
-
-## Summary
-
-**EDA Questions:** 1, 4, 7, 9 (4 questions)
-**NLP Questions:** 2, 5, 8 (3 questions)
-**ML Questions:** 3, 6, 10 (3 questions)
-
-These questions span multiple analysis techniques and provide comprehensive insights into community behavior, content strategy, and platform health. Each question requires big data processing techniques to analyze hundreds of millions of rows efficiently.
