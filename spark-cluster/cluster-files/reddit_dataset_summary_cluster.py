@@ -6,7 +6,7 @@ from pyspark.sql import functions as F
 
 
 def main(net_id: str):
-    # Create SparkSession; master 会由 spark-submit 传入
+    # Create SparkSession;
     spark = (
         SparkSession.builder
         .appName("RedditDatasetSummary")
