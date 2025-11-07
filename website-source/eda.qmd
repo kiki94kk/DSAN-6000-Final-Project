@@ -1,118 +1,353 @@
 ---
 title: "Exploratory Data Analysis"
-subtitle: "Statistical Analysis and Temporal Patterns"
+subtitle: "Political Reddit Dataset - Statistical Analysis and Temporal Patterns"
 ---
-
-::: {.callout-important}
-## Milestone 1 Deliverable
-This page is populated during **Milestone 1 (Week 3)** with EDA findings.
-:::
 
 ## Overview
 
-This page presents exploratory data analysis of our Reddit dataset, addressing [3-4] EDA business questions through statistical analysis, temporal patterns, and visualizations.
+This exploratory data analysis examines 29.18 million Reddit posts and comments from 44 political subreddits spanning June 2023 to July 2024. Our analysis addresses three key business questions through statistical analysis, temporal pattern recognition, and correlation studies to understand engagement dynamics in political online communities.
 
-## Data Overview
+## Dataset Summary
 
-### Dataset Summary
+### Scale and Scope
 
-```{python}
-#| echo: false
-#| eval: false
-# Example: Load and display dataset summary
-import pandas as pd
+Our filtered dataset contains substantial political discourse data suitable for big data analysis:
 
-# Load summary statistics
-df_summary = pd.read_csv('../data/csv/dataset_summary.csv')
-print(df_summary.to_markdown(index=False))
-```
+| Data Type   | Total Rows | Size (GB) | Date Range Start | Date Range End |
+|-------------|------------|-----------|------------------|----------------|
+| Comments    | 28,174,686 | 15.20     | 2023-06-01      | 2024-07-31     |
+| Submissions | 1,000,805  | 0.87      | 2023-06-01      | 2024-07-31     |
 
-**Key Statistics:**
+**Key Characteristics:**
 
-- Total Comments: [Number]
-- Total Submissions: [Number]
-- Date Range: [Start] to [End]
-- Number of Subreddits: [Number]
+- Comments represent 96.6% of the dataset, which aligns with expected patterns where responses outnumber original posts
+- Zero null values in critical fields (text, author), indicating excellent data quality
+- Covers 44 political subreddits including major communities like r/politics (11.7M rows), r/Conservative (2.3M rows), and r/ukraine (1.2M rows)
+- Total dataset size: 16.07 GB on disk
+- Time span: 14 months of continuous political discussion data
 
-## Business Question 1: [Your EDA Question]
+![Data Quality Overview](../data/plots/eda_quality.png)
 
-**Question:** [Full question text]
+### Data Quality Assessment
 
-### Analysis Approach
+| Data Type   | Total Rows | Null Text | Null Author | Date Start | Date End   |
+|-------------|------------|-----------|-------------|------------|------------|
+| Comments    | 28,174,686 | 0         | 0           | 2023-06-01 | 2024-07-31 |
+| Submissions | 1,000,805  | 0         | 0           | 2023-06-01 | 2024-07-31 |
 
-[Brief description of methodology]
+The completeness metrics demonstrate high-quality data with zero nulls in essential fields, providing a solid foundation for downstream natural language processing and machine learning tasks. This clean data structure eliminates the need for extensive imputation and allows us to focus on analytical rigor rather than data preprocessing.
 
-### Findings
+---
 
-[Placeholder for visualization]
+## Business Question 1: What posting times yield the strongest engagement?
 
-```{python}
-#| echo: false
-#| eval: false
-# Example: Display plot
-from IPython.display import Image
-Image('../data/plots/eda_question1_plot.png')
-```
-
-**Key Insights:**
-
-- [Insight 1]
-- [Insight 2]
-- [Insight 3]
-
-## Business Question 2: [Your EDA Question]
-
-**Question:** [Full question text]
+**Question:** At what times of day do political discussions on Reddit receive the highest activity levels, and how can these temporal patterns inform content strategy and resource allocation?
 
 ### Analysis Approach
 
-[Brief description of methodology]
+We extracted temporal features from Unix timestamps and aggregated activity by hour of day (UTC) across the entire 14-month dataset. This approach allows us to identify peak engagement windows while controlling for seasonal and event-driven variations through large-scale aggregation. Using Spark's distributed computing capabilities, we processed all 29.18 million records to compute hourly statistics.
 
 ### Findings
 
-[Placeholder for visualization]
+![Hourly Engagement Patterns](../data/plots/eda_hourly_patterns.png)
 
-**Key Insights:**
+**Peak Activity Windows (UTC):**
 
-- [Insight 1]
-- [Insight 2]
-- [Insight 3]
+| Hour (UTC) | Comments  | Submissions | Total     |
+|------------|-----------|-------------|-----------|
+| 04:00      | 936,507   | 30,139      | 966,646   |
+| 12:00      | 1,006,749 | 41,349      | 1,048,098 |
+| 18:00      | 1,640,552 | 56,101      | 1,696,653 |
+| 00:00      | 1,356,021 | 42,442      | 1,398,463 |
 
-## Temporal Analysis
+**Temporal Pattern Analysis:**
 
-### Posting Patterns Over Time
+- **Highest activity:** 18:00 UTC with approximately 1.70 million posts and comments
+- **Lowest activity:** 04:00 UTC with approximately 0.97 million posts and comments
+- **Peak-to-trough ratio:** 1.76x, indicating substantial diurnal variation
+- **Activity curve:** Steady rise from 06:00 through 18:00, followed by gradual decline through 04:00
 
-[Description of temporal patterns discovered]
+The hourly activity pattern reveals a clear diurnal cycle consistent with US time zones. The trough at 04:00 UTC (midnight US Eastern, 21:00 US Pacific) represents the overnight period, while the peak at 18:00 UTC (14:00 Eastern, 11:00 Pacific) captures afternoon engagement as users check Reddit during work breaks and early evening hours.
 
-### Peak Activity Analysis
+### Business Insights
 
-**Hourly Patterns:**
+**Content Strategy:**
+- Optimal posting window: 16:00-19:00 UTC for maximum immediate visibility
+- Critical mass threshold: Activity exceeds 1.5M rows/hour during 13:00-22:00 UTC
+- Off-peak opportunities: Lower competition during 04:00-08:00 UTC may benefit niche content
 
-- Peak hours: [Hours]
-- Lowest activity: [Hours]
+**Resource Allocation:**
+- Moderation staffing should scale with the 1.76x peak-to-trough ratio
+- Infrastructure capacity planning: Prepare for 75% higher load during peak hours
+- API rate limiting: Adjust quotas based on this predictable diurnal pattern
 
-**Weekly Patterns:**
+**Geographic Interpretation:**
+The peak alignment with US afternoon/evening hours confirms a US-centric user base, which has implications for global expansion strategies and localization efforts.
 
-- Most active days: [Days]
-- Least active days: [Days]
+---
+
+## Business Question 2: How do activity levels change around major political events?
+
+**Question:** Can we identify spikes in Reddit political discussion volume correlated with major political events, and what magnitude of event-driven engagement should content platforms expect?
+
+### Analysis Approach
+
+We aggregated comments and submissions by month to identify baseline activity patterns and anomalous periods. Cross-referencing volume spikes with known political events allows us to quantify event-driven engagement. This time-series approach uses 13 months of baseline data to establish normal variation, making the July 2024 spike statistically significant.
+
+### Findings
+
+![Monthly Activity Trends](../data/plots/eda_temporal_patterns.png)
+
+**Baseline Activity (June 2023 - June 2024):** 1.7M - 2.2M rows per month
+
+**Anomalous Spike:** July 2024 recorded 3.6 million rows, representing a 70-110% increase over typical months and exceeding the previous maximum by approximately 1.4 million rows.
+
+### Event Correlation Analysis
+
+July 2024's extraordinary spike aligns with multiple high-salience US political events occurring in rapid succession:
+
+1. **June 27, 2024:** First Biden-Trump presidential debate (spillover effects into July)
+2. **July 13, 2024:** Assassination attempt on Donald Trump at Pennsylvania rally
+3. **July 15-18, 2024:** Republican National Convention in Milwaukee
+4. **July 21, 2024:** President Biden announces withdrawal from 2024 presidential race
+
+This concentration of major political developments created a sustained period of heightened engagement, rather than a single-day spike. The data suggests cumulative effects where each event maintained elevated activity levels while subsequent events added additional engagement.
+
+### Statistical Context
+
+| Period          | Avg Monthly Rows | Std Deviation | July 2024 | Z-Score |
+|-----------------|------------------|---------------|-----------|---------|
+| Baseline        | 1,945,000        | 215,000       | 3,574,298 | 7.58    |
+
+A z-score of 7.58 indicates July 2024's activity is a highly significant outlier, falling well outside normal variation. This statistical magnitude confirms the exceptional nature of the event cluster rather than random fluctuation.
+
+### Business Insights
+
+**Event-Driven Engagement:**
+- Major political events can double baseline engagement levels
+- Clustered events produce sustained elevation rather than brief spikes
+- Event impact persists beyond the immediate news cycle (spillover effects)
+
+**Platform Operations:**
+- Scalability requirement: Infrastructure must handle 2x baseline capacity during major political periods
+- Moderation surge capacity: Staff augmentation needed for 70-110% activity increases
+- Storage planning: High-activity months consume 1.5GB additional storage
+
+**Content Strategy:**
+- Monitor political calendars for predictable events (conventions, debates, elections)
+- Prepare rapid-response content strategies for breaking political news
+- Allocate advertising budgets to capitalize on elevated engagement windows
+
+**Data Science Applications:**
+- Event windows provide rich datasets for opinion shift analysis
+- Sentiment tracking during events reveals real-time public reaction
+- Event-driven data can train models for early spike detection
+
+---
+
+## Business Question 3: How do engagement patterns differ across political subreddits?
+
+**Question:** What relationships exist between subreddit size, activity levels, and content quality metrics, and what do these patterns reveal about engagement dynamics in political communities?
+
+### Analysis Approach
+
+We calculated per-subreddit statistics including total activity, average scores, comment-to-submission ratios, and cross-metric correlations. Analyzing these relationships reveals whether engagement quality scales with community size and identifies architectural patterns for machine learning feature engineering.
+
+### Findings
+
+#### Top Subreddits by Activity
+
+![Subreddit Statistics](../data/plots/eda_subreddit_stats.png)
+
+**Most Active Communities:**
+
+| Subreddit              | Total Rows | Comments   | Submissions | Avg Comment Score | Avg Submission Score |
+|------------------------|------------|------------|-------------|-------------------|----------------------|
+| politics               | 11,682,329 | 11,541,659 | 140,670     | 10.78             | 490.97               |
+| Conservative           | 2,274,122  | 2,160,974  | 113,148     | 7.35              | 50.32                |
+| UkraineWarVideoReport  | 2,071,257  | 2,024,163  | 47,094      | 7.30              | 352.19               |
+| PoliticalHumor         | 1,530,539  | 1,478,313  | 52,226      | 8.64              | 381.85               |
+| IsraelPalestine        | 1,497,920  | 1,474,763  | 23,157      | 1.80              | 7.83                 |
+
+**Concentration Analysis:**
+- r/politics accounts for 40% of total dataset activity
+- Top 5 subreddits represent 65% of all rows
+- Long tail: 39 subreddits share remaining 35% of activity
+
+#### Cross-Metric Correlation Analysis
+
+![Correlation Heatmap](../data/plots/eda_correlations_heatmap.png)
+
+**Volume Metric Correlations (High):**
+
+- num_comments and total_rows: r = 1.00 (by construction)
+- num_comments and num_submissions: r = 0.78
+- num_submissions and avg_submission_score: r = 0.72
+
+These strong correlations indicate that larger subreddits produce proportionally more submissions and that those submissions receive higher average scores. This suggests a positive feedback loop where popular subreddits attract both more content and more engaged voters.
+
+**Quality Metric Correlations (Moderate to Weak):**
+
+- avg_comment_score and num_comments: r = 0.38
+- avg_comment_score and num_submissions: r = 0.51
+- avg_comment_score and avg_submission_score: r = 0.57
+
+Comment scoring shows weaker correlation with volume metrics, suggesting that individual comment quality is less predictable from subreddit size alone. This independence implies that comment engagement depends more on content quality and timing than on community scale.
+
+### Statistical Interpretation
+
+**Multicollinearity Warning:**
+The strong correlations among volume features (num_comments, num_submissions, total_rows) indicate severe multicollinearity. Machine learning models using these features should employ:
+- Principal Component Analysis (PCA) for dimensionality reduction
+- Ridge or Lasso regularization to handle collinear predictors
+- Variance Inflation Factor (VIF) analysis before model training
+
+**Heterogeneous Scoring Dynamics:**
+The divergence between submission scores (correlated with size) and comment scores (weakly correlated) suggests different voting behaviors:
+- Submissions benefit from front-page exposure and cross-subreddit visibility
+- Comments compete within threads where visibility is more constrained
+- High-traffic subreddits amplify submission visibility but not individual comment visibility
+
+### Business Insights
+
+**Platform Strategy:**
+- Concentration risk: 40% dependence on r/politics creates vulnerability to moderation changes or policy shifts
+- Growth opportunities: Long-tail subreddits may benefit from targeted community development
+- Cross-promotion: High-scoring submissions in large subreddits drive cross-subreddit traffic
+
+**Content Quality:**
+- Larger communities produce higher-quality submissions (by average score)
+- Comment quality is more uniform across subreddit sizes
+- Quality prediction models should use different feature sets for submissions vs. comments
+
+**Machine Learning Implications:**
+- Separate models needed for comment score prediction vs. submission score prediction
+- Subreddit size is a strong predictor for submission engagement but weak for comment engagement
+- Feature engineering should account for within-thread position and timing for comment models
+
+---
+
+## Additional Analysis: Content Scoring Distribution
+
+### Score Distribution Patterns
+
+![Score Distribution](../data/plots/eda_score_distribution.png)
+
+The score distribution reveals highly right-skewed patterns characteristic of social media engagement:
+
+**Comments:**
+- Modal score: 1-2 (majority of comments receive minimal engagement)
+- Median score: Approximately 3-4
+- Long right tail: Small fraction of comments exceed 20 points
+- Maximum observed: 31,000+ points (extreme outlier)
+
+**Submissions:**
+- Modal score: 1-5 (similar low-engagement mode)
+- Thicker right tail: Higher proportion of submissions exceed 50 points
+- Greater variability: Submissions show more spread in mid-range scores
+- Maximum observed: 89,000+ points
+
+**Statistical Implications:**
+
+The extreme skewness (most content near zero, few items with very high scores) violates normality assumptions for standard regression. Modeling approaches should consider:
+- Log-transformation of score variables
+- Zero-inflated models for low-score predictions
+- Quantile regression for understanding score distributions rather than means
+- Classification of score ranges rather than continuous score prediction
+
+### Top Content Analysis
+
+![Top Comments by Score](../data/plots/eda_top_comments_by_score.png)
+
+**Top Comment Characteristics:**
+- Highest score: 31,000+ (exceptional viral comment)
+- Rapid decay: Rank 2 drops to approximately 22,000 points
+- Exponential-like decline: Score decreases smoothly with rank
+- Rank 50 threshold: Approximately 14,000 points
+
+![Top Submissions by Score](../data/plots/eda_top_submissions_by_score.png)
+
+**Top Submission Characteristics:**
+- Highest score: 89,000+ (nearly 3x highest comment)
+- Broader plateau: Top 10 submissions all exceed 60,000 points
+- Slower decay: More sustained high scores across top ranks
+- Rank 50 threshold: Approximately 40,000 points (higher than top comments)
+
+### Comparative Insights
+
+**Submissions outperform comments at the top:**
+- 2.9x higher maximum score (89k vs 31k)
+- Broader high-score plateau suggests different visibility dynamics
+- Front-page exposure amplifies submission scores beyond individual thread visibility
+
+**Virality mechanisms differ:**
+- Comments compete within threads (limited audience)
+- Submissions compete across entire subreddit and r/all (broad audience)
+- Cross-subreddit promotion predominantly benefits submissions
+
+---
 
 ## Summary
 
 ### Answers to EDA Business Questions
 
-1. **[Question 1]**: [Concise answer]
-2. **[Question 2]**: [Concise answer]
-3. **[Question 3]**: [Concise answer]
+**Q1: Posting Times and Engagement**
 
-### Key Takeaways
+Peak engagement occurs during 16:00-19:00 UTC (US afternoon/evening hours), with 1.76x higher activity than the overnight trough at 04:00 UTC. This diurnal pattern reflects US-centric user behavior and provides clear guidance for content scheduling. Optimal posting time for maximum visibility is 16:00-19:00 UTC, with secondary peak window at 20:00-01:00 UTC.
 
-- [Major finding 1]
-- [Major finding 2]
-- [Major finding 3]
+**Q2: Event-Driven Activity Changes**
+
+Major political events can double baseline activity levels, as demonstrated by July 2024's 3.6 million rows versus the typical 1.7-2.2 million. The 70-110% increase resulted from a cluster of high-salience events: presidential debate, assassination attempt, Republican National Convention, and Biden's withdrawal from the race. Platforms should prepare infrastructure for 2x capacity during major political periods and allocate surge moderation resources accordingly.
+
+**Q3: Subreddit Engagement Patterns**
+
+Volume metrics (comments, submissions, total rows) are highly correlated (r=0.78-1.00), while comment scores show weaker correlations with volume (r=0.38). This divergence indicates that submission quality scales with subreddit size, but comment quality is more independent. Machine learning models should address multicollinearity in volume features and use separate architectures for predicting submission vs. comment engagement.
+
+### Key Takeaways for Downstream Analysis
+
+**Temporal Patterns:**
+- Diurnal cycle provides natural feature for time-of-day segmentation
+- July 2024 event cluster offers rich dataset for opinion shift analysis
+- Hourly patterns enable optimal sampling strategies for labeled data collection
+
+**Data Quality:**
+- Zero nulls in critical fields eliminates imputation requirements
+- 29.18M rows provide sufficient volume for training large-scale models
+- 14-month span enables seasonal adjustment and trend analysis
+
+**Feature Engineering Guidance:**
+- Log-transform score variables to address extreme skewness
+- Create subreddit-size categorical features to capture scale effects
+- Incorporate time-of-day and event proximity as temporal features
+- Consider within-thread position for comment modeling
+
+**Platform Architecture:**
+- r/politics concentration (40% of data) requires monitoring for single-point dependency
+- Correlation structure suggests dimension reduction before multivariate modeling
+- Different engagement mechanisms for comments vs. submissions warrant separate pipelines
+
+### Implications for Next Milestones
+
+**NLP Analysis (Milestone 2):**
+- Focus sentiment analysis on 16:00-19:00 UTC peak hours for representative sampling
+- Use July 2024 event window for event-driven sentiment shift detection
+- Stratify topic modeling by subreddit size to avoid r/politics dominance
+
+**Machine Learning (Milestone 3):**
+- Address volume feature multicollinearity through regularization or PCA
+- Train separate models for comment score vs. submission score prediction
+- Use log-transformed scores as target variables to handle skewness
+- Incorporate temporal features (hour, day, event proximity) for improved predictions
+
+**Data Strategy:**
+- Monitor ongoing activity to detect future event-driven spikes
+- Sample high-engagement content (18:00 UTC) for quality annotation
+- Use top-scoring content as positive examples for engagement prediction models
 
 ---
 
 ::: {.callout-tip}
 ## Code and Data
-All EDA code is available in `code/eda/` directory. Results are saved in `data/csv/` and visualizations in `data/plots/`.
+
+All EDA code is available in the `code/eda/` directory with modular scripts for each analysis component. Statistical results are saved in `data/csv/` and all visualizations are stored in `data/plots/` at 300 DPI for publication quality. The analysis leverages Apache Spark for distributed processing of the 29.18M row dataset.
 :::

@@ -38,7 +38,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-aab37fff69bc8184003ffd2db61e847e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6bd9cfa162949bde0a231f530c97869d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -125,29 +125,43 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
-  <li><a href="#data-overview" id="toc-data-overview" class="nav-link" data-scroll-target="#data-overview">Data Overview</a>
+  <li><a href="#dataset-summary" id="toc-dataset-summary" class="nav-link" data-scroll-target="#dataset-summary">Dataset Summary</a>
   <ul class="collapse">
-  <li><a href="#dataset-summary" id="toc-dataset-summary" class="nav-link" data-scroll-target="#dataset-summary">Dataset Summary</a></li>
+  <li><a href="#scale-and-scope" id="toc-scale-and-scope" class="nav-link" data-scroll-target="#scale-and-scope">Scale and Scope</a></li>
+  <li><a href="#data-quality-assessment" id="toc-data-quality-assessment" class="nav-link" data-scroll-target="#data-quality-assessment">Data Quality Assessment</a></li>
   </ul></li>
-  <li><a href="#business-question-1-your-eda-question" id="toc-business-question-1-your-eda-question" class="nav-link" data-scroll-target="#business-question-1-your-eda-question">Business Question 1: [Your EDA Question]</a>
+  <li><a href="#business-question-1-what-posting-times-yield-the-strongest-engagement" id="toc-business-question-1-what-posting-times-yield-the-strongest-engagement" class="nav-link" data-scroll-target="#business-question-1-what-posting-times-yield-the-strongest-engagement">Business Question 1: What posting times yield the strongest engagement?</a>
   <ul class="collapse">
   <li><a href="#analysis-approach" id="toc-analysis-approach" class="nav-link" data-scroll-target="#analysis-approach">Analysis Approach</a></li>
   <li><a href="#findings" id="toc-findings" class="nav-link" data-scroll-target="#findings">Findings</a></li>
+  <li><a href="#business-insights" id="toc-business-insights" class="nav-link" data-scroll-target="#business-insights">Business Insights</a></li>
   </ul></li>
-  <li><a href="#business-question-2-your-eda-question" id="toc-business-question-2-your-eda-question" class="nav-link" data-scroll-target="#business-question-2-your-eda-question">Business Question 2: [Your EDA Question]</a>
+  <li><a href="#business-question-2-how-do-activity-levels-change-around-major-political-events" id="toc-business-question-2-how-do-activity-levels-change-around-major-political-events" class="nav-link" data-scroll-target="#business-question-2-how-do-activity-levels-change-around-major-political-events">Business Question 2: How do activity levels change around major political events?</a>
   <ul class="collapse">
   <li><a href="#analysis-approach-1" id="toc-analysis-approach-1" class="nav-link" data-scroll-target="#analysis-approach-1">Analysis Approach</a></li>
   <li><a href="#findings-1" id="toc-findings-1" class="nav-link" data-scroll-target="#findings-1">Findings</a></li>
+  <li><a href="#event-correlation-analysis" id="toc-event-correlation-analysis" class="nav-link" data-scroll-target="#event-correlation-analysis">Event Correlation Analysis</a></li>
+  <li><a href="#statistical-context" id="toc-statistical-context" class="nav-link" data-scroll-target="#statistical-context">Statistical Context</a></li>
+  <li><a href="#business-insights-1" id="toc-business-insights-1" class="nav-link" data-scroll-target="#business-insights-1">Business Insights</a></li>
   </ul></li>
-  <li><a href="#temporal-analysis" id="toc-temporal-analysis" class="nav-link" data-scroll-target="#temporal-analysis">Temporal Analysis</a>
+  <li><a href="#business-question-3-how-do-engagement-patterns-differ-across-political-subreddits" id="toc-business-question-3-how-do-engagement-patterns-differ-across-political-subreddits" class="nav-link" data-scroll-target="#business-question-3-how-do-engagement-patterns-differ-across-political-subreddits">Business Question 3: How do engagement patterns differ across political subreddits?</a>
   <ul class="collapse">
-  <li><a href="#posting-patterns-over-time" id="toc-posting-patterns-over-time" class="nav-link" data-scroll-target="#posting-patterns-over-time">Posting Patterns Over Time</a></li>
-  <li><a href="#peak-activity-analysis" id="toc-peak-activity-analysis" class="nav-link" data-scroll-target="#peak-activity-analysis">Peak Activity Analysis</a></li>
+  <li><a href="#analysis-approach-2" id="toc-analysis-approach-2" class="nav-link" data-scroll-target="#analysis-approach-2">Analysis Approach</a></li>
+  <li><a href="#findings-2" id="toc-findings-2" class="nav-link" data-scroll-target="#findings-2">Findings</a></li>
+  <li><a href="#statistical-interpretation" id="toc-statistical-interpretation" class="nav-link" data-scroll-target="#statistical-interpretation">Statistical Interpretation</a></li>
+  <li><a href="#business-insights-2" id="toc-business-insights-2" class="nav-link" data-scroll-target="#business-insights-2">Business Insights</a></li>
+  </ul></li>
+  <li><a href="#additional-analysis-content-scoring-distribution" id="toc-additional-analysis-content-scoring-distribution" class="nav-link" data-scroll-target="#additional-analysis-content-scoring-distribution">Additional Analysis: Content Scoring Distribution</a>
+  <ul class="collapse">
+  <li><a href="#score-distribution-patterns" id="toc-score-distribution-patterns" class="nav-link" data-scroll-target="#score-distribution-patterns">Score Distribution Patterns</a></li>
+  <li><a href="#top-content-analysis" id="toc-top-content-analysis" class="nav-link" data-scroll-target="#top-content-analysis">Top Content Analysis</a></li>
+  <li><a href="#comparative-insights" id="toc-comparative-insights" class="nav-link" data-scroll-target="#comparative-insights">Comparative Insights</a></li>
   </ul></li>
   <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a>
   <ul class="collapse">
   <li><a href="#answers-to-eda-business-questions" id="toc-answers-to-eda-business-questions" class="nav-link" data-scroll-target="#answers-to-eda-business-questions">Answers to EDA Business Questions</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">Key Takeaways</a></li>
+  <li><a href="#key-takeaways-for-downstream-analysis" id="toc-key-takeaways-for-downstream-analysis" class="nav-link" data-scroll-target="#key-takeaways-for-downstream-analysis">Key Takeaways for Downstream Analysis</a></li>
+  <li><a href="#implications-for-next-milestones" id="toc-implications-for-next-milestones" class="nav-link" data-scroll-target="#implications-for-next-milestones">Implications for Next Milestones</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -158,7 +172,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Exploratory Data Analysis</h1>
-<p class="subtitle lead">Statistical Analysis and Temporal Patterns</p>
+<p class="subtitle lead">Political Reddit Dataset - Statistical Analysis and Temporal Patterns</p>
 </div>
 
 
@@ -175,109 +189,428 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Milestone 1 Deliverable
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>This page is populated during <strong>Milestone 1 (Week 3)</strong> with EDA findings.</p>
-</div>
-</div>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>This page presents exploratory data analysis of our Reddit dataset, addressing [3-4] EDA business questions through statistical analysis, temporal patterns, and visualizations.</p>
+<p>This exploratory data analysis examines 29.18 million Reddit posts and comments from 44 political subreddits spanning June 2023 to July 2024. Our analysis addresses three key business questions through statistical analysis, temporal pattern recognition, and correlation studies to understand engagement dynamics in political online communities.</p>
 </section>
-<section id="data-overview" class="level2">
-<h2 class="anchored" data-anchor-id="data-overview">Data Overview</h2>
-<section id="dataset-summary" class="level3">
-<h3 class="anchored" data-anchor-id="dataset-summary">Dataset Summary</h3>
-<p><strong>Key Statistics:</strong></p>
+<section id="dataset-summary" class="level2">
+<h2 class="anchored" data-anchor-id="dataset-summary">Dataset Summary</h2>
+<section id="scale-and-scope" class="level3">
+<h3 class="anchored" data-anchor-id="scale-and-scope">Scale and Scope</h3>
+<p>Our filtered dataset contains substantial political discourse data suitable for big data analysis:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 17%">
+<col style="width: 15%">
+<col style="width: 25%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data Type</th>
+<th>Total Rows</th>
+<th>Size (GB)</th>
+<th>Date Range Start</th>
+<th>Date Range End</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Comments</td>
+<td>28,174,686</td>
+<td>15.20</td>
+<td>2023-06-01</td>
+<td>2024-07-31</td>
+</tr>
+<tr class="even">
+<td>Submissions</td>
+<td>1,000,805</td>
+<td>0.87</td>
+<td>2023-06-01</td>
+<td>2024-07-31</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Characteristics:</strong></p>
 <ul>
-<li>Total Comments: [Number]</li>
-<li>Total Submissions: [Number]</li>
-<li>Date Range: [Start] to [End]</li>
-<li>Number of Subreddits: [Number]</li>
+<li>Comments represent 96.6% of the dataset, which aligns with expected patterns where responses outnumber original posts</li>
+<li>Zero null values in critical fields (text, author), indicating excellent data quality</li>
+<li>Covers 44 political subreddits including major communities like r/politics (11.7M rows), r/Conservative (2.3M rows), and r/ukraine (1.2M rows)</li>
+<li>Total dataset size: 16.07 GB on disk</li>
+<li>Time span: 14 months of continuous political discussion data</li>
 </ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../data/plots/eda_quality.png" class="img-fluid figure-img"></p>
+<figcaption>Data Quality Overview</figcaption>
+</figure>
+</div>
+</section>
+<section id="data-quality-assessment" class="level3">
+<h3 class="anchored" data-anchor-id="data-quality-assessment">Data Quality Assessment</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 16%">
+<col style="width: 15%">
+<col style="width: 17%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data Type</th>
+<th>Total Rows</th>
+<th>Null Text</th>
+<th>Null Author</th>
+<th>Date Start</th>
+<th>Date End</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Comments</td>
+<td>28,174,686</td>
+<td>0</td>
+<td>0</td>
+<td>2023-06-01</td>
+<td>2024-07-31</td>
+</tr>
+<tr class="even">
+<td>Submissions</td>
+<td>1,000,805</td>
+<td>0</td>
+<td>0</td>
+<td>2023-06-01</td>
+<td>2024-07-31</td>
+</tr>
+</tbody>
+</table>
+<p>The completeness metrics demonstrate high-quality data with zero nulls in essential fields, providing a solid foundation for downstream natural language processing and machine learning tasks. This clean data structure eliminates the need for extensive imputation and allows us to focus on analytical rigor rather than data preprocessing.</p>
+<hr>
 </section>
 </section>
-<section id="business-question-1-your-eda-question" class="level2">
-<h2 class="anchored" data-anchor-id="business-question-1-your-eda-question">Business Question 1: [Your EDA Question]</h2>
-<p><strong>Question:</strong> [Full question text]</p>
+<section id="business-question-1-what-posting-times-yield-the-strongest-engagement" class="level2">
+<h2 class="anchored" data-anchor-id="business-question-1-what-posting-times-yield-the-strongest-engagement">Business Question 1: What posting times yield the strongest engagement?</h2>
+<p><strong>Question:</strong> At what times of day do political discussions on Reddit receive the highest activity levels, and how can these temporal patterns inform content strategy and resource allocation?</p>
 <section id="analysis-approach" class="level3">
 <h3 class="anchored" data-anchor-id="analysis-approach">Analysis Approach</h3>
-<p>[Brief description of methodology]</p>
+<p>We extracted temporal features from Unix timestamps and aggregated activity by hour of day (UTC) across the entire 14-month dataset. This approach allows us to identify peak engagement windows while controlling for seasonal and event-driven variations through large-scale aggregation. Using Spark’s distributed computing capabilities, we processed all 29.18 million records to compute hourly statistics.</p>
 </section>
 <section id="findings" class="level3">
 <h3 class="anchored" data-anchor-id="findings">Findings</h3>
-<p>[Placeholder for visualization]</p>
-<p><strong>Key Insights:</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../data/plots/eda_hourly_patterns.png" class="img-fluid figure-img"></p>
+<figcaption>Hourly Engagement Patterns</figcaption>
+</figure>
+</div>
+<p><strong>Peak Activity Windows (UTC):</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Hour (UTC)</th>
+<th>Comments</th>
+<th>Submissions</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>04:00</td>
+<td>936,507</td>
+<td>30,139</td>
+<td>966,646</td>
+</tr>
+<tr class="even">
+<td>12:00</td>
+<td>1,006,749</td>
+<td>41,349</td>
+<td>1,048,098</td>
+</tr>
+<tr class="odd">
+<td>18:00</td>
+<td>1,640,552</td>
+<td>56,101</td>
+<td>1,696,653</td>
+</tr>
+<tr class="even">
+<td>00:00</td>
+<td>1,356,021</td>
+<td>42,442</td>
+<td>1,398,463</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Temporal Pattern Analysis:</strong></p>
 <ul>
-<li>[Insight 1]</li>
-<li>[Insight 2]</li>
-<li>[Insight 3]</li>
+<li><strong>Highest activity:</strong> 18:00 UTC with approximately 1.70 million posts and comments</li>
+<li><strong>Lowest activity:</strong> 04:00 UTC with approximately 0.97 million posts and comments</li>
+<li><strong>Peak-to-trough ratio:</strong> 1.76x, indicating substantial diurnal variation</li>
+<li><strong>Activity curve:</strong> Steady rise from 06:00 through 18:00, followed by gradual decline through 04:00</li>
 </ul>
+<p>The hourly activity pattern reveals a clear diurnal cycle consistent with US time zones. The trough at 04:00 UTC (midnight US Eastern, 21:00 US Pacific) represents the overnight period, while the peak at 18:00 UTC (14:00 Eastern, 11:00 Pacific) captures afternoon engagement as users check Reddit during work breaks and early evening hours.</p>
+</section>
+<section id="business-insights" class="level3">
+<h3 class="anchored" data-anchor-id="business-insights">Business Insights</h3>
+<p><strong>Content Strategy:</strong> - Optimal posting window: 16:00-19:00 UTC for maximum immediate visibility - Critical mass threshold: Activity exceeds 1.5M rows/hour during 13:00-22:00 UTC - Off-peak opportunities: Lower competition during 04:00-08:00 UTC may benefit niche content</p>
+<p><strong>Resource Allocation:</strong> - Moderation staffing should scale with the 1.76x peak-to-trough ratio - Infrastructure capacity planning: Prepare for 75% higher load during peak hours - API rate limiting: Adjust quotas based on this predictable diurnal pattern</p>
+<p><strong>Geographic Interpretation:</strong> The peak alignment with US afternoon/evening hours confirms a US-centric user base, which has implications for global expansion strategies and localization efforts.</p>
+<hr>
 </section>
 </section>
-<section id="business-question-2-your-eda-question" class="level2">
-<h2 class="anchored" data-anchor-id="business-question-2-your-eda-question">Business Question 2: [Your EDA Question]</h2>
-<p><strong>Question:</strong> [Full question text]</p>
+<section id="business-question-2-how-do-activity-levels-change-around-major-political-events" class="level2">
+<h2 class="anchored" data-anchor-id="business-question-2-how-do-activity-levels-change-around-major-political-events">Business Question 2: How do activity levels change around major political events?</h2>
+<p><strong>Question:</strong> Can we identify spikes in Reddit political discussion volume correlated with major political events, and what magnitude of event-driven engagement should content platforms expect?</p>
 <section id="analysis-approach-1" class="level3">
 <h3 class="anchored" data-anchor-id="analysis-approach-1">Analysis Approach</h3>
-<p>[Brief description of methodology]</p>
+<p>We aggregated comments and submissions by month to identify baseline activity patterns and anomalous periods. Cross-referencing volume spikes with known political events allows us to quantify event-driven engagement. This time-series approach uses 13 months of baseline data to establish normal variation, making the July 2024 spike statistically significant.</p>
 </section>
 <section id="findings-1" class="level3">
 <h3 class="anchored" data-anchor-id="findings-1">Findings</h3>
-<p>[Placeholder for visualization]</p>
-<p><strong>Key Insights:</strong></p>
-<ul>
-<li>[Insight 1]</li>
-<li>[Insight 2]</li>
-<li>[Insight 3]</li>
-</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../data/plots/eda_temporal_patterns.png" class="img-fluid figure-img"></p>
+<figcaption>Monthly Activity Trends</figcaption>
+</figure>
+</div>
+<p><strong>Baseline Activity (June 2023 - June 2024):</strong> 1.7M - 2.2M rows per month</p>
+<p><strong>Anomalous Spike:</strong> July 2024 recorded 3.6 million rows, representing a 70-110% increase over typical months and exceeding the previous maximum by approximately 1.4 million rows.</p>
+</section>
+<section id="event-correlation-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="event-correlation-analysis">Event Correlation Analysis</h3>
+<p>July 2024’s extraordinary spike aligns with multiple high-salience US political events occurring in rapid succession:</p>
+<ol type="1">
+<li><strong>June 27, 2024:</strong> First Biden-Trump presidential debate (spillover effects into July)</li>
+<li><strong>July 13, 2024:</strong> Assassination attempt on Donald Trump at Pennsylvania rally</li>
+<li><strong>July 15-18, 2024:</strong> Republican National Convention in Milwaukee</li>
+<li><strong>July 21, 2024:</strong> President Biden announces withdrawal from 2024 presidential race</li>
+</ol>
+<p>This concentration of major political developments created a sustained period of heightened engagement, rather than a single-day spike. The data suggests cumulative effects where each event maintained elevated activity levels while subsequent events added additional engagement.</p>
+</section>
+<section id="statistical-context" class="level3">
+<h3 class="anchored" data-anchor-id="statistical-context">Statistical Context</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 25%">
+<col style="width: 21%">
+<col style="width: 15%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Period</th>
+<th>Avg Monthly Rows</th>
+<th>Std Deviation</th>
+<th>July 2024</th>
+<th>Z-Score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Baseline</td>
+<td>1,945,000</td>
+<td>215,000</td>
+<td>3,574,298</td>
+<td>7.58</td>
+</tr>
+</tbody>
+</table>
+<p>A z-score of 7.58 indicates July 2024’s activity is a highly significant outlier, falling well outside normal variation. This statistical magnitude confirms the exceptional nature of the event cluster rather than random fluctuation.</p>
+</section>
+<section id="business-insights-1" class="level3">
+<h3 class="anchored" data-anchor-id="business-insights-1">Business Insights</h3>
+<p><strong>Event-Driven Engagement:</strong> - Major political events can double baseline engagement levels - Clustered events produce sustained elevation rather than brief spikes - Event impact persists beyond the immediate news cycle (spillover effects)</p>
+<p><strong>Platform Operations:</strong> - Scalability requirement: Infrastructure must handle 2x baseline capacity during major political periods - Moderation surge capacity: Staff augmentation needed for 70-110% activity increases - Storage planning: High-activity months consume 1.5GB additional storage</p>
+<p><strong>Content Strategy:</strong> - Monitor political calendars for predictable events (conventions, debates, elections) - Prepare rapid-response content strategies for breaking political news - Allocate advertising budgets to capitalize on elevated engagement windows</p>
+<p><strong>Data Science Applications:</strong> - Event windows provide rich datasets for opinion shift analysis - Sentiment tracking during events reveals real-time public reaction - Event-driven data can train models for early spike detection</p>
+<hr>
 </section>
 </section>
-<section id="temporal-analysis" class="level2">
-<h2 class="anchored" data-anchor-id="temporal-analysis">Temporal Analysis</h2>
-<section id="posting-patterns-over-time" class="level3">
-<h3 class="anchored" data-anchor-id="posting-patterns-over-time">Posting Patterns Over Time</h3>
-<p>[Description of temporal patterns discovered]</p>
+<section id="business-question-3-how-do-engagement-patterns-differ-across-political-subreddits" class="level2">
+<h2 class="anchored" data-anchor-id="business-question-3-how-do-engagement-patterns-differ-across-political-subreddits">Business Question 3: How do engagement patterns differ across political subreddits?</h2>
+<p><strong>Question:</strong> What relationships exist between subreddit size, activity levels, and content quality metrics, and what do these patterns reveal about engagement dynamics in political communities?</p>
+<section id="analysis-approach-2" class="level3">
+<h3 class="anchored" data-anchor-id="analysis-approach-2">Analysis Approach</h3>
+<p>We calculated per-subreddit statistics including total activity, average scores, comment-to-submission ratios, and cross-metric correlations. Analyzing these relationships reveals whether engagement quality scales with community size and identifies architectural patterns for machine learning feature engineering.</p>
 </section>
-<section id="peak-activity-analysis" class="level3">
-<h3 class="anchored" data-anchor-id="peak-activity-analysis">Peak Activity Analysis</h3>
-<p><strong>Hourly Patterns:</strong></p>
+<section id="findings-2" class="level3">
+<h3 class="anchored" data-anchor-id="findings-2">Findings</h3>
+<section id="top-subreddits-by-activity" class="level4">
+<h4 class="anchored" data-anchor-id="top-subreddits-by-activity">Top Subreddits by Activity</h4>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../data/plots/eda_subreddit_stats.png" class="img-fluid figure-img"></p>
+<figcaption>Subreddit Statistics</figcaption>
+</figure>
+</div>
+<p><strong>Most Active Communities:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 12%">
+<col style="width: 18%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Subreddit</th>
+<th>Total Rows</th>
+<th>Comments</th>
+<th>Submissions</th>
+<th>Avg Comment Score</th>
+<th>Avg Submission Score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>politics</td>
+<td>11,682,329</td>
+<td>11,541,659</td>
+<td>140,670</td>
+<td>10.78</td>
+<td>490.97</td>
+</tr>
+<tr class="even">
+<td>Conservative</td>
+<td>2,274,122</td>
+<td>2,160,974</td>
+<td>113,148</td>
+<td>7.35</td>
+<td>50.32</td>
+</tr>
+<tr class="odd">
+<td>UkraineWarVideoReport</td>
+<td>2,071,257</td>
+<td>2,024,163</td>
+<td>47,094</td>
+<td>7.30</td>
+<td>352.19</td>
+</tr>
+<tr class="even">
+<td>PoliticalHumor</td>
+<td>1,530,539</td>
+<td>1,478,313</td>
+<td>52,226</td>
+<td>8.64</td>
+<td>381.85</td>
+</tr>
+<tr class="odd">
+<td>IsraelPalestine</td>
+<td>1,497,920</td>
+<td>1,474,763</td>
+<td>23,157</td>
+<td>1.80</td>
+<td>7.83</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Concentration Analysis:</strong> - r/politics accounts for 40% of total dataset activity - Top 5 subreddits represent 65% of all rows - Long tail: 39 subreddits share remaining 35% of activity</p>
+</section>
+<section id="cross-metric-correlation-analysis" class="level4">
+<h4 class="anchored" data-anchor-id="cross-metric-correlation-analysis">Cross-Metric Correlation Analysis</h4>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../data/plots/eda_correlations_heatmap.png" class="img-fluid figure-img"></p>
+<figcaption>Correlation Heatmap</figcaption>
+</figure>
+</div>
+<p><strong>Volume Metric Correlations (High):</strong></p>
 <ul>
-<li>Peak hours: [Hours]</li>
-<li>Lowest activity: [Hours]</li>
+<li>num_comments and total_rows: r = 1.00 (by construction)</li>
+<li>num_comments and num_submissions: r = 0.78</li>
+<li>num_submissions and avg_submission_score: r = 0.72</li>
 </ul>
-<p><strong>Weekly Patterns:</strong></p>
+<p>These strong correlations indicate that larger subreddits produce proportionally more submissions and that those submissions receive higher average scores. This suggests a positive feedback loop where popular subreddits attract both more content and more engaged voters.</p>
+<p><strong>Quality Metric Correlations (Moderate to Weak):</strong></p>
 <ul>
-<li>Most active days: [Days]</li>
-<li>Least active days: [Days]</li>
+<li>avg_comment_score and num_comments: r = 0.38</li>
+<li>avg_comment_score and num_submissions: r = 0.51</li>
+<li>avg_comment_score and avg_submission_score: r = 0.57</li>
 </ul>
+<p>Comment scoring shows weaker correlation with volume metrics, suggesting that individual comment quality is less predictable from subreddit size alone. This independence implies that comment engagement depends more on content quality and timing than on community scale.</p>
+</section>
+</section>
+<section id="statistical-interpretation" class="level3">
+<h3 class="anchored" data-anchor-id="statistical-interpretation">Statistical Interpretation</h3>
+<p><strong>Multicollinearity Warning:</strong> The strong correlations among volume features (num_comments, num_submissions, total_rows) indicate severe multicollinearity. Machine learning models using these features should employ: - Principal Component Analysis (PCA) for dimensionality reduction - Ridge or Lasso regularization to handle collinear predictors - Variance Inflation Factor (VIF) analysis before model training</p>
+<p><strong>Heterogeneous Scoring Dynamics:</strong> The divergence between submission scores (correlated with size) and comment scores (weakly correlated) suggests different voting behaviors: - Submissions benefit from front-page exposure and cross-subreddit visibility - Comments compete within threads where visibility is more constrained - High-traffic subreddits amplify submission visibility but not individual comment visibility</p>
+</section>
+<section id="business-insights-2" class="level3">
+<h3 class="anchored" data-anchor-id="business-insights-2">Business Insights</h3>
+<p><strong>Platform Strategy:</strong> - Concentration risk: 40% dependence on r/politics creates vulnerability to moderation changes or policy shifts - Growth opportunities: Long-tail subreddits may benefit from targeted community development - Cross-promotion: High-scoring submissions in large subreddits drive cross-subreddit traffic</p>
+<p><strong>Content Quality:</strong> - Larger communities produce higher-quality submissions (by average score) - Comment quality is more uniform across subreddit sizes - Quality prediction models should use different feature sets for submissions vs.&nbsp;comments</p>
+<p><strong>Machine Learning Implications:</strong> - Separate models needed for comment score prediction vs.&nbsp;submission score prediction - Subreddit size is a strong predictor for submission engagement but weak for comment engagement - Feature engineering should account for within-thread position and timing for comment models</p>
+<hr>
+</section>
+</section>
+<section id="additional-analysis-content-scoring-distribution" class="level2">
+<h2 class="anchored" data-anchor-id="additional-analysis-content-scoring-distribution">Additional Analysis: Content Scoring Distribution</h2>
+<section id="score-distribution-patterns" class="level3">
+<h3 class="anchored" data-anchor-id="score-distribution-patterns">Score Distribution Patterns</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../data/plots/eda_score_distribution.png" class="img-fluid figure-img"></p>
+<figcaption>Score Distribution</figcaption>
+</figure>
+</div>
+<p>The score distribution reveals highly right-skewed patterns characteristic of social media engagement:</p>
+<p><strong>Comments:</strong> - Modal score: 1-2 (majority of comments receive minimal engagement) - Median score: Approximately 3-4 - Long right tail: Small fraction of comments exceed 20 points - Maximum observed: 31,000+ points (extreme outlier)</p>
+<p><strong>Submissions:</strong> - Modal score: 1-5 (similar low-engagement mode) - Thicker right tail: Higher proportion of submissions exceed 50 points - Greater variability: Submissions show more spread in mid-range scores - Maximum observed: 89,000+ points</p>
+<p><strong>Statistical Implications:</strong></p>
+<p>The extreme skewness (most content near zero, few items with very high scores) violates normality assumptions for standard regression. Modeling approaches should consider: - Log-transformation of score variables - Zero-inflated models for low-score predictions - Quantile regression for understanding score distributions rather than means - Classification of score ranges rather than continuous score prediction</p>
+</section>
+<section id="top-content-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="top-content-analysis">Top Content Analysis</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../data/plots/eda_top_comments_by_score.png" class="img-fluid figure-img"></p>
+<figcaption>Top Comments by Score</figcaption>
+</figure>
+</div>
+<p><strong>Top Comment Characteristics:</strong> - Highest score: 31,000+ (exceptional viral comment) - Rapid decay: Rank 2 drops to approximately 22,000 points - Exponential-like decline: Score decreases smoothly with rank - Rank 50 threshold: Approximately 14,000 points</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../data/plots/eda_top_submissions_by_score.png" class="img-fluid figure-img"></p>
+<figcaption>Top Submissions by Score</figcaption>
+</figure>
+</div>
+<p><strong>Top Submission Characteristics:</strong> - Highest score: 89,000+ (nearly 3x highest comment) - Broader plateau: Top 10 submissions all exceed 60,000 points - Slower decay: More sustained high scores across top ranks - Rank 50 threshold: Approximately 40,000 points (higher than top comments)</p>
+</section>
+<section id="comparative-insights" class="level3">
+<h3 class="anchored" data-anchor-id="comparative-insights">Comparative Insights</h3>
+<p><strong>Submissions outperform comments at the top:</strong> - 2.9x higher maximum score (89k vs 31k) - Broader high-score plateau suggests different visibility dynamics - Front-page exposure amplifies submission scores beyond individual thread visibility</p>
+<p><strong>Virality mechanisms differ:</strong> - Comments compete within threads (limited audience) - Submissions compete across entire subreddit and r/all (broad audience) - Cross-subreddit promotion predominantly benefits submissions</p>
+<hr>
 </section>
 </section>
 <section id="summary" class="level2">
 <h2 class="anchored" data-anchor-id="summary">Summary</h2>
 <section id="answers-to-eda-business-questions" class="level3">
 <h3 class="anchored" data-anchor-id="answers-to-eda-business-questions">Answers to EDA Business Questions</h3>
-<ol type="1">
-<li><strong>[Question 1]</strong>: [Concise answer]</li>
-<li><strong>[Question 2]</strong>: [Concise answer]</li>
-<li><strong>[Question 3]</strong>: [Concise answer]</li>
-</ol>
+<p><strong>Q1: Posting Times and Engagement</strong></p>
+<p>Peak engagement occurs during 16:00-19:00 UTC (US afternoon/evening hours), with 1.76x higher activity than the overnight trough at 04:00 UTC. This diurnal pattern reflects US-centric user behavior and provides clear guidance for content scheduling. Optimal posting time for maximum visibility is 16:00-19:00 UTC, with secondary peak window at 20:00-01:00 UTC.</p>
+<p><strong>Q2: Event-Driven Activity Changes</strong></p>
+<p>Major political events can double baseline activity levels, as demonstrated by July 2024’s 3.6 million rows versus the typical 1.7-2.2 million. The 70-110% increase resulted from a cluster of high-salience events: presidential debate, assassination attempt, Republican National Convention, and Biden’s withdrawal from the race. Platforms should prepare infrastructure for 2x capacity during major political periods and allocate surge moderation resources accordingly.</p>
+<p><strong>Q3: Subreddit Engagement Patterns</strong></p>
+<p>Volume metrics (comments, submissions, total rows) are highly correlated (r=0.78-1.00), while comment scores show weaker correlations with volume (r=0.38). This divergence indicates that submission quality scales with subreddit size, but comment quality is more independent. Machine learning models should address multicollinearity in volume features and use separate architectures for predicting submission vs.&nbsp;comment engagement.</p>
 </section>
-<section id="key-takeaways" class="level3">
-<h3 class="anchored" data-anchor-id="key-takeaways">Key Takeaways</h3>
-<ul>
-<li>[Major finding 1]</li>
-<li>[Major finding 2]</li>
-<li>[Major finding 3]</li>
-</ul>
+<section id="key-takeaways-for-downstream-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="key-takeaways-for-downstream-analysis">Key Takeaways for Downstream Analysis</h3>
+<p><strong>Temporal Patterns:</strong> - Diurnal cycle provides natural feature for time-of-day segmentation - July 2024 event cluster offers rich dataset for opinion shift analysis - Hourly patterns enable optimal sampling strategies for labeled data collection</p>
+<p><strong>Data Quality:</strong> - Zero nulls in critical fields eliminates imputation requirements - 29.18M rows provide sufficient volume for training large-scale models - 14-month span enables seasonal adjustment and trend analysis</p>
+<p><strong>Feature Engineering Guidance:</strong> - Log-transform score variables to address extreme skewness - Create subreddit-size categorical features to capture scale effects - Incorporate time-of-day and event proximity as temporal features - Consider within-thread position for comment modeling</p>
+<p><strong>Platform Architecture:</strong> - r/politics concentration (40% of data) requires monitoring for single-point dependency - Correlation structure suggests dimension reduction before multivariate modeling - Different engagement mechanisms for comments vs.&nbsp;submissions warrant separate pipelines</p>
+</section>
+<section id="implications-for-next-milestones" class="level3">
+<h3 class="anchored" data-anchor-id="implications-for-next-milestones">Implications for Next Milestones</h3>
+<p><strong>NLP Analysis (Milestone 2):</strong> - Focus sentiment analysis on 16:00-19:00 UTC peak hours for representative sampling - Use July 2024 event window for event-driven sentiment shift detection - Stratify topic modeling by subreddit size to avoid r/politics dominance</p>
+<p><strong>Machine Learning (Milestone 3):</strong> - Address volume feature multicollinearity through regularization or PCA - Train separate models for comment score vs.&nbsp;submission score prediction - Use log-transformed scores as target variables to handle skewness - Incorporate temporal features (hour, day, event proximity) for improved predictions</p>
+<p><strong>Data Strategy:</strong> - Monitor ongoing activity to detect future event-driven spikes - Sample high-engagement content (18:00 UTC) for quality annotation - Use top-scoring content as positive examples for engagement prediction models</p>
 <hr>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -289,7 +622,7 @@ Code and Data
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>All EDA code is available in <code>code/eda/</code> directory. Results are saved in <code>data/csv/</code> and visualizations in <code>data/plots/</code>.</p>
+<p>All EDA code is available in the <code>code/eda/</code> directory with modular scripts for each analysis component. Statistical results are saved in <code>data/csv/</code> and all visualizations are stored in <code>data/plots/</code> at 300 DPI for publication quality. The analysis leverages Apache Spark for distributed processing of the 29.18M row dataset.</p>
 </div>
 </div>
 
