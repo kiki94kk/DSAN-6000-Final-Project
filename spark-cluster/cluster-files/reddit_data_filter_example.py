@@ -35,6 +35,7 @@ from pyspark.sql.functions import (
     to_date,
 )
 
+from config_crisis import CRISIS_CORE_SUBREDDITS, CRISIS_SUBREDDITS_LARGE
 
 # Configure logging with basicConfig
 logging.basicConfig(
@@ -45,17 +46,12 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-# Example subreddits of interest (students should customize this)
-EXAMPLE_SUBREDDITS: List[str] = [
-    "datascience",
-    "MachineLearning",
-    "artificial",
-    "learnmachinelearning",
-    "deeplearning",
-    "AskReddit",
-    "science",
-    "technology",
-]
+# 然后替换原来的 EXAMPLE_SUBREDDITS
+# 如果先用 core 版本：
+EXAMPLE_SUBREDDITS: List[str] = CRISIS_CORE_SUBREDDITS
+
+# 如果你们后面想用大版本，只要改成：
+# EXAMPLE_SUBREDDITS: List[str] = CRISIS_SUBREDDITS_LARGE
 
 
 # Commonly interesting columns for analysis
