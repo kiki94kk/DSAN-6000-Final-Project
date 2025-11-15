@@ -29,7 +29,7 @@ import matplotlib.pyplot as plt
 # 1. Paths based on YOUR directory structure
 # ============================================================
 
-BASE = "nlp"
+BASE = BASE = "data/csv/milestone2-nlp"
 
 SUB_FILE = os.path.join(BASE, "sentiment_subreddit", "nlp_sentiment_subreddit.csv")
 DOC_GLOB = os.path.join(BASE, "docs", "part-*.csv")
