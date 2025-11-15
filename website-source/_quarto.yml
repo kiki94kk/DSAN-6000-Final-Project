@@ -30,3 +30,4 @@ format:
     toc-depth: 3
     code-fold: false
     code-tools: false
+    embed-resources: true
