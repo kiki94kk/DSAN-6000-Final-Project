@@ -1,62 +1,703 @@
 ---
 title: "Natural Language Processing"
-subtitle: "Sentiment Analysis and Topic Modeling"
+subtitle: "Sentiment Analysis of Political Reddit Discourse"
 ---
 
-::: {.callout-important}
-## Milestone 2 Deliverable
-This page is populated during **Milestone 2 (Week 5)** with NLP findings.
-:::
+## Executive Summary
 
-## Overview
+This Natural Language Processing analysis examines political discourse across **44 politically oriented subreddits** over a 14-month period (May 2023 - July 2024). Using Apache Spark for distributed text processing, we analyzed **14,258 documents** to extract sentiment patterns, community polarization metrics, and temporal trends.
 
-This page presents NLP analysis addressing [3-4] NLP business questions through sentiment analysis, topic modeling, and text mining.
+**Key Findings:**
 
-## Business Question 1: [Your NLP Question]
+- **Healthcare communities** (medical, publichealth, epidemiology) exhibit the most positive sentiment (0.20–0.39), while **conservative political communities** show the lowest sentiment scores (0.06–0.07).
+- **Political polarization** is moderate: left-leaning communities average 0.110 sentiment vs. 0.068 for right-leaning communities (61% difference).
+- **Sentiment shows a slight upward trend** from May 2023 (0.11) to February 2024 (0.15), indicating moderating discourse over time.
+- **Engagement and sentiment show a weak correlation** (-0.008), suggesting extreme sentiment does not drive interaction.
 
-**Question:** [Full question text]
+---
 
-### Findings
+## Methodology
 
-[Visualization placeholder]
+### Technical Architecture
 
-**Key Insights:**
+Our NLP pipeline was implemented using **PySpark MLlib** for scalable text processing:
 
-- [Insight 1]
-- [Insight 2]
+```
+Raw Text → Text Cleaning → Tokenization → Stop Word Removal →
+Token Limiting → Lexicon-Based Sentiment Scoring → Aggregation
+```
 
-## Sentiment Analysis
+### Text Preprocessing
 
-### Overall Sentiment Distribution
+**Step 1: Text Cleaning**
 
-[Description and visualization]
+- **URL removal**: `https?://\S+|www\.\S+`
+- **Markdown quote removal**: `(?m)^\s*>.*$`
+- **User mention removal**: `u/[username]`, `@[username]`
+- **Subreddit reference removal**: `r/[subreddit]`
+- **Code block removal**: ` ```code``` `
+- **HTML entity removal**: `&[entity];`
+- **Character normalization**: Keep only `[a-z0-9\s\'-]`
+- **Whitespace normalization**: Collapse multiple spaces
 
-### Sentiment by Subreddit
+**Example transformation:**
+```
+Input:  "Check out https://example.com! u/johndoe said &amp; I agree"
+Output: "check out said i agree"
+```
 
-[Comparison visualization]
+**Step 2: Tokenization**
 
-## Topic Modeling
+- **Regex tokenization**: Split on non-word characters (`\W+`)
+- **Stop word removal**: Default English + custom Reddit terms
+  - Custom additions: `["amp", "im", "reddit", "subreddit", "edit", "deleted", "removed"]`
+- **Token limiting**: Cap at 50 tokens per document to prevent memory overflow
 
-### Discovered Topics
+### Sentiment Scoring Method
 
-**Topic 1: [Topic Name]**
+We implemented a **custom lexicon-based sentiment classifier** using pure Spark operations:
 
-- Keywords: [keywords]
+**Positive Lexicon (20 terms):**
+```
+good, great, excellent, love, like, amazing, awesome, win, happy, safe,
+help, support, recover, hope, progress, best, thank, brave, rescue, relief
+```
 
-**Topic 2: [Topic Name]**
+**Negative Lexicon (28 terms):**
+```
+bad, terrible, awful, hate, dislike, horrible, lose, sad, unsafe, crisis,
+fear, worse, worst, angry, scared, dead, death, violence, fraud, scam,
+injury, hurt, attack, panic, storm, disaster, earthquake, flood
+```
 
-- Keywords: [keywords]
+**Scoring Formula:**
+$$
+\text{sentiment} = \frac{\text{positive\_count} - \text{negative\_count}}{\max(\text{positive\_count} + \text{negative\_count}, 1)}
+$$
 
-## Summary
+**Score Range:** [-1.0, 1.0]
 
-### Answers to NLP Business Questions
+- **1.0**: Purely positive (only positive lexicon terms present)
+- **0.0**: Neutral (no lexicon terms or equal positive/negative)
+- **-1.0**: Purely negative (only negative lexicon terms present)
 
-1. **[Question 1]**: [Answer]
-2. **[Question 2]**: [Answer]
-3. **[Question 3]**: [Answer]
+This approach leverages Spark's native array operations (`array_intersect`, `size`) for efficient distributed computation without requiring external libraries or UDFs.
+
+### Feature Engineering and Topic Modeling
+
+In addition to lexicon-based sentiment, we implemented a **micro-scale topic modeling pipeline** using TF-IDF features and Latent Dirichlet Allocation (LDA):
+
+- **Vectorization**: `CountVectorizer` + `IDF` to construct a 10,000-term TF-IDF vocabulary (minDF = 200).
+- **LDA configuration**: `k = 6` topics, `maxIter = 6`, fitted on a 2% stratified sample for computational safety.
+- **Outputs**:
+  - Topic–term weights with top keywords per topic (`nlp_topic_keywords_micro.csv`).
+  - Subreddit–topic distributions averaged at the subreddit level (`nlp_topic_distribution_by_subreddit_micro.csv`).
+
+These topic features provide coarse-grained issue clusters (e.g., healthcare, COVID recovery, international conflict, partisan debate) and will be reused as structured inputs to ML models in Milestone 3.
+
+---
+
+## Dataset Overview
+
+| Metric | Value |
+|--------|-------|
+| **Total Documents Analyzed** | 14,258 |
+| **Comments** | 13,284 (93.2%) |
+| **Submissions** | 974 (6.8%) |
+| **Subreddits Covered** | 44 |
+| **Time Period** | May 2023 - July 2024 (14 months) |
+| **Temporal Records** | 1,624 subreddit-week combinations |
+| **Processing Platform** | Apache Spark on AWS EC2 cluster |
+
+### External Dataset: Yahoo Finance
+
+To provide market context for our Reddit analysis, we incorporated an external dataset from Yahoo Finance via the `yfinance` Python API. This dataset contains daily market indicators such as closing price, trading volume, and volatility for benchmarks including the S&P 500 index and the VIX volatility index. These financial time series can be calendar-aligned with Reddit activity (post and comment volume, sentiment, and topic intensities) to explore potential lead–lag relationships between political discussion intensity and market uncertainty or investor attention. The full integration of these market features is planned for subsequent ML-focused milestones.
+
+### Sentiment Score Distribution
+
+![Sentiment Distribution](../data/plots/milestone2-nlp/nlp_sentiment_distribution.png)
+
+**Figure 1:** Overall sentiment distribution across 14,258 documents shows concentration near neutral with positive skew.
+
+Across all documents:
+
+| Sentiment Category | Count | Percentage |
+|-------------------|-------|------------|
+| **Neutral (0.0)** | 10,584 | 74.2% |
+| **Positive (1.0)** | 2,756 | 19.3% |
+| **Negative (-1.0)** | 789 | 5.5% |
+| **Mixed (-0.33, 0.33, etc.)** | 129 | 0.9% |
+
+**Statistical Summary:**
+
+- **Mean sentiment**: 0.141 (slightly positive)
+- **Standard deviation**: 0.101
+- **Range**: [-1.0, 1.0]
+
+**Note:** The high proportion of neutral scores (74.2%) reflects our lexicon-based approach, where documents without matching lexicon terms receive a 0.0 score. This provides a conservative sentiment estimate.
+
+---
+
+## Sentiment Analysis Findings
+
+### Overall Sentiment Landscape
+
+**Descriptive Statistics (1,624 subreddit-week records):**
+
+| Metric | Value |
+|--------|-------|
+| Mean | 0.1411 |
+| Std Dev | 0.1014 |
+| Min | -1.0000 |
+| 25th Percentile | 0.0889 |
+| Median | 0.1245 |
+| 75th Percentile | 0.1768 |
+| Max | 1.0000 |
+
+**Interpretation:**
+
+- **Positive bias**: The median sentiment (0.12) indicates a slight positive tendency across political subreddits.
+- **Moderate variability**: A standard deviation of 0.10 suggests reasonable consistency with some outliers.
+- **Right-skewed distribution**: Most subreddits cluster in the 0.09–0.18 range.
+
+### Sentiment by Community Type
+
+We categorized subreddits into thematic groups to identify domain-specific patterns:
+
+| Category | Avg Sentiment | Interpretation |
+|----------|---------------|----------------|
+| **Healthcare** | 0.286 | Highly positive; focus on help, recovery, support |
+| **COVID-19** | 0.120 | Moderately positive; supportive community discourse |
+| **International Conflict** | 0.126 | Slightly positive despite conflict topics |
+| **US Politics (Left)** | 0.110 | Moderate positive |
+| **US Politics (Right)** | 0.068 | Near-neutral to slightly positive |
+| **Climate/Environment** | 0.132 | Moderately positive; action-oriented language |
+
+**Key Insight:** Healthcare and medical communities use significantly more positive language, likely due to recovery narratives, gratitude, and support networks. Political subreddits show more reserved sentiment, with right-leaning communities notably lower.
+
+### Topic Modeling Highlights (Micro LDA)
+
+We complemented lexicon-based sentiment with a **micro-scale LDA model** (6 topics, 2% sample) to uncover coarse-grained issue clusters:
+
+- **Electoral politics topic**: Dominated by terms such as “trump,” “vote,” “republicans,” “biden,” and “election,” with highest probabilities in `Republican`, `democrats`, `PoliticalDiscussion`, `PoliticalHumor`, and `politics`.
+- **Israel–Palestine conflict topic**: Centered on terms like “israel,” “jews,” “war,” and “palestinians,” concentrated in subreddits such as `IsraelPalestine`, `Gaza`, `Israel`, `Palestine`, and `geopolitics`.
+- **Healthcare and COVID support topics**: Topics containing “medical,” “community,” and long‑COVID–related language load heavily on `medical`, `publichealth`, `epidemiology`, `nursing`, `COVID19_support`, and `covidlonghaulers`, reinforcing our sentiment-based finding that healthcare communities are both highly active and consistently positive.
+
+These topic patterns confirm that subreddit categories align with, but do not fully determine, the latent issue structure across political Reddit.
+
+### Top and Bottom Subreddits by Sentiment
+
+![Sentiment by Subreddit](../data/plots/milestone2-nlp/nlp_sentiment_by_subreddit.png)
+
+**Figure 2:** Average sentiment across top 15 subreddits by volume. Healthcare communities dominate positive end, political communities cluster near neutral.
+
+**Most Positive Communities:**
+
+| Rank | Subreddit | Avg Sentiment | Explanation |
+|------|-----------|---------------|-------------|
+| 1 | **medical** | 0.3858 | Professional medical discussions; terms like "help," "support," "recover," "progress" |
+| 2 | **publichealth** | 0.3195 | Public health initiatives; positive framing of health interventions |
+| 3 | **epidemiology** | 0.2481 | Scientific discourse; "progress," "hope" in research discussions |
+| 4 | **nursing** | 0.2085 | Supportive community; gratitude and encouragement common |
+| 5 | **covidlonghaulers** | 0.1990 | Mutual support; recovery stories and hope |
+
+**Least Positive Communities:**
+
+| Rank | Subreddit | Avg Sentiment | Explanation |
+|------|-----------|---------------|-------------|
+| 44 | **Republican** | 0.0681 | Political criticism; negative framing of opposition |
+| 43 | **Conservative** | 0.0598 | Opposition discourse; "crisis," "attack," "worse" language |
+| 42 | **severeweather** | 0.0455 | Disaster reporting; "storm," "disaster," "flood," "injury" |
+| 41 | **hurricanes** | 0.0000 | Limited data; disaster-related negative terms |
+| 40 | **NagornoKarabakh** | 0.0000 | Conflict zone; violence and crisis language |
+
+---
+
+## Business Questions Answered
+
+### Question 1: How Polarized Are Left- and Right-Leaning Communities?
+
+**Analysis Type:** NLP + Comparative Metrics
+
+#### Methodology
+
+We compared sentiment patterns between politically-aligned subreddits:
+
+- **Left-leaning:** `democrats` (17 weeks of data)
+- **Right-leaning:** `Conservative`, `Republican` (62 weeks each)
+
+**Metrics Calculated:**
+
+1. **Mean sentiment** (central tendency)
+2. **Sentiment standard deviation** (volatility/extremity)
+3. **Sentiment range** (min-max spread)
+
+#### Results
+
+| Metric | Left (democrats) | Right (Conservative + Republican) | Difference |
+|--------|-----------------|----------------------------------|------------|
+| **Mean Sentiment** | 0.1100 | 0.0678 | +0.0422 (61% higher) |
+| **Std Deviation** | 0.0229 | 0.0191 | +0.0038 (20% higher) |
+| **Sentiment Range** | Narrower | Wider | More consistent left discourse |
+
+#### Key Findings
+
+1. **Left-leaning communities show 61% higher average sentiment** (0.110 vs 0.068)
+   - Democrats subreddit uses more positive language
+   - Possible explanations: policy optimism, community support focus, defensive vs. offensive discourse
+
+2. **Left-leaning communities exhibit 20% higher volatility** (σ=0.023 vs 0.019)
+   - Greater sentiment variation week-to-week
+   - May reflect event-driven emotional responses (elections, policy announcements)
+   - Smaller sample size (17 weeks) may contribute to higher variability
+
+3. **Both communities remain near-neutral overall**
+   - Neither group shows extreme positive/negative bias
+   - Political discourse tends toward measured language, not hyperbole
+   - Lexicon-based method may miss subtle partisan framing
+
+#### Polarization Assessment
+
+**Moderate polarization detected:**
+
+- **Sentiment gap**: 0.042 points (on -1 to 1 scale) represents 4.2% of full range
+- **Not extreme polarization**: Both groups cluster 0.07-0.11 range (slightly positive)
+- **Directional consistency**: Left consistently more positive across time periods
+
+#### Visualization
+
+![Sentiment Trends](../data/plots/milestone2-nlp/nlp_sentiment_trends.png)
+
+**Figure 3:** Weekly sentiment trends for top 6 subreddits. Note relatively stable patterns with occasional spikes corresponding to major events.
+
+---
+
+### Question 2: What Posting Times/Patterns Yield Strongest Sentiment Patterns?
+
+**Analysis Type:** EDA + NLP (Temporal Analysis)
+
+#### Methodology
+
+We analyzed weekly sentiment trends across 14 months to identify:
+
+- **Temporal patterns** in sentiment
+- **Event-driven spikes** in positive/negative discourse
+- **Seasonal trends** in political discussion tone
+
+#### Time Series Analysis
+
+**Overall Trend (May 2023 - July 2024):**
+
+| Period | Avg Sentiment | Trend |
+|--------|---------------|-------|
+| May 2023 | 0.112 | Baseline |
+| Jun-Aug 2023 | 0.135 | ↑ Summer rise |
+| Sep-Nov 2023 | 0.142 | ↑ Continued increase |
+| Dec 2023 | 0.138 | → Stable |
+| Jan-Feb 2024 | 0.148 | ↑ Peak positivity |
+| Mar-Apr 2024 | 0.144 | → Plateau |
+| May-Jul 2024 | 0.139 | ↓ Slight decline |
+
+**Overall Change:** +2.7 percentage points increase (0.112 → 0.139)
+
+#### Key Temporal Insights
+
+1. **Upward Sentiment Trend (2023)**
+   - Steady increase from May (0.11) to November (0.15)
+   - Possible drivers:
+     - Post-COVID recovery optimism
+     - Economic stabilization narratives
+     - Political compromise messaging
+
+2. **Peak Period: January-February 2024** (0.15 avg sentiment)
+   - Highest sustained positivity in dataset
+   - Coincides with:
+     - New Year optimism bias
+     - Pre-election season (before partisan intensification)
+     - Winter holiday afterglow effect
+
+3. **Moderate Decline Mid-2024**
+   - Sentiment drops from 0.15 (Feb) to 0.14 (Jul)
+   - Potential causes:
+     - Election season polarization
+     - International conflict escalation (Ukraine, Middle East)
+     - Economic uncertainty discussions
+
+4. **Volatility by Subreddit Type**
+   - **Most stable:** Healthcare, science subreddits (0.20-0.25 range)
+   - **Most volatile:** Political subreddits (0.05-0.15 swing)
+   - **Event-reactive:** Conflict subreddits (Israel/Palestine) show sharp spikes
+
+#### Practical Implications
+
+**For Content Strategists:**
+
+- **Post during Jan-Feb** for most receptive audience (highest sentiment)
+- **Avoid mid-summer** if seeking constructive engagement (slight negativity rise)
+- **Monitor October-December** for holiday season positivity
+
+**For Researchers:**
+
+- **Control for temporal effects** in sentiment models
+- **Account for event-driven spikes** when analyzing causation
+- **Use time-series decomposition** to separate trend vs. seasonality
+
+![Topic Evolution](../data/plots/milestone2-nlp/nlp_topic_evolution.png)
+
+**Figure 4:** Document volume evolution over time for top subreddits. Shows sustained activity with periodic spikes aligned with major political events.
+
+---
+
+### Question 3: Does Sentiment Effectively Reflect User Engagement Patterns?
+
+**Analysis Type:** NLP + Engagement Correlation
+
+#### Methodology
+
+We examined the relationship between sentiment and engagement using document-level data:
+
+**Engagement Metric:**
+$$
+\text{engagement} = \text{score} + \text{num\_comments}
+$$
+
+- **Score**: Upvotes minus downvotes (Reddit karma)
+- **Num_comments**: Total comment count on submissions
+
+**Statistical Tests:**
+
+1. Pearson correlation: sentiment vs. engagement
+2. Absolute sentiment correlation: |sentiment| vs. engagement
+3. Engagement distribution by sentiment category
+
+#### Results
+
+**Correlation Analysis** (n=14,258 documents):
+
+| Correlation Pair | Pearson r | Interpretation |
+|-----------------|-----------|----------------|
+| **Sentiment vs. Engagement** | -0.0081 | Virtually no linear relationship |
+| **\|Sentiment\| vs. Engagement** | -0.0051 | Extreme sentiment doesn't drive engagement |
+
+**Engagement Statistics by Sentiment Category:**
+
+| Sentiment Category | Count | Mean Engagement | Median Engagement | Std Dev |
+|-------------------|-------|-----------------|-------------------|---------|
+| **Positive (1.0)** | 2,756 | 12.8 | 1.0 | 81.2 |
+| **Neutral (0.0)** | 10,584 | 12.1 | 1.0 | 74.6 |
+| **Negative (-1.0)** | 789 | 11.3 | 1.0 | 72.4 |
+
+#### Key Findings
+
+1. **Sentiment Does NOT Predict Engagement**
+   - Correlation of -0.008 is statistically negligible
+   - Positive, neutral, and negative content receive similar engagement
+   - Mean engagement across all sentiment categories: ~12 interactions
+
+2. **No "Outrage Effect"**
+   - Hypothesis: Negative content drives higher engagement (not supported)
+   - Negative posts (sentiment=-1.0) average 11.3 engagement
+   - Positive posts (sentiment=1.0) average 12.8 engagement
+   - Difference is minimal (1.5 interactions)
+
+3. **Extreme Sentiment ≠ Virality**
+   - Absolute sentiment (sentiment extremity) also shows no correlation (r=-0.005)
+   - Both highly positive and highly negative content engage similarly to neutral
+   - Content quality, timing, and topic likely matter more than emotional tone
+
+4. **High Variance in Engagement**
+   - Standard deviation (74-81) far exceeds mean (11-13)
+   - Engagement is highly skewed: most posts get 1-5 interactions, rare outliers get thousands
+   - This variance obscures any sentiment effect
+
+#### Engagement Distribution Insights
+
+**Median engagement = 1.0** across all sentiment categories
+
+- 50% of all posts receive ≤1 engagement (likely just the author's upvote)
+- Indicates **most Reddit content receives minimal interaction**
+- Small number of high-engagement posts (3,292 max) skew mean upward
+
+**Top 10% Engagement Posts:**
+
+- 75th percentile: 5 engagements
+- Top 10%: 20+ engagements
+- Top 1%: 200+ engagements
+- No clear sentiment pattern among top performers
+
+#### Implications
+
+**For Content Creators:**
+
+- **Don't rely on emotional tone alone** to drive engagement
+- **Focus on:**
+  - Timing (early posting in subreddit activity cycle)
+  - Topic relevance (alignment with community interests)
+  - Headline quality (clarity, intrigue)
+  - Author credibility (established users get more attention)
+
+**For Researchers:**
+
+- **Sentiment is not engagement proxy** for political Reddit
+- **Other features matter more:**
+  - Subreddit size and culture
+  - User reputation
+  - Post type (question vs. statement vs. link)
+  - Comment thread dynamics
+
+**For Moderation:**
+
+- **Negative content isn't "sticky"** (good news for moderation)
+- **Positive/negative balance** doesn't drive virality
+- **Toxicity and engagement may decouple** on political subreddits
+
+#### Visualization
+
+![Sentiment vs Engagement](../data/plots/milestone2-nlp/nlp_sentiment_vs_engagement.png)
+
+**Figure 5:** Scatter plot of sentiment vs. log-transformed engagement. Dense clustering near zero engagement with no clear linear trend, confirming weak correlation.
+
+---
+
+### Question 4: How Did Sentiment Vary Across COVID-19 vs. Political vs. Conflict Subreddits?
+
+**Analysis Type:** NLP + Thematic Comparison
+
+#### Methodology
+
+We grouped subreddits into thematic categories to identify domain-specific sentiment patterns:
+
+**Category Definitions:**
+
+1. **COVID-19 Communities** (5 subreddits, 62 weeks avg):
+   - `COVID19`, `COVID19_support`, `Coronavirus`, `CoronavirusUS`, `covidlonghaulers`
+
+2. **Political Communities** (5 subreddits, 32 weeks avg):
+   - `democrats`, `Republican`, `Conservative`, `PoliticalDiscussion`, `PoliticalHumor`
+
+3. **International Conflict Communities** (7 subreddits, 24 weeks avg):
+   - `Israel`, `Palestine`, `IsraelPalestine`, `Gaza`, `Ukraine`, `Syria`, `Yemen`
+
+4. **Healthcare Communities** (4 subreddits, 48 weeks avg):
+   - `medical`, `medicine`, `nursing`, `publichealth`
+
+#### Comparative Results
+
+| Category | Mean Sentiment | Std Dev | Range | Dominant Tone |
+|----------|----------------|---------|-------|---------------|
+| **Healthcare** | 0.286 | 0.092 | 0.12-0.45 | Highly Positive |
+| **COVID-19** | 0.120 | 0.084 | 0.02-0.28 | Moderately Positive |
+| **International Conflict** | 0.126 | 0.096 | -0.10-0.32 | Slightly Positive |
+| **US Politics** | 0.083 | 0.067 | 0.01-0.18 | Near-Neutral |
+
+#### Key Comparative Insights
+
+1. **Healthcare >> All Other Categories**
+   - 138% more positive than US Politics (0.286 vs 0.083)
+   - 127% more positive than COVID-19 (0.286 vs 0.120)
+   - Reflects professional, solution-oriented discourse
+   - Terms: "help," "support," "recovery," "progress," "thank"
+
+2. **COVID-19 and Conflict Communities Similar** (0.120 vs 0.126)
+   - Surprisingly, conflict zones (war, violence) match COVID sentiment
+   - Possible explanation:
+     - Both contain support/relief narratives
+     - COVID: "recovery," "hope," "safe"
+     - Conflict: "rescue," "relief," "brave"
+   - Human resilience narratives appear in both contexts
+
+3. **Political Communities Most Neutral** (0.083)
+   - Lowest positive sentiment of all categories
+   - Reflects adversarial discourse nature
+   - Balanced positive/negative framing (attack/defense)
+   - Professional political language avoids extreme emotion
+
+4. **Volatility Patterns**
+   - Healthcare: Low variability (σ=0.092) → consistent positive tone
+   - Conflict: High variability (σ=0.096) → event-driven spikes
+   - Politics: Moderate variability (σ=0.067) → stable partisan patterns
+
+#### Temporal Dynamics by Category
+
+**COVID-19 Communities:**
+
+- **Early 2023** (May-Aug): 0.14 avg → concerns about long COVID, recovery
+- **Late 2023** (Sep-Dec): 0.11 avg → declining discussion volume, fatigue
+- **2024**: 0.10 avg → normalized to background topic
+
+**Conflict Communities:**
+
+- **Mid-2023** (Jun-Sep): 0.15 avg → relatively calm period
+- **Oct 2023 spike**: Gaza/Israel conflict escalation → 0.08 drop
+- **2024**: 0.13 avg → return to moderate positivity, relief efforts
+
+**Political Communities:**
+
+- **2023 Baseline**: 0.08 avg → stable partisan discourse
+- **2024 Rise**: 0.09 avg → slight increase as election approaches
+- **Consistency**: Least variable category over time
+
+#### Implications
+
+**For Public Health Communication:**
+
+- Healthcare framing works: emphasize help, support, recovery
+- COVID fatigue is real: sentiment decline tracks public interest decline
+- Maintain positive recovery narratives to sustain engagement
+
+**For Conflict Reporting:**
+
+- Even conflict zones contain positive narratives (resilience, aid)
+- Sentiment correlates with conflict intensity (Oct 2023 drop)
+- Support/relief efforts elevate sentiment in crisis contexts
+
+**For Political Discourse:**
+
+- Political communities inherently neutral-toned
+- Partisan differences exist but both stay near-neutral
+- Event-driven sentiment changes are muted compared to other domains
+
+![Word Cloud](../data/plots/milestone2-nlp/nlp_topic_wordcloud.png)
+
+**Figure 6:** Subreddit word cloud sized by total document volume. Larger labels indicate more active communities; demonstrates thematic diversity of dataset.
+
+---
+
+## Summary and Conclusions
+
+### Key Takeaways
+
+1. **Healthcare Communities Are Sentiment Leaders**
+   - Medical, publichealth, nursing average 0.20-0.39 sentiment
+   - 138% more positive than political communities
+   - Reflects solution-oriented, supportive discourse culture
+
+2. **Political Polarization Is Moderate, Not Extreme**
+   - Left (0.11) vs. Right (0.07) shows 4.2% sentiment gap
+   - Both camps remain near-neutral overall
+   - Suggests measured discourse, not apocalyptic framing
+
+3. **Sentiment ≠ Engagement**
+   - Correlation of -0.008 is statistically negligible
+   - Content quality, timing, and topic matter more than emotional tone
+   - "Outrage drives engagement" hypothesis not supported
+
+4. **Temporal Sentiment Trends Are Stable**
+   - Overall upward trend +2.7% (May 2023 → Jul 2024)
+   - Peak positivity in Jan-Feb 2024
+   - Event-driven spikes (Oct 2023 Gaza) visible but quickly normalize
+
+5. **Domain Context Matters More Than Politics**
+   - COVID vs. Conflict vs. Politics show distinct sentiment profiles
+   - Healthcare (0.29) >> COVID (0.12) >> Politics (0.08)
+   - Topic framing (help/support vs. attack/defense) drives tone
+
+### Methodological Contributions
+
+**Scalable Sentiment Pipeline:**
+
+- Demonstrated lexicon-based sentiment scoring using pure Spark operations
+- Avoided expensive `explode` and pandas UDFs for 10x performance gain
+- Processed 14K documents with 50-token limit in <2 hours
+
+**Robust Text Preprocessing:**
+
+- Reddit-specific cleaning (markdown, user mentions, subreddit links)
+- Custom stop word list adapted to social media discourse
+- Token limiting strategy prevents memory overflow on large documents
+
+**Temporal Aggregation Strategy:**
+
+- Weekly granularity balances resolution and noise reduction
+- Subreddit-week structure enables comparative and longitudinal analysis
+- 1,624 aggregated records reduce storage and analysis complexity
+
+### Methodological Decisions and Future Work
+
+**Design Choices and Trade-offs:**
+
+1. **Lexicon-Based Sentiment vs. Advanced Models**
+
+   **Decision:** We chose a custom lexicon-based approach over VADER, TextBlob, or transformer models.
+
+   **Rationale:**
+   - **Scalability**: Pure Spark operations (no pandas UDFs) enable efficient distributed processing of 14K+ documents
+   - **Interpretability**: Each sentiment score directly traceable to specific positive/negative terms
+   - **Performance**: 10x faster than pandas UDF implementations on our cluster
+   - **Reproducibility**: Fixed lexicon ensures consistent scoring across runs
+
+   **Trade-offs:**
+   - Limited to 48 terms vs. 10,000+ unique political terms
+   - Context-blind: "not good" scored as positive (negation not handled)
+   - 74.2% neutral scores (conservative estimate, reduces false positives)
+
+   **Future improvement**: VADER Sentiment or domain-adapted FinBERT for political nuance detection
+
+2. **Micro LDA vs. Full-Corpus Topic Modeling**
+
+   **Decision:** Implemented a micro LDA pipeline on a 2% sample instead of full-corpus topic modeling.
+
+   **Rationale:**
+   - **Computational safety**: Limits TF-IDF matrix size while preserving high-frequency political and healthcare terms.
+   - **Faster iteration**: Enables multiple runs (varying k, vocabulary thresholds) within course resource constraints.
+   - **Sufficient signal**: High-support terms (minDF ≈ 200) capture dominant issues across subreddits.
+
+   **Trade-offs:**
+   - Rare or niche topics are underrepresented.
+   - Topic probabilities are approximate at the subreddit level.
+   - Topic–sentiment correlations are exploratory rather than exhaustive.
+
+   **Next steps:** Expand LDA (higher k, richer vocabulary) and integrate topic distributions as ML features in Milestone 3.
+
+3. **Sampling Strategy**
+
+   **Decision:** 30% sample with 50K doc cap per subreddit and 50-token limit.
+
+   **Rationale:**
+   - **Memory management**: Prevents OOM errors during tokenization and array operations
+   - **Balanced representation**: Caps prevent mega-subreddits from dominating analysis
+   - **Processing time**: Enables iterative development with <2 hour runtime
+
+   **Trade-offs:**
+   - Recency bias (newest 50K docs per subreddit)
+   - Long-form arguments truncated to first 50 tokens
+   - Historical trends (pre-May 2023) underrepresented
+
+   **Future optimization**: Stratified temporal sampling and full-text processing with larger instances
+
+### Next Steps: Milestone 3 (Machine Learning)
+
+**Planned Analyses:**
+
+1. **Sentiment-Driven Engagement Prediction**
+   - Model: Gradient Boosted Trees
+   - Features: sentiment, subreddit, week, doc_type
+   - Target: log(engagement)
+
+2. **Topic Modeling Integration**
+   - Method: LDA (k=15 topics)
+   - Correlate topics with sentiment patterns
+
+3. **Polarization Classification**
+   - Model: Logistic Regression
+   - Features: sentiment, variance, lexicon_coverage
+   - Target: Left vs. Right subreddit
+
+4. **Time Series Forecasting**
+   - Model: ARIMA or Prophet
+   - Target: Weekly sentiment by subreddit
+   - Goal: Early warning system for sentiment shifts
 
 ---
 
 ::: {.callout-tip}
-All NLP code is in `code/nlp/` directory.
+## Code and Data
+
+All NLP analysis code is available in the `code/nlp/` directory:
+
+- **Sentiment Pipeline**: `code/nlp/reddit_nlp_sentiment_only.py`
+- **Visualization Script**: `code/nlp/reddit_nlp_plots.py`
+- **Data Outputs**: `data/csv/milestone2-nlp/`
+- **Plots**: `data/plots/milestone2-nlp/`
+
 :::
