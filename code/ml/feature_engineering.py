@@ -39,10 +39,11 @@ def main(net_id: str) -> None:
     comments_path = f"{base_s3}/comments/"
     submissions_path = f"{base_s3}/submissions/"
 
-    # Local CSV paths (now moved to S3 so workers can read them)
+    # S3 bucket for CSV artifacts (EDA / NLP outputs)
     bucket_csv = f"{net_id}-dsan6000-datasets-new"
 
-    docs_path = f"s3a://{bucket_csv}/ml/milestone2-nlp/docs/*.csv"
+    # Do NOT add *.csv here, let Spark read all files under the prefix
+    docs_path = f"s3a://{bucket_csv}/ml/milestone2-nlp/docs/"
     subreddit_stats_path = f"s3a://{bucket_csv}/ml/milestone1-eda/eda_subreddit_stats.csv"
     topic_subreddit_path = f"s3a://{bucket_csv}/ml/milestone2-nlp/topic_subreddit/nlp_topic_subreddit.csv"
 
