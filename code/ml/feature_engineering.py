@@ -147,7 +147,10 @@ def main(net_id: str) -> None:
     docs_with_reddit = (
         docs_df
         .join(reddit_core, docs_df.doc_id == reddit_core.id, how="left")
+        # Drop the id column from reddit_core
         .drop(reddit_core.id)
+        # Drop duplicate subreddit column from reddit_core to avoid ambiguity
+        .drop(reddit_core.subreddit)
     )
 
     # ------------------------------------------------------------------
