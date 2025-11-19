@@ -151,6 +151,8 @@ def main(net_id: str) -> None:
         .drop(reddit_core.id)
         # Drop duplicate subreddit column from reddit_core to avoid ambiguity
         .drop(reddit_core.subreddit)
+        # Drop duplicate kind column from reddit_core to avoid ambiguity
+        .drop(reddit_core.kind)
     )
 
     # ------------------------------------------------------------------
