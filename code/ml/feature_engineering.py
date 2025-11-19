@@ -39,10 +39,12 @@ def main(net_id: str) -> None:
     comments_path = f"{base_s3}/comments/"
     submissions_path = f"{base_s3}/submissions/"
 
-    # Local CSV paths (relative to project root on master node)
-    docs_path = "data/csv/milestone2-nlp/docs/*.csv"
-    subreddit_stats_path = "data/csv/milestone1-eda/eda_subreddit_stats.csv"
-    topic_subreddit_path = "data/csv/milestone2-nlp/topic_subreddit/nlp_topic_subreddit.csv"
+    # Local CSV paths (now moved to S3 so workers can read them)
+    bucket_csv = f"{net_id}-dsan6000-datasets-new"
+
+    docs_path = f"s3a://{bucket_csv}/ml/milestone2-nlp/docs/*.csv"
+    subreddit_stats_path = f"s3a://{bucket_csv}/ml/milestone1-eda/eda_subreddit_stats.csv"
+    topic_subreddit_path = f"s3a://{bucket_csv}/ml/milestone2-nlp/topic_subreddit/nlp_topic_subreddit.csv"
 
     output_parquet_path = "data/parquet/ml/features"
 
