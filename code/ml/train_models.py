@@ -69,6 +69,8 @@ def train_classification(spark: SparkSession, features_path: str) -> None:
         if c not in exclude_cols
     ]
 
+    df = df.na.fill(0.0, subset=numeric_cols)
+
     # Category features：subreddit, kind
     cat_cols = [c for c in ["subreddit", "kind"] if c in df.columns]
 
@@ -84,6 +86,7 @@ def train_classification(spark: SparkSession, features_path: str) -> None:
     assembler = VectorAssembler(
         inputCols=assembler_inputs,
         outputCol="raw_features"
+        handleInvalid="keep"
     )
 
     scaler = StandardScaler(
@@ -211,6 +214,8 @@ def train_regression(spark: SparkSession, features_path: str) -> None:
         if c not in exclude_cols
     ]
 
+    df = df.na.fill(0.0, subset=numeric_cols)
+
     cat_cols = [c for c in ["subreddit", "kind"] if c in df.columns]
 
     indexers = [
@@ -223,6 +228,7 @@ def train_regression(spark: SparkSession, features_path: str) -> None:
     assembler = VectorAssembler(
         inputCols=assembler_inputs,
         outputCol="raw_features"
+        handleInvalid="keep"
     )
 
     scaler = StandardScaler(
