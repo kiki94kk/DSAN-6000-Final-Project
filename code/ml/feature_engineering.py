@@ -47,7 +47,20 @@ def main(net_id: str) -> None:
     subreddit_stats_path = f"s3a://{bucket_csv}/ml/milestone1-eda/eda_subreddit_stats.csv"
     topic_subreddit_path = f"s3a://{bucket_csv}/ml/milestone2-nlp/topic_subreddit/nlp_topic_subreddit.csv"
 
-    output_parquet_path = "data/parquet/ml/features"
+    # Write ML features to S3 instead of local disk
+    bucket = f"{net_id}-dsan6000-datasets-new"
+    output_parquet_path = f"s3a://{bucket}/ml/features/"
+
+    (
+        features_df
+        .write
+        .mode("overwrite")
+        .parquet(output_parquet_path)
+    )
+
+    print(f"[INFO] Saved ML feature dataset to: {output_parquet_path}")
+    print(f"[INFO] Number of rows: {features_df.count()}")
+
 
     # ------------------------------------------------------------------
     # 2. Load docs-level sentiment & engagement
