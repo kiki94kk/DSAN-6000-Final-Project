@@ -85,7 +85,7 @@ def train_classification(spark: SparkSession, features_path: str) -> None:
 
     assembler = VectorAssembler(
         inputCols=assembler_inputs,
-        outputCol="raw_features"
+        outputCol="raw_features",
         handleInvalid="keep"
     )
 
@@ -227,7 +227,7 @@ def train_regression(spark: SparkSession, features_path: str) -> None:
     assembler_inputs = numeric_cols + indexed_cols
     assembler = VectorAssembler(
         inputCols=assembler_inputs,
-        outputCol="raw_features"
+        outputCol="raw_features",
         handleInvalid="keep"
     )
 
