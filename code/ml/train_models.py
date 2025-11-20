@@ -7,9 +7,10 @@ Train classification and regression models using Spark ML.
 Usage (on master node, from project root):
     spark-submit \
       --master spark://<MASTER_PRIVATE_IP>:7077 \
-      code/ml/train_models.py
+      code/ml/train_models.py ly307
 """
 
+import sys
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 from pyspark.ml import Pipeline
@@ -50,17 +51,25 @@ def train_classification(spark: SparkSession, features_path: str) -> None:
     """Train RandomForest classifier for high engagement prediction."""
     df = spark.read.parquet(features_path)
 
-    # Drop rows with missing labels
+    # Drop data points with null labels
     df = df.dropna(subset=["label_cls"])
 
-    # List feature columns (numeric only)
+    # Feature Columns
+    # This schema：
+    # ['doc_id', 'subreddit', 'kind', 'author',
+    #  'sentiment', 'score', 'num_comments', 'controversiality', 'gilded',
+    #  'hour_of_day', 'day_of_week', 'month', 'text_length', 'has_url', 'over_18_int',
+    #  'num_comments_sub', 'avg_comment_score', 'num_submissions_sub',
+    #  'avg_submission_score', 'total_rows_sub',
+    #  'topic_0' ... 'topic_5',
+    #  'label_cls', 'label_reg']
+    exclude_cols = ["doc_id", "subreddit", "kind", "author", "label_cls", "label_reg"]
     numeric_cols = [
         c for c in df.columns
-        if c not in ["doc_id", "subreddit", "kind", "label_cls", "label_reg", "engagement"]
-        and df.schema[c].dataType.simpleString().startswith(("int", "bigint", "double"))
+        if c not in exclude_cols
     ]
 
-    # Categorical columns to index
+    # Category features：subreddit, kind
     cat_cols = [c for c in ["subreddit", "kind"] if c in df.columns]
 
     # StringIndexer for categorical features
@@ -68,8 +77,8 @@ def train_classification(spark: SparkSession, features_path: str) -> None:
         StringIndexer(inputCol=c, outputCol=f"{c}_idx", handleInvalid="keep")
         for c in cat_cols
     ]
-
     indexed_cols = [f"{c}_idx" for c in cat_cols]
+
     assembler_inputs = numeric_cols + indexed_cols
 
     assembler = VectorAssembler(
@@ -136,7 +145,7 @@ def train_classification(spark: SparkSession, features_path: str) -> None:
     accuracy = acc_eval.evaluate(predictions)
     f1 = f1_eval.evaluate(predictions)
 
-    # Precision & Recall via Multiclass evaluator (approximation)
+    # Precision & Recall
     prec_eval = MulticlassClassificationEvaluator(
         labelCol="label_cls", predictionCol="prediction", metricName="weightedPrecision"
     )
@@ -146,7 +155,7 @@ def train_classification(spark: SparkSession, features_path: str) -> None:
     precision = prec_eval.evaluate(predictions)
     recall = rec_eval.evaluate(predictions)
 
-    # Save evaluation metrics
+    # Save evaluation indicators
     metrics_df = spark.createDataFrame(
         [
             ("RandomForestClassifier", auc, accuracy, precision, recall, f1)
@@ -155,7 +164,7 @@ def train_classification(spark: SparkSession, features_path: str) -> None:
     )
     save_spark_df(metrics_df, "data/csv/ml_classification_evaluation")
 
-    # Save confusion matrix
+    # Confusion Matrix
     conf_df = (
         predictions
         .groupBy("label_cls", "prediction")
@@ -164,7 +173,7 @@ def train_classification(spark: SparkSession, features_path: str) -> None:
     )
     save_spark_df(conf_df, "data/csv/ml_classification_confusion_matrix")
 
-    # Save feature importances
+    # Feature Importance
     rf_model = best_model.stages[-1]  # last stage is RandomForestClassifier
     importances = rf_model.featureImportances.toArray().tolist()
 
@@ -175,7 +184,7 @@ def train_classification(spark: SparkSession, features_path: str) -> None:
 
     save_spark_df(feat_imp_df, "data/csv/ml_feature_importance_classifier")
 
-    # Save sample predictions
+    # Predicted Samples
     sample_pred = (
         predictions
         .select("doc_id", "subreddit", "kind", "label_cls", "probability", "prediction")
@@ -183,7 +192,7 @@ def train_classification(spark: SparkSession, features_path: str) -> None:
     )
     save_spark_df(sample_pred, "data/csv/ml_classification_predictions_sample")
 
-    # Save model pipeline
+    # Save Model
     best_model.write().overwrite().save("code/ml/models/rf_classification_pipeline")
 
     print("[INFO] Classification model training completed.")
@@ -196,10 +205,10 @@ def train_regression(spark: SparkSession, features_path: str) -> None:
 
     df = df.dropna(subset=["label_reg"])
 
+    exclude_cols = ["doc_id", "subreddit", "kind", "author", "label_cls", "label_reg"]
     numeric_cols = [
         c for c in df.columns
-        if c not in ["doc_id", "subreddit", "kind", "label_cls", "label_reg", "engagement"]
-        and df.schema[c].dataType.simpleString().startswith(("int", "bigint", "double"))
+        if c not in exclude_cols
     ]
 
     cat_cols = [c for c in ["subreddit", "kind"] if c in df.columns]
@@ -279,15 +288,14 @@ def train_regression(spark: SparkSession, features_path: str) -> None:
     )
     save_spark_df(metrics_df, "data/csv/ml_regression_evaluation")
 
-    # GBT does not expose featureImportances in the same way as RF.
-    # We still output a placeholder table to keep naming consistent.
+    # Feature Importance Placeholder
     feat_imp_rows = [(col, 0.0) for col in assembler_inputs]
     feat_imp_df = spark.createDataFrame(
         feat_imp_rows, schema="feature string, importance double"
     )
     save_spark_df(feat_imp_df, "data/csv/ml_feature_importance_regressor")
 
-    # Save sample predictions
+    # Predicted Samples
     sample_pred = (
         predictions
         .select("doc_id", "subreddit", "kind", "label_reg", "prediction")
@@ -295,16 +303,21 @@ def train_regression(spark: SparkSession, features_path: str) -> None:
     )
     save_spark_df(sample_pred, "data/csv/ml_regression_predictions_sample")
 
-    # Save model
+    # Save Model
     best_model.write().overwrite().save("code/ml/models/gbt_regression_pipeline")
 
     print("[INFO] Regression model training completed.")
     print(f"[INFO] RMSE={rmse:.4f}, MAE={mae:.4f}, R2={r2:.4f}")
 
 
-def main() -> None:
+def main(net_id: str) -> None:
     spark = build_spark_session()
-    features_path = "data/parquet/ml/features"
+
+    # Place the feature file in S3
+    bucket = f"{net_id}-dsan6000-datasets-new"
+    features_path = f"s3a://{bucket}/ml/features/"
+
+    print(f"[INFO] Reading ML features from: {features_path}")
 
     train_classification(spark, features_path)
     train_regression(spark, features_path)
@@ -313,4 +326,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) < 2:
+        print("Usage: train_models.py <NET_ID>")
+        sys.exit(1)
+    main(sys.argv[1])
