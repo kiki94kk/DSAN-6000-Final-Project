@@ -14,6 +14,7 @@ import sys
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 from pyspark.ml import Pipeline
+from pyspark.ml.functions import vector_to_array
 from pyspark.ml.feature import StringIndexer, VectorAssembler, StandardScaler
 from pyspark.ml.classification import RandomForestClassifier
 from pyspark.ml.regression import GBTRegressor
@@ -187,10 +188,16 @@ def train_classification(spark: SparkSession, features_path: str) -> None:
 
     save_spark_df(feat_imp_df, "data/csv/ml_feature_importance_classifier")
 
-    # Predicted Samples
+    # Extract the probability of the positive class (label=1) and convert it into a scalar column.
+    predictions_with_prob = predictions.withColumn(
+        "prob_positive",
+        vector_to_array("probability")[1]
+    )
+
+    # Save sample predictions
     sample_pred = (
-        predictions
-        .select("doc_id", "subreddit", "kind", "label_cls", "probability", "prediction")
+        predictions_with_prob
+        .select("doc_id", "subreddit", "kind", "label_cls", "prob_positive", "prediction")
         .limit(10000)
     )
     save_spark_df(sample_pred, "data/csv/ml_classification_predictions_sample")
