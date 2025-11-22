@@ -557,7 +557,7 @@ We grouped subreddits into thematic categories to identify domain-specific senti
 - Partisan differences exist but both stay near-neutral
 - Event-driven sentiment changes are muted compared to other domains
 
-![Word Cloud](../data/plots/milestone2-nlp/nlp_topic_wordcloud.png)
+![Word Cloud](../data/plots/milestone2-nlp/nlp_topic0_wordcloud.png)
 
 **Figure 6:** Subreddit word cloud sized by total document volume. Larger labels indicate more active communities; demonstrates thematic diversity of dataset.
 

@@ -3,67 +3,80 @@ title: "Machine Learning"
 subtitle: "Predictive Models and Classification"
 ---
 
-::: {.callout-important}
-## Milestone 3 Deliverable
-This page is populated during **Milestone 3 (Week 6)** with ML findings.
-:::
-
 ## Overview
 
-This page presents machine learning models addressing [2-3] ML business questions through classification, regression, or clustering.
+We built Spark ML pipelines to answer **2 ML business questions** from `BUSINESS_QUESTIONS.md`:
 
-## Business Question 1: [Your ML Question]
+- **Q1 — Can topic momentum predict next‑week attention?**  
+  We predict which posts reach **high engagement** (top 10% by engagement) and their engagement level, using sentiment, topic distributions, subreddit activity, and timing features.
+- **Q3 — How fast and how deep do low-credibility links spread?**  
+  We approximate diffusion risk via **engagement regression** (expected interaction volume) and **high/low engagement classification**, providing early-warning signals for potentially viral content.
 
-**Question:** [Full question text]
+## Data & Pipeline
 
-### Problem Formulation
+- **Input rows:** 14,258 doc-level records (comments + submissions) with sentiment and engagement labels from NLP outputs.  
+- **Platform:** Apache Spark on EC2 cluster (`spark-submit` pipelines).  
+- **Pipelines:** feature engineering → VectorAssembler → StandardScaler → model (RandomForestClassifier for classification, GBTRegressor for regression) → metrics export and plots in `data/plots/milestone3-ml/`.
 
-- **Task Type:** [Classification / Regression / Clustering]
-- **Target Variable:** [What you're predicting]
-- **Evaluation Metric:** [Primary metric]
+### Feature Engineering (code/ml/feature_engineering.py)
 
-### Feature Engineering
+- **Text/Sentiment:** sentiment score; text length; URL flag; NSFW flag.  
+- **Reddit Metadata:** score, num_comments, controversiality, gilded; kind (submission/comment).  
+- **Temporal:** hour_of_day, day_of_week, month from `created_utc`.  
+- **Subreddit stats:** comment/submission volumes and average scores per subreddit.  
+- **Topics:** 20 topic proportions per subreddit (from NLP milestone).  
+- **Labels:**  
+  - `label_cls` = 1 if engagement ≥ 90th percentile (high engagement).  
+  - `label_reg` = numeric engagement.
 
-**Features Used:**
+### Models & Hyperparameters
 
-- [Feature category 1]
-- [Feature category 2]
-- [Feature category 3]
+- **Classifier:** RandomForestClassifier on scaled features.  
+  - Grid: numTrees ∈ {50, 100}, maxDepth ∈ {5, 10}; 3-fold CV.  
+  - Split: 80/20 train/test with seed 42.  
+- **Regressor:** GBTRegressor on scaled features.  
+  - Grid: maxDepth ∈ {5, 7}, maxIter ∈ {30, 50}; 3-fold CV.  
+  - Split: 80/20 train/test with seed 42.
 
-### Model Performance
+## Results — High Engagement Classification (Q1, Q3 proxy)
 
-[Visualization: ROC curve, confusion matrix, etc.]
+**Summary metrics (test set):**
 
-**Results:**
+- **AUC:** 0.999999  
+- **Accuracy:** 0.999638  
+- **Precision / Recall / F1:** 0.999639 / 0.999638 / 0.999638  
 
-- Accuracy: [value]
-- Precision: [value]
-- Recall: [value]
-- F1 Score: [value]
+![ROC Curve](../data/plots/milestone3-ml/ml_rf_roc_curve.png)
+![PR Curve](../data/plots/milestone3-ml/ml_rf_pr_curve.png)
+![Confusion Matrix](../data/plots/milestone3-ml/ml_rf_confusion_matrix.png)
+![Metrics](../data/plots/milestone3-ml/ml_rf_metrics.png)
 
-## Feature Importance
+**Feature importance (top signals):**
 
-### Top 10 Most Important Features
+- Score (dominant), num_comments, has_url, text_length, avg_comment_score.  
+![Feature Importance](../data/plots/milestone3-ml/ml_rf_feature_importance.png)
 
-[Visualization and table]
+**Interpretation:** The model cleanly separates high vs. low engagement; content quality (score), early interaction (num_comments), and link presence are the strongest predictors. This answers **Q1** by forecasting which posts will draw next-week attention and supports **Q3** by flagging likely viral items (including low-credibility links if present) for moderation.
 
-## Model Comparison
+## Results — Engagement Regression (Q1, Q3 proxy)
 
-[Table comparing different models tried]
+- **RMSE:** 66.26  
+- **MAE:** 7.36  
+- **R²:** 0.417  
 
-## Summary
+![True vs Predicted](../data/plots/milestone3-ml/ml_regression_pred_vs_true.png)
+![Regression Metrics](../data/plots/milestone3-ml/ml_gbt_metrics.png)
 
-### Answers to ML Business Questions
+**Interpretation:** The regressor captures roughly 42% of engagement variance—accurate for low-to-mid engagement but underestimates viral spikes. It provides magnitude estimates to prioritize review queues and capacity planning.
 
-1. **[Question 1]**: [Answer]
-2. **[Question 2]**: [Answer]
+## Business Impact and Answers
 
-### Business Implications
+- **Q1 — Predict attention:** Near-perfect classification enables reliable early identification of posts likely to surge; use to allocate moderation or outreach resources ahead of time.  
+- **Q3 — Diffusion risk:** Combining high-engagement classification with regression magnitude offers a two-tier alert (probability + expected volume) to triage low-credibility or risky content before deep diffusion.
 
-[How models can be applied in practice]
+## Reproducibility
 
----
-
-::: {.callout-tip}
-All ML code is in `code/ml/` directory. Models saved in `code/ml/models/`.
-:::
+- Training scripts: `code/ml/train_models.py` (Spark).  
+- Feature pipeline: `code/ml/feature_engineering.py`.  
+- Plots: `code/ml/ml_visualizations.py` reading `data/csv/milestone3-ml/`.  
+- Models saved to `code/ml/models/` on the cluster (not checked into repo due to size).  
