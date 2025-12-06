@@ -115,7 +115,7 @@ To provide market context for our Reddit analysis, we incorporated an external d
 
 ### Sentiment Score Distribution
 
-![Sentiment Distribution](../data/plots/milestone2-nlp/nlp_sentiment_distribution.png)
+![Sentiment Distribution](data/plots/milestone2-nlp/nlp_sentiment_distribution.png)
 
 **Figure 1:** Overall sentiment distribution across 14,258 documents shows concentration near neutral with positive skew.
 
@@ -187,7 +187,7 @@ These topic patterns confirm that subreddit categories align with, but do not fu
 
 ### Top and Bottom Subreddits by Sentiment
 
-![Sentiment by Subreddit](../data/plots/milestone2-nlp/nlp_sentiment_by_subreddit.png)
+![Sentiment by Subreddit](data/plots/milestone2-nlp/nlp_sentiment_by_subreddit.png)
 
 **Figure 2:** Average sentiment across top 15 subreddits by volume. Healthcare communities dominate positive end, political communities cluster near neutral.
 
@@ -266,7 +266,7 @@ We compared sentiment patterns between politically-aligned subreddits:
 
 #### Visualization
 
-![Sentiment Trends](../data/plots/milestone2-nlp/nlp_sentiment_trends.png)
+![Sentiment Trends](data/plots/milestone2-nlp/nlp_sentiment_trends.png)
 
 **Figure 3:** Weekly sentiment trends for top 6 subreddits. Note relatively stable patterns with occasional spikes corresponding to major events.
 
@@ -342,7 +342,7 @@ We analyzed weekly sentiment trends across 14 months to identify:
 - **Account for event-driven spikes** when analyzing causation
 - **Use time-series decomposition** to separate trend vs. seasonality
 
-![Topic Evolution](../data/plots/milestone2-nlp/nlp_topic_evolution.png)
+![Topic Evolution](data/plots/milestone2-nlp/nlp_topic_evolution.png)
 
 **Figure 4:** Document volume evolution over time for top subreddits. Shows sustained activity with periodic spikes aligned with major political events.
 
@@ -453,7 +453,7 @@ $$
 
 #### Visualization
 
-![Sentiment vs Engagement](../data/plots/milestone2-nlp/nlp_sentiment_vs_engagement.png)
+![Sentiment vs Engagement](data/plots/milestone2-nlp/nlp_sentiment_vs_engagement.png)
 
 **Figure 5:** Scatter plot of sentiment vs. log-transformed engagement. Dense clustering near zero engagement with no clear linear trend, confirming weak correlation.
 
@@ -557,7 +557,7 @@ We grouped subreddits into thematic categories to identify domain-specific senti
 - Partisan differences exist but both stay near-neutral
 - Event-driven sentiment changes are muted compared to other domains
 
-![Word Cloud](../data/plots/milestone2-nlp/nlp_topic0_wordcloud.png)
+![Word Cloud](data/plots/milestone2-nlp/nlp_topic0_wordcloud.png)
 
 **Figure 6:** Subreddit word cloud sized by total document volume. Larger labels indicate more active communities; demonstrates thematic diversity of dataset.
 

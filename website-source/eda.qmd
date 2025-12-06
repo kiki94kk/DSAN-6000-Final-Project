@@ -26,7 +26,7 @@ Our filtered dataset contains substantial political discourse data suitable for 
 - Total dataset size: 16.07 GB on disk
 - Time span: 14 months of continuous political discussion data
 
-![Data Quality Overview](../data/plots/milestone1-eda/eda_quality.png)
+![Data Quality Overview](data/plots/milestone1-eda/eda_quality.png)
 
 ### Data Quality Assessment
 
@@ -49,7 +49,7 @@ We extracted temporal features from Unix timestamps and aggregated activity by h
 
 ### Findings
 
-![Hourly Engagement Patterns](../data/plots/milestone1-eda/eda_hourly_patterns.png)
+![Hourly Engagement Patterns](data/plots/milestone1-eda/eda_hourly_patterns.png)
 
 **Peak Activity Windows (UTC):**
 
@@ -96,7 +96,7 @@ We aggregated comments and submissions by month to identify baseline activity pa
 
 ### Findings
 
-![Monthly Activity Trends](../data/plots/milestone1-eda/eda_temporal_patterns.png)
+![Monthly Activity Trends](data/plots/milestone1-eda/eda_temporal_patterns.png)
 
 **Baseline Activity (June 2023 - June 2024):** 1.7M - 2.2M rows per month
 
@@ -157,7 +157,7 @@ We calculated per-subreddit statistics including total activity, average scores,
 
 #### Top Subreddits by Activity
 
-![Subreddit Statistics](../data/plots/milestone1-eda/eda_subreddit_stats.png)
+![Subreddit Statistics](data/plots/milestone1-eda/eda_subreddit_stats.png)
 
 **Most Active Communities:**
 
@@ -176,7 +176,7 @@ We calculated per-subreddit statistics including total activity, average scores,
 
 #### Cross-Metric Correlation Analysis
 
-![Correlation Heatmap](../data/plots/milestone1-eda/eda_correlations_heatmap.png)
+![Correlation Heatmap](data/plots/milestone1-eda/eda_correlations_heatmap.png)
 
 **Volume Metric Correlations (High):**
 
@@ -231,7 +231,7 @@ The divergence between submission scores (correlated with size) and comment scor
 
 ### Score Distribution Patterns
 
-![Score Distribution](../data/plots/milestone1-eda/eda_score_distribution.png)
+![Score Distribution](data/plots/milestone1-eda/eda_score_distribution.png)
 
 The score distribution reveals highly right-skewed patterns characteristic of social media engagement:
 
@@ -257,7 +257,7 @@ The extreme skewness (most content near zero, few items with very high scores) v
 
 ### Top Content Analysis
 
-![Top Comments by Score](../data/plots/milestone1-eda/eda_top_comments_by_score.png)
+![Top Comments by Score](data/plots/milestone1-eda/eda_top_comments_by_score.png)
 
 **Top Comment Characteristics:**
 - Highest score: 31,000+ (exceptional viral comment)
@@ -265,7 +265,7 @@ The extreme skewness (most content near zero, few items with very high scores) v
 - Exponential-like decline: Score decreases smoothly with rank
 - Rank 50 threshold: Approximately 14,000 points
 
-![Top Submissions by Score](../data/plots/milestone1-eda/eda_top_submissions_by_score.png)
+![Top Submissions by Score](data/plots/milestone1-eda/eda_top_submissions_by_score.png)
 
 **Top Submission Characteristics:**
 - Highest score: 89,000+ (nearly 3x highest comment)

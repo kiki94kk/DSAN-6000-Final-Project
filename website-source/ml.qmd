@@ -46,15 +46,15 @@ We built Spark ML pipelines to answer **2 ML business questions** from `BUSINESS
 - **Accuracy:** 0.999638  
 - **Precision / Recall / F1:** 0.999639 / 0.999638 / 0.999638  
 
-![ROC Curve](../data/plots/milestone3-ml/ml_rf_roc_curve.png)
-![PR Curve](../data/plots/milestone3-ml/ml_rf_pr_curve.png)
-![Confusion Matrix](../data/plots/milestone3-ml/ml_rf_confusion_matrix.png)
-![Metrics](../data/plots/milestone3-ml/ml_rf_metrics.png)
+![ROC Curve](data/plots/milestone3-ml/ml_rf_roc_curve.png)
+![PR Curve](data/plots/milestone3-ml/ml_rf_pr_curve.png)
+![Confusion Matrix](data/plots/milestone3-ml/ml_rf_confusion_matrix.png)
+![Metrics](data/plots/milestone3-ml/ml_rf_metrics.png)
 
 **Feature importance (top signals):**
 
 - Score (dominant), num_comments, has_url, text_length, avg_comment_score.  
-![Feature Importance](../data/plots/milestone3-ml/ml_rf_feature_importance.png)
+![Feature Importance](data/plots/milestone3-ml/ml_rf_feature_importance.png)
 
 **Interpretation:** The model cleanly separates high vs. low engagement; content quality (score), early interaction (num_comments), and link presence are the strongest predictors. This answers **Q1** by forecasting which posts will draw next-week attention and supports **Q3** by flagging likely viral items (including low-credibility links if present) for moderation.
 
@@ -64,8 +64,8 @@ We built Spark ML pipelines to answer **2 ML business questions** from `BUSINESS
 - **MAE:** 7.36  
 - **R²:** 0.417  
 
-![True vs Predicted](../data/plots/milestone3-ml/ml_regression_pred_vs_true.png)
-![Regression Metrics](../data/plots/milestone3-ml/ml_gbt_metrics.png)
+![True vs Predicted](data/plots/milestone3-ml/ml_regression_pred_vs_true.png)
+![Regression Metrics](data/plots/milestone3-ml/ml_gbt_metrics.png)
 
 **Interpretation:** The regressor captures roughly 42% of engagement variance—accurate for low-to-mid engagement but underestimates viral spikes. It provides magnitude estimates to prioritize review queues and capacity planning.
 

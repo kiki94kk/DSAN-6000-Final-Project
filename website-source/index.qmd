@@ -1,120 +1,156 @@
 ---
-title: "Project Title"
+title: "Political Reddit Discourse Analysis"
 subtitle: "DSAN 6000 Big Data Analytics - Fall 2024"
 ---
 
-## Team Members
-
-- Team Member 1
-- Team Member 2
-- Team Member 3
-- Team Member 4
-
 ## Project Overview
 
-**High-Level Problem Statement:**
+This project analyzes **29.18 million Reddit posts and comments** from **44 political subreddits** spanning June 2023 to July 2024. Using Apache Spark for distributed processing, we address key business questions through exploratory data analysis, natural language processing, and machine learning to understand engagement dynamics, sentiment patterns, and predictive factors in political online communities.
 
-[Your overarching business problem - e.g., "How can we optimize content strategy and community management for technology-focused Reddit communities?"]
+![Temporal Activity Patterns](data/plots/milestone1-eda/eda_temporal_patterns.png)
 
-### Dataset
+### Dataset at a Glance
 
-- **Source:** Reddit Comments and Submissions
-- **Time Period:** [Your date range]
-- **Subreddits:** [List your chosen subreddits]
-- **Scale:** [Total rows - should be 100M+]
-- **Size:** [Total GB]
+| Metric | Value |
+|--------|-------|
+| **Total Records** | 29.18 million |
+| **Comments** | 28.17 million (96.6%) |
+| **Submissions** | 1.0 million (3.4%) |
+| **Subreddits** | 44 political communities |
+| **Time Period** | June 2023 - July 2024 (14 months) |
+| **Data Size** | 16.07 GB |
+| **Data Quality** | Zero null values in critical fields |
 
-### Business Questions
+**Major Communities Analyzed:** r/politics (11.7M rows), r/Conservative (2.3M), r/UkraineWarVideoReport (2.1M), r/PoliticalHumor (1.5M), r/IsraelPalestine (1.5M), and 39 additional political subreddits.
 
-We address 10 business questions spanning three analytical approaches:
+---
 
-**Exploratory Data Analysis (EDA):**
+## Key Findings
 
-1. [Question 1]
-2. [Question 2]
-3. [Question 3]
-4. [Question 4]
+### Temporal Engagement Patterns
 
-**Natural Language Processing (NLP):**
+- **Peak Activity:** 18:00 UTC (1.70M posts/hour) with 1.76x higher engagement than overnight trough
+- **Optimal Posting Window:** 16:00-19:00 UTC for maximum visibility
+- **Event Impact:** Major political events (e.g., July 2024) can **double baseline activity** (3.6M vs. 1.9M monthly average)
 
-5. [Question 5]
-6. [Question 6]
-7. [Question 7]
+### Sentiment & Community Dynamics
 
-**Machine Learning (ML):**
+- **Healthcare communities** exhibit the most positive sentiment (0.20-0.39)
+- **Political polarization is moderate:** Left-leaning (0.110) vs. Right-leaning (0.068) shows a 4.2% gap
+- **Sentiment does NOT predict engagement** (r = -0.008), contrary to "outrage drives virality" hypothesis
 
-8. [Question 8]
-9. [Question 9]
-10. [Question 10]
+### Predictive Modeling Performance
 
-See [BUSINESS_QUESTIONS.md](https://github.com/your-repo/BUSINESS_QUESTIONS.md) for detailed technical approaches.
+- **High-Engagement Classification:** AUC = 0.9999, Accuracy = 99.96%
+- **Engagement Regression:** R² = 0.417, capturing 42% of variance
+- **Top Predictors:** Score, num_comments, has_url, text_length, subreddit activity metrics
 
-## Methodology
+![Model Performance - ROC Curve](data/plots/milestone3-ml/ml_rf_roc_curve.png)
+
+---
+
+## Business Questions Addressed
+
+### Exploratory Data Analysis (EDA)
+
+1. **What posting times yield the strongest engagement?**
+   Peak at 16:00-19:00 UTC; 1.76x diurnal variation
+
+2. **How do activity levels change around major political events?**
+   70-110% increase during event clusters (July 2024 case study)
+
+3. **How do engagement patterns differ across political subreddits?**
+   Strong volume correlations (r=0.78+), but comment quality independent of size
+
+### Natural Language Processing (NLP)
+
+4. **How polarized are left- and right-leaning communities?**
+   Moderate polarization; 61% higher sentiment in left-leaning communities
+
+5. **What temporal patterns exist in sentiment?**
+   Upward trend (+2.7%) from May 2023 to July 2024; peak in Jan-Feb 2024
+
+6. **Does sentiment reflect engagement patterns?**
+   No significant correlation; content quality matters more than emotional tone
+
+7. **How does sentiment vary across COVID/Political/Conflict communities?**
+   Healthcare (0.29) >> COVID (0.12) >> Politics (0.08)
+
+### Machine Learning (ML)
+
+8. **Can topic momentum predict next-week attention?**
+   Yes - near-perfect classification (AUC=0.9999) for high-engagement posts
+
+9. **How fast and deep do posts spread?**
+   Regression model provides magnitude estimates for prioritizing review queues
+
+---
+
+## Methodology & Technology Stack
 
 ### Data Processing Infrastructure
 
 - **Platform:** Apache Spark cluster on AWS EC2
-- **Processing:** Distributed computing with PySpark
+- **Processing:** Distributed computing with PySpark (MLlib, SQL)
 - **Storage:** Amazon S3 for data lake architecture
-- **Scale:** Processing hundreds of millions of rows
+- **Visualization:** Python (matplotlib, seaborn) + Quarto
 
 ### Analysis Pipeline
 
-1. **Data Acquisition & Filtering** (Milestone 0)
-   - Copy full Reddit dataset from source bucket
-   - Filter to subreddits of interest
-   - Generate dataset statistics
+```
+Data Acquisition → Filtering (44 subreddits) → EDA → NLP (Sentiment + Topics) → ML (Classification + Regression) → Business Insights
+```
 
-2. **Exploratory Data Analysis** (Milestone 1) → [EDA Page](eda.qmd)
-   - Statistical analysis
-   - Temporal patterns
-   - Community comparisons
-
-3. **Natural Language Processing** (Milestone 2) → [NLP Page](nlp.qmd)
-   - Sentiment analysis
-   - Topic modeling
-   - Text mining
-
-4. **Machine Learning** (Milestone 3) → [ML Page](ml.qmd)
-   - Feature engineering
-   - Model training and evaluation
-   - Prediction and classification
-
-5. **Final Analysis** (Milestone 4) → [Conclusion](conclusion.qmd)
-   - Synthesis of findings
-   - Business recommendations
-
-## Key Findings Preview
-
-::: {.callout-note}
-## Coming Soon
-Key findings will be populated as analysis progresses through each milestone.
-:::
-
-### Major Insights
-
-1. [Finding 1 - from EDA]
-2. [Finding 2 - from NLP]
-3. [Finding 3 - from ML]
-
-### Business Impact
-
-[Summary of how your findings address the high-level problem and provide actionable recommendations]
-
-## Navigation
-
-Use the navigation bar above to explore:
-
-- **[EDA](eda.qmd)**: Exploratory data analysis with statistical insights and temporal patterns
-- **[NLP](nlp.qmd)**: Natural language processing analysis including sentiment and topics
-- **[ML](ml.qmd)**: Machine learning models and predictions
-- **[Conclusion](conclusion.qmd)**: Summary of findings and recommendations
-
-## Repository
-
-- **GitHub:** [Link to your repository]
-- **Documentation:** All code, data outputs, and analysis documentation available in repository
+| Milestone | Focus | Key Outputs |
+|-----------|-------|-------------|
+| **0** | Data Acquisition | Filtered 29.18M records from Reddit archives |
+| **1** | [EDA](eda.qmd) | Temporal patterns, subreddit statistics, correlations |
+| **2** | [NLP](nlp.qmd) | Sentiment analysis, topic modeling (LDA), polarization metrics |
+| **3** | [ML](ml.qmd) | RandomForest classifier, GBT regressor, feature importance |
+| **4** | [Conclusion](conclusion.qmd) | Business recommendations, limitations, future work |
 
 ---
 
-*Last updated: [Date]*
+## Business Value
+
+### For Content Strategists
+
+- **Optimal Posting:** Schedule content during 16:00-19:00 UTC for maximum reach
+- **Event Preparation:** Allocate 2x resources during major political events
+- **Community Targeting:** Healthcare framing yields most positive reception
+
+### For Platform Operations
+
+- **Capacity Planning:** Infrastructure must handle 1.76x peak-to-trough variation
+- **Moderation Scaling:** Surge staffing needed during political event clusters
+- **Early Warning:** ML model flags high-engagement posts for proactive review
+
+### For Researchers
+
+- **Polarization Insights:** Political discourse is more moderate than expected
+- **Engagement Drivers:** Content quality trumps emotional tone
+- **Temporal Controls:** Account for diurnal and event-driven patterns in analysis
+
+---
+
+## Navigation
+
+| Page | Description |
+|------|-------------|
+| **[EDA](eda.qmd)** | Statistical analysis, temporal patterns, subreddit comparisons |
+| **[NLP](nlp.qmd)** | Sentiment analysis, topic modeling, polarization metrics |
+| **[ML](ml.qmd)** | Predictive models, classification, regression results |
+| **[Conclusion](conclusion.qmd)** | Summary of findings, recommendations, future work |
+
+---
+
+## Repository
+
+- **GitHub:** [gu-dsan6000/fall-2025-project-team14](https://github.com/gu-dsan6000/fall-2025-project-team14)
+- **Code:** `code/eda/`, `code/nlp/`, `code/ml/`
+- **Data Outputs:** `data/csv/`, `data/plots/`
+- **Documentation:** Full analysis notebooks and scripts in repository
+
+---
+
+*Last updated: December 2024*

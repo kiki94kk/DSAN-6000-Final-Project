@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: ../docs
+  post-render:
+    - "./copy-plots.sh"
 
 website:
   title: "DSAN 6000 Big Data Project"
@@ -30,4 +32,3 @@ format:
     toc-depth: 3
     code-fold: false
     code-tools: false
-    embed-resources: true
