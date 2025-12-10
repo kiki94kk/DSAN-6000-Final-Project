@@ -228,12 +228,26 @@ def main(net_id: str):
     # ------------------------------------------------------------------
     # 10. Select final ML columns
     # ------------------------------------------------------------------
+    # NOTE: we intentionally DROP `score` from ML features to avoid
+    # data leakage, because Reddit score is already a direct signal
+    # of engagement.
     feature_cols = [
-        "sentiment", "score", "num_comments", "controversiality", "gilded",
-        "hour_of_day", "day_of_week", "month",
-        "text_length", "has_url", "over_18_int",
-        "num_comments_sub", "avg_comment_score",
-        "num_submissions_sub", "avg_submission_score", "total_rows_sub"
+        "sentiment",
+        # "score",  # removed to avoid data leakage
+        "num_comments",
+        "controversiality",
+        "gilded",
+        "hour_of_day",
+        "day_of_week",
+        "month",
+        "text_length",
+        "has_url",
+        "over_18_int",
+        "num_comments_sub",
+        "avg_comment_score",
+        "num_submissions_sub",
+        "avg_submission_score",
+        "total_rows_sub",
     ] + topic_cols
 
     id_cols = ["doc_id", "subreddit", "kind", "author"]

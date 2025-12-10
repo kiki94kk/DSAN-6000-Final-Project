@@ -59,16 +59,24 @@ def train_classification(
     # Drop data points with null labels
     df = df.dropna(subset=["label_cls"])
 
-    # Feature Columns
-    # Schema roughly:
+    # Feature columns:
     # ['doc_id', 'subreddit', 'kind', 'author',
-    #  'sentiment', 'score', 'num_comments', 'controversiality', 'gilded',
-    #  'hour_of_day', 'day_of_week', 'month', 'text_length', 'has_url', 'over_18_int',
-    #  'num_comments_sub', 'avg_comment_score', 'num_submissions_sub',
-    #  'avg_submission_score', 'total_rows_sub',
-    #  'topic_0' ... 'topic_5',
+    #  'sentiment', 'num_comments', 'controversiality', 'gilded',
+    #  'hour_of_day', 'day_of_week', 'month', 'text_length', 'has_url',
+    #  'over_18_int', 'num_comments_sub', 'avg_comment_score',
+    #  'num_submissions_sub', 'avg_submission_score', 'total_rows_sub',
+    #  'topic_0' ... 'topic_k',
     #  'label_cls', 'label_reg']
-    exclude_cols = ["doc_id", "subreddit", "kind", "author", "label_cls", "label_reg"]
+    # NOTE: we explicitly EXCLUDE `score` here to avoid data leakage.
+    exclude_cols = [
+        "doc_id",
+        "subreddit",
+        "kind",
+        "author",
+        "label_cls",
+        "label_reg",
+        "score",  # do not use Reddit score as a feature
+    ]
     numeric_cols = [
         c for c in df.columns
         if c not in exclude_cols
@@ -223,7 +231,16 @@ def train_regression(
 
     df = df.dropna(subset=["label_reg"])
 
-    exclude_cols = ["doc_id", "subreddit", "kind", "author", "label_cls", "label_reg"]
+    # Again, explicitly drop `score` to avoid using it in regression
+    exclude_cols = [
+        "doc_id",
+        "subreddit",
+        "kind",
+        "author",
+        "label_cls",
+        "label_reg",
+        "score",  # avoid using Reddit score as a regressor
+    ]
     numeric_cols = [
         c for c in df.columns
         if c not in exclude_cols
