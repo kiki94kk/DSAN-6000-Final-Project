@@ -67,35 +67,6 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -153,40 +124,23 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#executive-summary" id="toc-executive-summary" class="nav-link active" data-scroll-target="#executive-summary">Executive Summary</a></li>
-  <li><a href="#methodology" id="toc-methodology" class="nav-link" data-scroll-target="#methodology">Methodology</a>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#lda-topic-modeling-results" id="toc-lda-topic-modeling-results" class="nav-link" data-scroll-target="#lda-topic-modeling-results">LDA Topic Modeling Results</a>
   <ul class="collapse">
-  <li><a href="#technical-architecture" id="toc-technical-architecture" class="nav-link" data-scroll-target="#technical-architecture">Technical Architecture</a></li>
-  <li><a href="#text-preprocessing" id="toc-text-preprocessing" class="nav-link" data-scroll-target="#text-preprocessing">Text Preprocessing</a></li>
-  <li><a href="#sentiment-scoring-method" id="toc-sentiment-scoring-method" class="nav-link" data-scroll-target="#sentiment-scoring-method">Sentiment Scoring Method</a></li>
-  <li><a href="#feature-engineering-and-topic-modeling" id="toc-feature-engineering-and-topic-modeling" class="nav-link" data-scroll-target="#feature-engineering-and-topic-modeling">Feature Engineering and Topic Modeling</a></li>
+  <li><a href="#topic-0-moderation-and-civility" id="toc-topic-0-moderation-and-civility" class="nav-link" data-scroll-target="#topic-0-moderation-and-civility">Topic 0: Moderation and Civility</a></li>
+  <li><a href="#topic-1-u.s.-elections-and-partisan-voting" id="toc-topic-1-u.s.-elections-and-partisan-voting" class="nav-link" data-scroll-target="#topic-1-u.s.-elections-and-partisan-voting">Topic 1: U.S. Elections and Partisan Voting</a></li>
+  <li><a href="#topic-2-israelpalestine-and-middle-east-conflict" id="toc-topic-2-israelpalestine-and-middle-east-conflict" class="nav-link" data-scroll-target="#topic-2-israelpalestine-and-middle-east-conflict">Topic 2: Israel–Palestine and Middle East Conflict</a></li>
+  <li><a href="#topic-3-general-political-commentary" id="toc-topic-3-general-political-commentary" class="nav-link" data-scroll-target="#topic-3-general-political-commentary">Topic 3: General Political Commentary</a></li>
+  <li><a href="#topic-4-community-help-and-medical-support" id="toc-topic-4-community-help-and-medical-support" class="nav-link" data-scroll-target="#topic-4-community-help-and-medical-support">Topic 4: Community Help and Medical Support</a></li>
   </ul></li>
-  <li><a href="#dataset-overview" id="toc-dataset-overview" class="nav-link" data-scroll-target="#dataset-overview">Dataset Overview</a>
+  <li><a href="#topic-evolution-over-time" id="toc-topic-evolution-over-time" class="nav-link" data-scroll-target="#topic-evolution-over-time">Topic Evolution Over Time</a></li>
+  <li><a href="#sentiment-analysis" id="toc-sentiment-analysis" class="nav-link" data-scroll-target="#sentiment-analysis">Sentiment Analysis</a>
   <ul class="collapse">
-  <li><a href="#external-dataset-yahoo-finance" id="toc-external-dataset-yahoo-finance" class="nav-link" data-scroll-target="#external-dataset-yahoo-finance">External Dataset: Yahoo Finance</a></li>
-  <li><a href="#sentiment-score-distribution" id="toc-sentiment-score-distribution" class="nav-link" data-scroll-target="#sentiment-score-distribution">Sentiment Score Distribution</a></li>
+  <li><a href="#sentiment-by-subreddit" id="toc-sentiment-by-subreddit" class="nav-link" data-scroll-target="#sentiment-by-subreddit">Sentiment by Subreddit</a></li>
   </ul></li>
-  <li><a href="#sentiment-analysis-findings" id="toc-sentiment-analysis-findings" class="nav-link" data-scroll-target="#sentiment-analysis-findings">Sentiment Analysis Findings</a>
-  <ul class="collapse">
-  <li><a href="#overall-sentiment-landscape" id="toc-overall-sentiment-landscape" class="nav-link" data-scroll-target="#overall-sentiment-landscape">Overall Sentiment Landscape</a></li>
-  <li><a href="#sentiment-by-community-type" id="toc-sentiment-by-community-type" class="nav-link" data-scroll-target="#sentiment-by-community-type">Sentiment by Community Type</a></li>
-  <li><a href="#topic-modeling-highlights-micro-lda" id="toc-topic-modeling-highlights-micro-lda" class="nav-link" data-scroll-target="#topic-modeling-highlights-micro-lda">Topic Modeling Highlights (Micro LDA)</a></li>
-  <li><a href="#top-and-bottom-subreddits-by-sentiment" id="toc-top-and-bottom-subreddits-by-sentiment" class="nav-link" data-scroll-target="#top-and-bottom-subreddits-by-sentiment">Top and Bottom Subreddits by Sentiment</a></li>
-  </ul></li>
-  <li><a href="#business-questions-answered" id="toc-business-questions-answered" class="nav-link" data-scroll-target="#business-questions-answered">Business Questions Answered</a>
-  <ul class="collapse">
-  <li><a href="#question-1-how-polarized-are-left--and-right-leaning-communities" id="toc-question-1-how-polarized-are-left--and-right-leaning-communities" class="nav-link" data-scroll-target="#question-1-how-polarized-are-left--and-right-leaning-communities">Question 1: How Polarized Are Left- and Right-Leaning Communities?</a></li>
-  <li><a href="#question-2-what-posting-timespatterns-yield-strongest-sentiment-patterns" id="toc-question-2-what-posting-timespatterns-yield-strongest-sentiment-patterns" class="nav-link" data-scroll-target="#question-2-what-posting-timespatterns-yield-strongest-sentiment-patterns">Question 2: What Posting Times/Patterns Yield Strongest Sentiment Patterns?</a></li>
-  <li><a href="#question-3-does-sentiment-effectively-reflect-user-engagement-patterns" id="toc-question-3-does-sentiment-effectively-reflect-user-engagement-patterns" class="nav-link" data-scroll-target="#question-3-does-sentiment-effectively-reflect-user-engagement-patterns">Question 3: Does Sentiment Effectively Reflect User Engagement Patterns?</a></li>
-  <li><a href="#question-4-how-did-sentiment-vary-across-covid-19-vs.-political-vs.-conflict-subreddits" id="toc-question-4-how-did-sentiment-vary-across-covid-19-vs.-political-vs.-conflict-subreddits" class="nav-link" data-scroll-target="#question-4-how-did-sentiment-vary-across-covid-19-vs.-political-vs.-conflict-subreddits">Question 4: How Did Sentiment Vary Across COVID-19 vs.&nbsp;Political vs.&nbsp;Conflict Subreddits?</a></li>
-  </ul></li>
-  <li><a href="#summary-and-conclusions" id="toc-summary-and-conclusions" class="nav-link" data-scroll-target="#summary-and-conclusions">Summary and Conclusions</a>
-  <ul class="collapse">
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">Key Takeaways</a></li>
-  <li><a href="#methodological-contributions" id="toc-methodological-contributions" class="nav-link" data-scroll-target="#methodological-contributions">Methodological Contributions</a></li>
-  <li><a href="#methodological-decisions-and-future-work" id="toc-methodological-decisions-and-future-work" class="nav-link" data-scroll-target="#methodological-decisions-and-future-work">Methodological Decisions and Future Work</a></li>
-  <li><a href="#next-steps-milestone-3-machine-learning" id="toc-next-steps-milestone-3-machine-learning" class="nav-link" data-scroll-target="#next-steps-milestone-3-machine-learning">Next Steps: Milestone 3 (Machine Learning)</a></li>
-  </ul></li>
+  <li><a href="#sentiment-trends-over-time" id="toc-sentiment-trends-over-time" class="nav-link" data-scroll-target="#sentiment-trends-over-time">Sentiment Trends Over Time</a></li>
+  <li><a href="#sentiment-vs.-engagement" id="toc-sentiment-vs.-engagement" class="nav-link" data-scroll-target="#sentiment-vs.-engagement">Sentiment vs.&nbsp;Engagement</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -196,7 +150,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Natural Language Processing</h1>
-<p class="subtitle lead">Sentiment Analysis of Political Reddit Discourse</p>
+<p class="subtitle lead">Sentiment Scoring and Topic Modeling</p>
 </div>
 
 
@@ -213,1118 +167,113 @@ window.Quarto = {
 </header>
 
 
-<section id="executive-summary" class="level2">
-<h2 class="anchored" data-anchor-id="executive-summary">Executive Summary</h2>
-<p>This Natural Language Processing analysis examines political discourse across <strong>44 politically oriented subreddits</strong> over a 14-month period (May 2023 - July 2024). Using Apache Spark for distributed text processing, we analyzed <strong>14,258 documents</strong> to extract sentiment patterns, community polarization metrics, and temporal trends.</p>
-<p><strong>Key Findings:</strong></p>
-<ul>
-<li><strong>Healthcare communities</strong> (medical, publichealth, epidemiology) exhibit the most positive sentiment (0.20–0.39), while <strong>conservative political communities</strong> show the lowest sentiment scores (0.06–0.07).</li>
-<li><strong>Political polarization</strong> is moderate: left-leaning communities average 0.110 sentiment vs.&nbsp;0.068 for right-leaning communities (61% difference).</li>
-<li><strong>Sentiment shows a slight upward trend</strong> from May 2023 (0.11) to February 2024 (0.15), indicating moderating discourse over time.</li>
-<li><strong>Engagement and sentiment show a weak correlation</strong> (-0.008), suggesting extreme sentiment does not drive interaction.</li>
-</ul>
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>We apply NLP to the text fields (<code>title</code>, <code>selftext</code>, and <code>body</code>) to build features for several of our questions. Text is first preprocessed by lowercasing, removing URLs and simple markup, and tokenizing, and we then compute document-level sentiment scores using a small lexicon-based method implemented entirely in Spark (no external model calls). The resulting sentiment scores can be aggregated by subreddit and by time.</p>
+<p>For structural themes, we train a <strong>Latent Dirichlet Allocation (LDA)</strong> model on a sample of documents after stopword removal, lemmatization, and rare term filtering. We set the number of topics to <strong>five</strong> to keep the model interpretable while still covering the main issue areas. For each topic, we inspect the top ten terms by probability.</p>
 <hr>
 </section>
-<section id="methodology" class="level2">
-<h2 class="anchored" data-anchor-id="methodology">Methodology</h2>
-<section id="technical-architecture" class="level3">
-<h3 class="anchored" data-anchor-id="technical-architecture">Technical Architecture</h3>
-<p>Our NLP pipeline was implemented using <strong>PySpark MLlib</strong> for scalable text processing:</p>
-<pre><code>Raw Text → Text Cleaning → Tokenization → Stop Word Removal →
-Token Limiting → Lexicon-Based Sentiment Scoring → Aggregation</code></pre>
-</section>
-<section id="text-preprocessing" class="level3">
-<h3 class="anchored" data-anchor-id="text-preprocessing">Text Preprocessing</h3>
-<p><strong>Step 1: Text Cleaning</strong></p>
-<ul>
-<li><strong>URL removal</strong>: <code>https?://\S+|www\.\S+</code></li>
-<li><strong>Markdown quote removal</strong>: <code>(?m)^\s*&gt;.*$</code></li>
-<li><strong>User mention removal</strong>: <code>u/[username]</code>, <code>@[username]</code></li>
-<li><strong>Subreddit reference removal</strong>: <code>r/[subreddit]</code></li>
-<li><strong>Code block removal</strong>: <code>```code```</code></li>
-<li><strong>HTML entity removal</strong>: <code>&amp;[entity];</code></li>
-<li><strong>Character normalization</strong>: Keep only <code>[a-z0-9\s\'-]</code></li>
-<li><strong>Whitespace normalization</strong>: Collapse multiple spaces</li>
-</ul>
-<p><strong>Example transformation:</strong></p>
-<pre><code>Input:  "Check out https://example.com! u/johndoe said &amp;amp; I agree"
-Output: "check out said i agree"</code></pre>
-<p><strong>Step 2: Tokenization</strong></p>
-<ul>
-<li><strong>Regex tokenization</strong>: Split on non-word characters (<code>\W+</code>)</li>
-<li><strong>Stop word removal</strong>: Default English + custom Reddit terms
-<ul>
-<li>Custom additions: <code>["amp", "im", "reddit", "subreddit", "edit", "deleted", "removed"]</code></li>
-</ul></li>
-<li><strong>Token limiting</strong>: Cap at 50 tokens per document to prevent memory overflow</li>
-</ul>
-</section>
-<section id="sentiment-scoring-method" class="level3">
-<h3 class="anchored" data-anchor-id="sentiment-scoring-method">Sentiment Scoring Method</h3>
-<p>We implemented a <strong>custom lexicon-based sentiment classifier</strong> using pure Spark operations:</p>
-<p><strong>Positive Lexicon (20 terms):</strong></p>
-<pre><code>good, great, excellent, love, like, amazing, awesome, win, happy, safe,
-help, support, recover, hope, progress, best, thank, brave, rescue, relief</code></pre>
-<p><strong>Negative Lexicon (28 terms):</strong></p>
-<pre><code>bad, terrible, awful, hate, dislike, horrible, lose, sad, unsafe, crisis,
-fear, worse, worst, angry, scared, dead, death, violence, fraud, scam,
-injury, hurt, attack, panic, storm, disaster, earthquake, flood</code></pre>
-<p><strong>Scoring Formula:</strong> <span class="math display">\[
-\text{sentiment} = \frac{\text{positive\_count} - \text{negative\_count}}{\max(\text{positive\_count} + \text{negative\_count}, 1)}
-\]</span></p>
-<p><strong>Score Range:</strong> [-1.0, 1.0]</p>
-<ul>
-<li><strong>1.0</strong>: Purely positive (only positive lexicon terms present)</li>
-<li><strong>0.0</strong>: Neutral (no lexicon terms or equal positive/negative)</li>
-<li><strong>-1.0</strong>: Purely negative (only negative lexicon terms present)</li>
-</ul>
-<p>This approach leverages Spark’s native array operations (<code>array_intersect</code>, <code>size</code>) for efficient distributed computation without requiring external libraries or UDFs.</p>
-</section>
-<section id="feature-engineering-and-topic-modeling" class="level3">
-<h3 class="anchored" data-anchor-id="feature-engineering-and-topic-modeling">Feature Engineering and Topic Modeling</h3>
-<p>In addition to lexicon-based sentiment, we implemented a <strong>micro-scale topic modeling pipeline</strong> using TF-IDF features and Latent Dirichlet Allocation (LDA):</p>
-<ul>
-<li><strong>Vectorization</strong>: <code>CountVectorizer</code> + <code>IDF</code> to construct a 10,000-term TF-IDF vocabulary (minDF = 200).</li>
-<li><strong>LDA configuration</strong>: <code>k = 6</code> topics, <code>maxIter = 6</code>, fitted on a 2% stratified sample for computational safety.</li>
-<li><strong>Outputs</strong>:
-<ul>
-<li>Topic–term weights with top keywords per topic (<code>nlp_topic_keywords_micro.csv</code>).</li>
-<li>Subreddit–topic distributions averaged at the subreddit level (<code>nlp_topic_distribution_by_subreddit_micro.csv</code>).</li>
-</ul></li>
-</ul>
-<p>These topic features provide coarse-grained issue clusters (e.g., healthcare, COVID recovery, international conflict, partisan debate) and will be reused as structured inputs to ML models in Milestone 3.</p>
-<hr>
-</section>
-</section>
-<section id="dataset-overview" class="level2">
-<h2 class="anchored" data-anchor-id="dataset-overview">Dataset Overview</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Metric</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Total Documents Analyzed</strong></td>
-<td>14,258</td>
-</tr>
-<tr class="even">
-<td><strong>Comments</strong></td>
-<td>13,284 (93.2%)</td>
-</tr>
-<tr class="odd">
-<td><strong>Submissions</strong></td>
-<td>974 (6.8%)</td>
-</tr>
-<tr class="even">
-<td><strong>Subreddits Covered</strong></td>
-<td>44</td>
-</tr>
-<tr class="odd">
-<td><strong>Time Period</strong></td>
-<td>May 2023 - July 2024 (14 months)</td>
-</tr>
-<tr class="even">
-<td><strong>Temporal Records</strong></td>
-<td>1,624 subreddit-week combinations</td>
-</tr>
-<tr class="odd">
-<td><strong>Processing Platform</strong></td>
-<td>Apache Spark on AWS EC2 cluster</td>
-</tr>
-</tbody>
-</table>
-<section id="external-dataset-yahoo-finance" class="level3">
-<h3 class="anchored" data-anchor-id="external-dataset-yahoo-finance">External Dataset: Yahoo Finance</h3>
-<p>To provide market context for our Reddit analysis, we incorporated an external dataset from Yahoo Finance via the <code>yfinance</code> Python API. This dataset contains daily market indicators such as closing price, trading volume, and volatility for benchmarks including the S&amp;P 500 index and the VIX volatility index. These financial time series can be calendar-aligned with Reddit activity (post and comment volume, sentiment, and topic intensities) to explore potential lead–lag relationships between political discussion intensity and market uncertainty or investor attention. The full integration of these market features is planned for subsequent ML-focused milestones.</p>
-</section>
-<section id="sentiment-score-distribution" class="level3">
-<h3 class="anchored" data-anchor-id="sentiment-score-distribution">Sentiment Score Distribution</h3>
+<section id="lda-topic-modeling-results" class="level2">
+<h2 class="anchored" data-anchor-id="lda-topic-modeling-results">LDA Topic Modeling Results</h2>
+<p>The LDA model recovers interpretable themes that align with major issue areas in the dataset.</p>
+<section id="topic-0-moderation-and-civility" class="level3">
+<h3 class="anchored" data-anchor-id="topic-0-moderation-and-civility">Topic 0: Moderation and Civility</h3>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="data/plots/milestone2-nlp/nlp_sentiment_distribution.png" class="img-fluid figure-img"></p>
-<figcaption>Sentiment Distribution</figcaption>
+<p><img src="data/plots/milestone2-nlp/nlp_topic0_wordcloud.png" class="img-fluid figure-img"></p>
+<figcaption>Topic 0</figcaption>
 </figure>
 </div>
-<p><strong>Figure 1:</strong> Overall sentiment distribution across 14,258 documents shows concentration near neutral with positive skew.</p>
-<p>Across all documents:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Sentiment Category</th>
-<th>Count</th>
-<th>Percentage</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Neutral (0.0)</strong></td>
-<td>10,584</td>
-<td>74.2%</td>
-</tr>
-<tr class="even">
-<td><strong>Positive (1.0)</strong></td>
-<td>2,756</td>
-<td>19.3%</td>
-</tr>
-<tr class="odd">
-<td><strong>Negative (-1.0)</strong></td>
-<td>789</td>
-<td>5.5%</td>
-</tr>
-<tr class="even">
-<td><strong>Mixed (-0.33, 0.33, etc.)</strong></td>
-<td>129</td>
-<td>0.9%</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Statistical Summary:</strong></p>
-<ul>
-<li><strong>Mean sentiment</strong>: 0.141 (slightly positive)</li>
-<li><strong>Standard deviation</strong>: 0.101</li>
-<li><strong>Range</strong>: [-1.0, 1.0]</li>
-</ul>
-<p><strong>Note:</strong> The high proportion of neutral scores (74.2%) reflects our lexicon-based approach, where documents without matching lexicon terms receive a 0.0 score. This provides a conservative sentiment estimate.</p>
-<hr>
+<p>Topic 0 is dominated by terms such as <strong>please</strong>, <strong>questions</strong>, <strong>civil</strong>, <strong>message</strong>, <strong>moderators</strong>, and <strong>bot</strong>. This topic captures meta-discussion about moderation, rule enforcement, and automated messages that remind users to stay civil or to contact the moderators. It appears frequently in rule reminder comments and sticky posts that structure conversation rather than express political opinions.</p>
 </section>
-</section>
-<section id="sentiment-analysis-findings" class="level2">
-<h2 class="anchored" data-anchor-id="sentiment-analysis-findings">Sentiment Analysis Findings</h2>
-<section id="overall-sentiment-landscape" class="level3">
-<h3 class="anchored" data-anchor-id="overall-sentiment-landscape">Overall Sentiment Landscape</h3>
-<p><strong>Descriptive Statistics (1,624 subreddit-week records):</strong></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Metric</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Mean</td>
-<td>0.1411</td>
-</tr>
-<tr class="even">
-<td>Std Dev</td>
-<td>0.1014</td>
-</tr>
-<tr class="odd">
-<td>Min</td>
-<td>-1.0000</td>
-</tr>
-<tr class="even">
-<td>25th Percentile</td>
-<td>0.0889</td>
-</tr>
-<tr class="odd">
-<td>Median</td>
-<td>0.1245</td>
-</tr>
-<tr class="even">
-<td>75th Percentile</td>
-<td>0.1768</td>
-</tr>
-<tr class="odd">
-<td>Max</td>
-<td>1.0000</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Interpretation:</strong></p>
-<ul>
-<li><strong>Positive bias</strong>: The median sentiment (0.12) indicates a slight positive tendency across political subreddits.</li>
-<li><strong>Moderate variability</strong>: A standard deviation of 0.10 suggests reasonable consistency with some outliers.</li>
-<li><strong>Right-skewed distribution</strong>: Most subreddits cluster in the 0.09–0.18 range.</li>
-</ul>
-</section>
-<section id="sentiment-by-community-type" class="level3">
-<h3 class="anchored" data-anchor-id="sentiment-by-community-type">Sentiment by Community Type</h3>
-<p>We categorized subreddits into thematic groups to identify domain-specific patterns:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 24%">
-<col style="width: 36%">
-<col style="width: 39%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Category</th>
-<th>Avg Sentiment</th>
-<th>Interpretation</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Healthcare</strong></td>
-<td>0.286</td>
-<td>Highly positive; focus on help, recovery, support</td>
-</tr>
-<tr class="even">
-<td><strong>COVID-19</strong></td>
-<td>0.120</td>
-<td>Moderately positive; supportive community discourse</td>
-</tr>
-<tr class="odd">
-<td><strong>International Conflict</strong></td>
-<td>0.126</td>
-<td>Slightly positive despite conflict topics</td>
-</tr>
-<tr class="even">
-<td><strong>US Politics (Left)</strong></td>
-<td>0.110</td>
-<td>Moderate positive</td>
-</tr>
-<tr class="odd">
-<td><strong>US Politics (Right)</strong></td>
-<td>0.068</td>
-<td>Near-neutral to slightly positive</td>
-</tr>
-<tr class="even">
-<td><strong>Climate/Environment</strong></td>
-<td>0.132</td>
-<td>Moderately positive; action-oriented language</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Key Insight:</strong> Healthcare and medical communities use significantly more positive language, likely due to recovery narratives, gratitude, and support networks. Political subreddits show more reserved sentiment, with right-leaning communities notably lower.</p>
-</section>
-<section id="topic-modeling-highlights-micro-lda" class="level3">
-<h3 class="anchored" data-anchor-id="topic-modeling-highlights-micro-lda">Topic Modeling Highlights (Micro LDA)</h3>
-<p>We complemented lexicon-based sentiment with a <strong>micro-scale LDA model</strong> (6 topics, 2% sample) to uncover coarse-grained issue clusters:</p>
-<ul>
-<li><strong>Electoral politics topic</strong>: Dominated by terms such as “trump,” “vote,” “republicans,” “biden,” and “election,” with highest probabilities in <code>Republican</code>, <code>democrats</code>, <code>PoliticalDiscussion</code>, <code>PoliticalHumor</code>, and <code>politics</code>.</li>
-<li><strong>Israel–Palestine conflict topic</strong>: Centered on terms like “israel,” “jews,” “war,” and “palestinians,” concentrated in subreddits such as <code>IsraelPalestine</code>, <code>Gaza</code>, <code>Israel</code>, <code>Palestine</code>, and <code>geopolitics</code>.</li>
-<li><strong>Healthcare and COVID support topics</strong>: Topics containing “medical,” “community,” and long‑COVID–related language load heavily on <code>medical</code>, <code>publichealth</code>, <code>epidemiology</code>, <code>nursing</code>, <code>COVID19_support</code>, and <code>covidlonghaulers</code>, reinforcing our sentiment-based finding that healthcare communities are both highly active and consistently positive.</li>
-</ul>
-<p>These topic patterns confirm that subreddit categories align with, but do not fully determine, the latent issue structure across political Reddit.</p>
-</section>
-<section id="top-and-bottom-subreddits-by-sentiment" class="level3">
-<h3 class="anchored" data-anchor-id="top-and-bottom-subreddits-by-sentiment">Top and Bottom Subreddits by Sentiment</h3>
+<section id="topic-1-u.s.-elections-and-partisan-voting" class="level3">
+<h3 class="anchored" data-anchor-id="topic-1-u.s.-elections-and-partisan-voting">Topic 1: U.S. Elections and Partisan Voting</h3>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="data/plots/milestone2-nlp/nlp_sentiment_by_subreddit.png" class="img-fluid figure-img"></p>
-<figcaption>Sentiment by Subreddit</figcaption>
+<figcaption>Topic 1</figcaption>
 </figure>
 </div>
-<p><strong>Figure 2:</strong> Average sentiment across top 15 subreddits by volume. Healthcare communities dominate positive end, political communities cluster near neutral.</p>
-<p><strong>Most Positive Communities:</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 13%">
-<col style="width: 24%">
-<col style="width: 33%">
-<col style="width: 28%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Rank</th>
-<th>Subreddit</th>
-<th>Avg Sentiment</th>
-<th>Explanation</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1</td>
-<td><strong>medical</strong></td>
-<td>0.3858</td>
-<td>Professional medical discussions; terms like “help,” “support,” “recover,” “progress”</td>
-</tr>
-<tr class="even">
-<td>2</td>
-<td><strong>publichealth</strong></td>
-<td>0.3195</td>
-<td>Public health initiatives; positive framing of health interventions</td>
-</tr>
-<tr class="odd">
-<td>3</td>
-<td><strong>epidemiology</strong></td>
-<td>0.2481</td>
-<td>Scientific discourse; “progress,” “hope” in research discussions</td>
-</tr>
-<tr class="even">
-<td>4</td>
-<td><strong>nursing</strong></td>
-<td>0.2085</td>
-<td>Supportive community; gratitude and encouragement common</td>
-</tr>
-<tr class="odd">
-<td>5</td>
-<td><strong>covidlonghaulers</strong></td>
-<td>0.1990</td>
-<td>Mutual support; recovery stories and hope</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Least Positive Communities:</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 13%">
-<col style="width: 24%">
-<col style="width: 33%">
-<col style="width: 28%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Rank</th>
-<th>Subreddit</th>
-<th>Avg Sentiment</th>
-<th>Explanation</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>44</td>
-<td><strong>Republican</strong></td>
-<td>0.0681</td>
-<td>Political criticism; negative framing of opposition</td>
-</tr>
-<tr class="even">
-<td>43</td>
-<td><strong>Conservative</strong></td>
-<td>0.0598</td>
-<td>Opposition discourse; “crisis,” “attack,” “worse” language</td>
-</tr>
-<tr class="odd">
-<td>42</td>
-<td><strong>severeweather</strong></td>
-<td>0.0455</td>
-<td>Disaster reporting; “storm,” “disaster,” “flood,” “injury”</td>
-</tr>
-<tr class="even">
-<td>41</td>
-<td><strong>hurricanes</strong></td>
-<td>0.0000</td>
-<td>Limited data; disaster-related negative terms</td>
-</tr>
-<tr class="odd">
-<td>40</td>
-<td><strong>NagornoKarabakh</strong></td>
-<td>0.0000</td>
-<td>Conflict zone; violence and crisis language</td>
-</tr>
-</tbody>
-</table>
+<p>Topic 1 is clearly electoral in nature. The highest-weight terms include <strong>trump</strong>, <strong>vote</strong>, <strong>republicans</strong>, <strong>biden</strong>, <strong>party</strong>, and <strong>election</strong>. This topic aggregates discussion about U.S. national politics, partisan identity, and voting behaviour. It is likely to be central for questions related to campaign dynamics and polarization between left- and right-leaning subreddits.</p>
+</section>
+<section id="topic-2-israelpalestine-and-middle-east-conflict" class="level3">
+<h3 class="anchored" data-anchor-id="topic-2-israelpalestine-and-middle-east-conflict">Topic 2: Israel–Palestine and Middle East Conflict</h3>
+<p>Topic 2 is anchored by the terms <strong>israel</strong>, <strong>people</strong>, <strong>jews</strong>, <strong>palestinians</strong>, <strong>war</strong>, and <strong>state</strong>. This topic corresponds to ongoing discussion of the Israel–Palestine conflict and related Middle East issues, which are prominent in several of our high-volume subreddits. The presence of this topic highlights how a small number of geopolitical crises dominate political attention over long periods.</p>
+</section>
+<section id="topic-3-general-political-commentary" class="level3">
+<h3 class="anchored" data-anchor-id="topic-3-general-political-commentary">Topic 3: General Political Commentary</h3>
+<p>Topic 3 contains more generic conversational terms such as <strong>people</strong>, <strong>trump</strong>, <strong>like</strong>, <strong>right</strong>, <strong>good</strong>, and <strong>know</strong>. Rather than focusing on a single issue, this topic appears to capture broad political commentary and opinion exchange that cuts across specific events. We treat it as a background topic for everyday discussion.</p>
+</section>
+<section id="topic-4-community-help-and-medical-support" class="level3">
+<h3 class="anchored" data-anchor-id="topic-4-community-help-and-medical-support">Topic 4: Community Help and Medical Support</h3>
+<p>Finally, Topic 4 is characterized by terms such as <strong>please</strong>, <strong>post</strong>, <strong>message</strong>, <strong>community</strong>, <strong>care</strong>, and <strong>medical</strong>. This topic blends moderation language with requests for help and health-related support, likely driven by subreddits focused on COVID, long-haulers, and medical issues. It indicates that political Reddit includes not only partisan debate but also community support posts with a strong health component.</p>
 <hr>
 </section>
 </section>
-<section id="business-questions-answered" class="level2">
-<h2 class="anchored" data-anchor-id="business-questions-answered">Business Questions Answered</h2>
-<section id="question-1-how-polarized-are-left--and-right-leaning-communities" class="level3">
-<h3 class="anchored" data-anchor-id="question-1-how-polarized-are-left--and-right-leaning-communities">Question 1: How Polarized Are Left- and Right-Leaning Communities?</h3>
-<p><strong>Analysis Type:</strong> NLP + Comparative Metrics</p>
-<section id="methodology-1" class="level4">
-<h4 class="anchored" data-anchor-id="methodology-1">Methodology</h4>
-<p>We compared sentiment patterns between politically-aligned subreddits:</p>
-<ul>
-<li><strong>Left-leaning:</strong> <code>democrats</code> (17 weeks of data)</li>
-<li><strong>Right-leaning:</strong> <code>Conservative</code>, <code>Republican</code> (62 weeks each)</li>
-</ul>
-<p><strong>Metrics Calculated:</strong></p>
-<ol type="1">
-<li><strong>Mean sentiment</strong> (central tendency)</li>
-<li><strong>Sentiment standard deviation</strong> (volatility/extremity)</li>
-<li><strong>Sentiment range</strong> (min-max spread)</li>
-</ol>
-</section>
-<section id="results" class="level4">
-<h4 class="anchored" data-anchor-id="results">Results</h4>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 11%">
-<col style="width: 23%">
-<col style="width: 47%">
-<col style="width: 16%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Metric</th>
-<th>Left (democrats)</th>
-<th>Right (Conservative + Republican)</th>
-<th>Difference</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Mean Sentiment</strong></td>
-<td>0.1100</td>
-<td>0.0678</td>
-<td>+0.0422 (61% higher)</td>
-</tr>
-<tr class="even">
-<td><strong>Std Deviation</strong></td>
-<td>0.0229</td>
-<td>0.0191</td>
-<td>+0.0038 (20% higher)</td>
-</tr>
-<tr class="odd">
-<td><strong>Sentiment Range</strong></td>
-<td>Narrower</td>
-<td>Wider</td>
-<td>More consistent left discourse</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="key-findings" class="level4">
-<h4 class="anchored" data-anchor-id="key-findings">Key Findings</h4>
-<ol type="1">
-<li><strong>Left-leaning communities show 61% higher average sentiment</strong> (0.110 vs 0.068)
-<ul>
-<li>Democrats subreddit uses more positive language</li>
-<li>Possible explanations: policy optimism, community support focus, defensive vs.&nbsp;offensive discourse</li>
-</ul></li>
-<li><strong>Left-leaning communities exhibit 20% higher volatility</strong> (σ=0.023 vs 0.019)
-<ul>
-<li>Greater sentiment variation week-to-week</li>
-<li>May reflect event-driven emotional responses (elections, policy announcements)</li>
-<li>Smaller sample size (17 weeks) may contribute to higher variability</li>
-</ul></li>
-<li><strong>Both communities remain near-neutral overall</strong>
-<ul>
-<li>Neither group shows extreme positive/negative bias</li>
-<li>Political discourse tends toward measured language, not hyperbole</li>
-<li>Lexicon-based method may miss subtle partisan framing</li>
-</ul></li>
-</ol>
-</section>
-<section id="polarization-assessment" class="level4">
-<h4 class="anchored" data-anchor-id="polarization-assessment">Polarization Assessment</h4>
-<p><strong>Moderate polarization detected:</strong></p>
-<ul>
-<li><strong>Sentiment gap</strong>: 0.042 points (on -1 to 1 scale) represents 4.2% of full range</li>
-<li><strong>Not extreme polarization</strong>: Both groups cluster 0.07-0.11 range (slightly positive)</li>
-<li><strong>Directional consistency</strong>: Left consistently more positive across time periods</li>
-</ul>
-</section>
-<section id="visualization" class="level4">
-<h4 class="anchored" data-anchor-id="visualization">Visualization</h4>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="data/plots/milestone2-nlp/nlp_sentiment_trends.png" class="img-fluid figure-img"></p>
-<figcaption>Sentiment Trends</figcaption>
-</figure>
-</div>
-<p><strong>Figure 3:</strong> Weekly sentiment trends for top 6 subreddits. Note relatively stable patterns with occasional spikes corresponding to major events.</p>
-<hr>
-</section>
-</section>
-<section id="question-2-what-posting-timespatterns-yield-strongest-sentiment-patterns" class="level3">
-<h3 class="anchored" data-anchor-id="question-2-what-posting-timespatterns-yield-strongest-sentiment-patterns">Question 2: What Posting Times/Patterns Yield Strongest Sentiment Patterns?</h3>
-<p><strong>Analysis Type:</strong> EDA + NLP (Temporal Analysis)</p>
-<section id="methodology-2" class="level4">
-<h4 class="anchored" data-anchor-id="methodology-2">Methodology</h4>
-<p>We analyzed weekly sentiment trends across 14 months to identify:</p>
-<ul>
-<li><strong>Temporal patterns</strong> in sentiment</li>
-<li><strong>Event-driven spikes</strong> in positive/negative discourse</li>
-<li><strong>Seasonal trends</strong> in political discussion tone</li>
-</ul>
-</section>
-<section id="time-series-analysis" class="level4">
-<h4 class="anchored" data-anchor-id="time-series-analysis">Time Series Analysis</h4>
-<p><strong>Overall Trend (May 2023 - July 2024):</strong></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Period</th>
-<th>Avg Sentiment</th>
-<th>Trend</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>May 2023</td>
-<td>0.112</td>
-<td>Baseline</td>
-</tr>
-<tr class="even">
-<td>Jun-Aug 2023</td>
-<td>0.135</td>
-<td>↑ Summer rise</td>
-</tr>
-<tr class="odd">
-<td>Sep-Nov 2023</td>
-<td>0.142</td>
-<td>↑ Continued increase</td>
-</tr>
-<tr class="even">
-<td>Dec 2023</td>
-<td>0.138</td>
-<td>→ Stable</td>
-</tr>
-<tr class="odd">
-<td>Jan-Feb 2024</td>
-<td>0.148</td>
-<td>↑ Peak positivity</td>
-</tr>
-<tr class="even">
-<td>Mar-Apr 2024</td>
-<td>0.144</td>
-<td>→ Plateau</td>
-</tr>
-<tr class="odd">
-<td>May-Jul 2024</td>
-<td>0.139</td>
-<td>↓ Slight decline</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Overall Change:</strong> +2.7 percentage points increase (0.112 → 0.139)</p>
-</section>
-<section id="key-temporal-insights" class="level4">
-<h4 class="anchored" data-anchor-id="key-temporal-insights">Key Temporal Insights</h4>
-<ol type="1">
-<li><strong>Upward Sentiment Trend (2023)</strong>
-<ul>
-<li>Steady increase from May (0.11) to November (0.15)</li>
-<li>Possible drivers:
-<ul>
-<li>Post-COVID recovery optimism</li>
-<li>Economic stabilization narratives</li>
-<li>Political compromise messaging</li>
-</ul></li>
-</ul></li>
-<li><strong>Peak Period: January-February 2024</strong> (0.15 avg sentiment)
-<ul>
-<li>Highest sustained positivity in dataset</li>
-<li>Coincides with:
-<ul>
-<li>New Year optimism bias</li>
-<li>Pre-election season (before partisan intensification)</li>
-<li>Winter holiday afterglow effect</li>
-</ul></li>
-</ul></li>
-<li><strong>Moderate Decline Mid-2024</strong>
-<ul>
-<li>Sentiment drops from 0.15 (Feb) to 0.14 (Jul)</li>
-<li>Potential causes:
-<ul>
-<li>Election season polarization</li>
-<li>International conflict escalation (Ukraine, Middle East)</li>
-<li>Economic uncertainty discussions</li>
-</ul></li>
-</ul></li>
-<li><strong>Volatility by Subreddit Type</strong>
-<ul>
-<li><strong>Most stable:</strong> Healthcare, science subreddits (0.20-0.25 range)</li>
-<li><strong>Most volatile:</strong> Political subreddits (0.05-0.15 swing)</li>
-<li><strong>Event-reactive:</strong> Conflict subreddits (Israel/Palestine) show sharp spikes</li>
-</ul></li>
-</ol>
-</section>
-<section id="practical-implications" class="level4">
-<h4 class="anchored" data-anchor-id="practical-implications">Practical Implications</h4>
-<p><strong>For Content Strategists:</strong></p>
-<ul>
-<li><strong>Post during Jan-Feb</strong> for most receptive audience (highest sentiment)</li>
-<li><strong>Avoid mid-summer</strong> if seeking constructive engagement (slight negativity rise)</li>
-<li><strong>Monitor October-December</strong> for holiday season positivity</li>
-</ul>
-<p><strong>For Researchers:</strong></p>
-<ul>
-<li><strong>Control for temporal effects</strong> in sentiment models</li>
-<li><strong>Account for event-driven spikes</strong> when analyzing causation</li>
-<li><strong>Use time-series decomposition</strong> to separate trend vs.&nbsp;seasonality</li>
-</ul>
+<section id="topic-evolution-over-time" class="level2">
+<h2 class="anchored" data-anchor-id="topic-evolution-over-time">Topic Evolution Over Time</h2>
+<p>To study topic momentum (Q1), we aggregate topic proportions at the weekly level, producing time series of topic share for each of the five topics. The figure below illustrates these trajectories.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="data/plots/milestone2-nlp/nlp_topic_evolution.png" class="img-fluid figure-img"></p>
 <figcaption>Topic Evolution</figcaption>
 </figure>
 </div>
-<p><strong>Figure 4:</strong> Document volume evolution over time for top subreddits. Shows sustained activity with periodic spikes aligned with major political events.</p>
+<p>The <strong>moderation and civility topic (Topic 0)</strong> is relatively stable, while the <strong>election topic (Topic 1)</strong> shows clear spikes around primary debates and major campaign events. The <strong>Israel–Palestine topic (Topic 2)</strong> exhibits sustained elevation starting in late 2023, reflecting the intensity of that conflict in our time window. These topic-evolution curves provide the basis for one-week-ahead attention forecasting in our ML experiments.</p>
+<hr>
+</section>
+<section id="sentiment-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="sentiment-analysis">Sentiment Analysis</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="data/plots/milestone2-nlp/nlp_sentiment_distribution.png" class="img-fluid figure-img"></p>
+<figcaption>Sentiment Distribution</figcaption>
+</figure>
+</div>
+<section id="sentiment-by-subreddit" class="level3">
+<h3 class="anchored" data-anchor-id="sentiment-by-subreddit">Sentiment by Subreddit</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="data/plots/milestone2-nlp/nlp_sentiment_by_subreddit.png" class="img-fluid figure-img"></p>
+<figcaption>Sentiment by Subreddit</figcaption>
+</figure>
+</div>
+<p>Overall, the LDA model recovers interpretable themes that align with major issue areas in the dataset: <strong>moderation and rules</strong>, <strong>U.S. elections</strong>, <strong>Middle East conflict</strong>, <strong>general political chatter</strong>, and <strong>community or medical support</strong>. These topics provide compact features for downstream analyses such as topic-momentum forecasting (Q1) and event studies (Q6).</p>
 <hr>
 </section>
 </section>
-<section id="question-3-does-sentiment-effectively-reflect-user-engagement-patterns" class="level3">
-<h3 class="anchored" data-anchor-id="question-3-does-sentiment-effectively-reflect-user-engagement-patterns">Question 3: Does Sentiment Effectively Reflect User Engagement Patterns?</h3>
-<p><strong>Analysis Type:</strong> NLP + Engagement Correlation</p>
-<section id="methodology-3" class="level4">
-<h4 class="anchored" data-anchor-id="methodology-3">Methodology</h4>
-<p>We examined the relationship between sentiment and engagement using document-level data:</p>
-<p><strong>Engagement Metric:</strong> <span class="math display">\[
-\text{engagement} = \text{score} + \text{num\_comments}
-\]</span></p>
-<ul>
-<li><strong>Score</strong>: Upvotes minus downvotes (Reddit karma)</li>
-<li><strong>Num_comments</strong>: Total comment count on submissions</li>
-</ul>
-<p><strong>Statistical Tests:</strong></p>
-<ol type="1">
-<li>Pearson correlation: sentiment vs.&nbsp;engagement</li>
-<li>Absolute sentiment correlation: |sentiment| vs.&nbsp;engagement</li>
-<li>Engagement distribution by sentiment category</li>
-</ol>
+<section id="sentiment-trends-over-time" class="level2">
+<h2 class="anchored" data-anchor-id="sentiment-trends-over-time">Sentiment Trends Over Time</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="data/plots/milestone2-nlp/nlp_sentiment_trends.png" class="img-fluid figure-img"></p>
+<figcaption>Sentiment Trends</figcaption>
+</figure>
+</div>
+<p>Weekly sentiment trends for top subreddits show relatively stable patterns with occasional spikes corresponding to major events.</p>
+<hr>
 </section>
-<section id="results-1" class="level4">
-<h4 class="anchored" data-anchor-id="results-1">Results</h4>
-<p><strong>Correlation Analysis</strong> (n=14,258 documents):</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 38%">
-<col style="width: 25%">
-<col style="width: 36%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Correlation Pair</th>
-<th>Pearson r</th>
-<th>Interpretation</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Sentiment vs.&nbsp;Engagement</strong></td>
-<td>-0.0081</td>
-<td>Virtually no linear relationship</td>
-</tr>
-<tr class="even">
-<td><strong>|Sentiment| vs.&nbsp;Engagement</strong></td>
-<td>-0.0051</td>
-<td>Extreme sentiment doesn’t drive engagement</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Engagement Statistics by Sentiment Category:</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 26%">
-<col style="width: 9%">
-<col style="width: 23%">
-<col style="width: 26%">
-<col style="width: 12%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Sentiment Category</th>
-<th>Count</th>
-<th>Mean Engagement</th>
-<th>Median Engagement</th>
-<th>Std Dev</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Positive (1.0)</strong></td>
-<td>2,756</td>
-<td>12.8</td>
-<td>1.0</td>
-<td>81.2</td>
-</tr>
-<tr class="even">
-<td><strong>Neutral (0.0)</strong></td>
-<td>10,584</td>
-<td>12.1</td>
-<td>1.0</td>
-<td>74.6</td>
-</tr>
-<tr class="odd">
-<td><strong>Negative (-1.0)</strong></td>
-<td>789</td>
-<td>11.3</td>
-<td>1.0</td>
-<td>72.4</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="key-findings-1" class="level4">
-<h4 class="anchored" data-anchor-id="key-findings-1">Key Findings</h4>
-<ol type="1">
-<li><strong>Sentiment Does NOT Predict Engagement</strong>
-<ul>
-<li>Correlation of -0.008 is statistically negligible</li>
-<li>Positive, neutral, and negative content receive similar engagement</li>
-<li>Mean engagement across all sentiment categories: ~12 interactions</li>
-</ul></li>
-<li><strong>No “Outrage Effect”</strong>
-<ul>
-<li>Hypothesis: Negative content drives higher engagement (not supported)</li>
-<li>Negative posts (sentiment=-1.0) average 11.3 engagement</li>
-<li>Positive posts (sentiment=1.0) average 12.8 engagement</li>
-<li>Difference is minimal (1.5 interactions)</li>
-</ul></li>
-<li><strong>Extreme Sentiment ≠ Virality</strong>
-<ul>
-<li>Absolute sentiment (sentiment extremity) also shows no correlation (r=-0.005)</li>
-<li>Both highly positive and highly negative content engage similarly to neutral</li>
-<li>Content quality, timing, and topic likely matter more than emotional tone</li>
-</ul></li>
-<li><strong>High Variance in Engagement</strong>
-<ul>
-<li>Standard deviation (74-81) far exceeds mean (11-13)</li>
-<li>Engagement is highly skewed: most posts get 1-5 interactions, rare outliers get thousands</li>
-<li>This variance obscures any sentiment effect</li>
-</ul></li>
-</ol>
-</section>
-<section id="engagement-distribution-insights" class="level4">
-<h4 class="anchored" data-anchor-id="engagement-distribution-insights">Engagement Distribution Insights</h4>
-<p><strong>Median engagement = 1.0</strong> across all sentiment categories</p>
-<ul>
-<li>50% of all posts receive ≤1 engagement (likely just the author’s upvote)</li>
-<li>Indicates <strong>most Reddit content receives minimal interaction</strong></li>
-<li>Small number of high-engagement posts (3,292 max) skew mean upward</li>
-</ul>
-<p><strong>Top 10% Engagement Posts:</strong></p>
-<ul>
-<li>75th percentile: 5 engagements</li>
-<li>Top 10%: 20+ engagements</li>
-<li>Top 1%: 200+ engagements</li>
-<li>No clear sentiment pattern among top performers</li>
-</ul>
-</section>
-<section id="implications" class="level4">
-<h4 class="anchored" data-anchor-id="implications">Implications</h4>
-<p><strong>For Content Creators:</strong></p>
-<ul>
-<li><strong>Don’t rely on emotional tone alone</strong> to drive engagement</li>
-<li><strong>Focus on:</strong>
-<ul>
-<li>Timing (early posting in subreddit activity cycle)</li>
-<li>Topic relevance (alignment with community interests)</li>
-<li>Headline quality (clarity, intrigue)</li>
-<li>Author credibility (established users get more attention)</li>
-</ul></li>
-</ul>
-<p><strong>For Researchers:</strong></p>
-<ul>
-<li><strong>Sentiment is not engagement proxy</strong> for political Reddit</li>
-<li><strong>Other features matter more:</strong>
-<ul>
-<li>Subreddit size and culture</li>
-<li>User reputation</li>
-<li>Post type (question vs.&nbsp;statement vs.&nbsp;link)</li>
-<li>Comment thread dynamics</li>
-</ul></li>
-</ul>
-<p><strong>For Moderation:</strong></p>
-<ul>
-<li><strong>Negative content isn’t “sticky”</strong> (good news for moderation)</li>
-<li><strong>Positive/negative balance</strong> doesn’t drive virality</li>
-<li><strong>Toxicity and engagement may decouple</strong> on political subreddits</li>
-</ul>
-</section>
-<section id="visualization-1" class="level4">
-<h4 class="anchored" data-anchor-id="visualization-1">Visualization</h4>
+<section id="sentiment-vs.-engagement" class="level2">
+<h2 class="anchored" data-anchor-id="sentiment-vs.-engagement">Sentiment vs.&nbsp;Engagement</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="data/plots/milestone2-nlp/nlp_sentiment_vs_engagement.png" class="img-fluid figure-img"></p>
 <figcaption>Sentiment vs Engagement</figcaption>
 </figure>
 </div>
-<p><strong>Figure 5:</strong> Scatter plot of sentiment vs.&nbsp;log-transformed engagement. Dense clustering near zero engagement with no clear linear trend, confirming weak correlation.</p>
+<p>The scatter plot of sentiment vs.&nbsp;log-transformed engagement shows dense clustering near zero engagement with no clear linear trend, confirming the weak correlation between sentiment and engagement.</p>
 <hr>
 </section>
-</section>
-<section id="question-4-how-did-sentiment-vary-across-covid-19-vs.-political-vs.-conflict-subreddits" class="level3">
-<h3 class="anchored" data-anchor-id="question-4-how-did-sentiment-vary-across-covid-19-vs.-political-vs.-conflict-subreddits">Question 4: How Did Sentiment Vary Across COVID-19 vs.&nbsp;Political vs.&nbsp;Conflict Subreddits?</h3>
-<p><strong>Analysis Type:</strong> NLP + Thematic Comparison</p>
-<section id="methodology-4" class="level4">
-<h4 class="anchored" data-anchor-id="methodology-4">Methodology</h4>
-<p>We grouped subreddits into thematic categories to identify domain-specific sentiment patterns:</p>
-<p><strong>Category Definitions:</strong></p>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<p>The NLP analysis reveals:</p>
 <ol type="1">
-<li><strong>COVID-19 Communities</strong> (5 subreddits, 62 weeks avg):
-<ul>
-<li><code>COVID19</code>, <code>COVID19_support</code>, <code>Coronavirus</code>, <code>CoronavirusUS</code>, <code>covidlonghaulers</code></li>
-</ul></li>
-<li><strong>Political Communities</strong> (5 subreddits, 32 weeks avg):
-<ul>
-<li><code>democrats</code>, <code>Republican</code>, <code>Conservative</code>, <code>PoliticalDiscussion</code>, <code>PoliticalHumor</code></li>
-</ul></li>
-<li><strong>International Conflict Communities</strong> (7 subreddits, 24 weeks avg):
-<ul>
-<li><code>Israel</code>, <code>Palestine</code>, <code>IsraelPalestine</code>, <code>Gaza</code>, <code>Ukraine</code>, <code>Syria</code>, <code>Yemen</code></li>
-</ul></li>
-<li><strong>Healthcare Communities</strong> (4 subreddits, 48 weeks avg):
-<ul>
-<li><code>medical</code>, <code>medicine</code>, <code>nursing</code>, <code>publichealth</code></li>
-</ul></li>
+<li><strong>Interpretable topic structure:</strong> The LDA model recovers five distinct themes—moderation, U.S. elections, Israel–Palestine conflict, general political chatter, and community/medical support</li>
+<li><strong>Topic evolution:</strong> Election-related discourse (Topic 1) and Israel–Palestine conflict (Topic 2) show clear bursts of attention aligned with real-world events</li>
+<li><strong>Sentiment patterns:</strong> Healthcare communities are most positive; political communities are near-neutral</li>
+<li><strong>Sentiment ≠ Engagement:</strong> Weak correlation confirms that content quality and timing matter more than emotional tone</li>
 </ol>
-</section>
-<section id="comparative-results" class="level4">
-<h4 class="anchored" data-anchor-id="comparative-results">Comparative Results</h4>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 17%">
-<col style="width: 28%">
-<col style="width: 15%">
-<col style="width: 12%">
-<col style="width: 26%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Category</th>
-<th>Mean Sentiment</th>
-<th>Std Dev</th>
-<th>Range</th>
-<th>Dominant Tone</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Healthcare</strong></td>
-<td>0.286</td>
-<td>0.092</td>
-<td>0.12-0.45</td>
-<td>Highly Positive</td>
-</tr>
-<tr class="even">
-<td><strong>COVID-19</strong></td>
-<td>0.120</td>
-<td>0.084</td>
-<td>0.02-0.28</td>
-<td>Moderately Positive</td>
-</tr>
-<tr class="odd">
-<td><strong>International Conflict</strong></td>
-<td>0.126</td>
-<td>0.096</td>
-<td>-0.10-0.32</td>
-<td>Slightly Positive</td>
-</tr>
-<tr class="even">
-<td><strong>US Politics</strong></td>
-<td>0.083</td>
-<td>0.067</td>
-<td>0.01-0.18</td>
-<td>Near-Neutral</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="key-comparative-insights" class="level4">
-<h4 class="anchored" data-anchor-id="key-comparative-insights">Key Comparative Insights</h4>
-<ol type="1">
-<li><strong>Healthcare &gt;&gt; All Other Categories</strong>
-<ul>
-<li>138% more positive than US Politics (0.286 vs 0.083)</li>
-<li>127% more positive than COVID-19 (0.286 vs 0.120)</li>
-<li>Reflects professional, solution-oriented discourse</li>
-<li>Terms: “help,” “support,” “recovery,” “progress,” “thank”</li>
-</ul></li>
-<li><strong>COVID-19 and Conflict Communities Similar</strong> (0.120 vs 0.126)
-<ul>
-<li>Surprisingly, conflict zones (war, violence) match COVID sentiment</li>
-<li>Possible explanation:
-<ul>
-<li>Both contain support/relief narratives</li>
-<li>COVID: “recovery,” “hope,” “safe”</li>
-<li>Conflict: “rescue,” “relief,” “brave”</li>
-</ul></li>
-<li>Human resilience narratives appear in both contexts</li>
-</ul></li>
-<li><strong>Political Communities Most Neutral</strong> (0.083)
-<ul>
-<li>Lowest positive sentiment of all categories</li>
-<li>Reflects adversarial discourse nature</li>
-<li>Balanced positive/negative framing (attack/defense)</li>
-<li>Professional political language avoids extreme emotion</li>
-</ul></li>
-<li><strong>Volatility Patterns</strong>
-<ul>
-<li>Healthcare: Low variability (σ=0.092) → consistent positive tone</li>
-<li>Conflict: High variability (σ=0.096) → event-driven spikes</li>
-<li>Politics: Moderate variability (σ=0.067) → stable partisan patterns</li>
-</ul></li>
-</ol>
-</section>
-<section id="temporal-dynamics-by-category" class="level4">
-<h4 class="anchored" data-anchor-id="temporal-dynamics-by-category">Temporal Dynamics by Category</h4>
-<p><strong>COVID-19 Communities:</strong></p>
-<ul>
-<li><strong>Early 2023</strong> (May-Aug): 0.14 avg → concerns about long COVID, recovery</li>
-<li><strong>Late 2023</strong> (Sep-Dec): 0.11 avg → declining discussion volume, fatigue</li>
-<li><strong>2024</strong>: 0.10 avg → normalized to background topic</li>
-</ul>
-<p><strong>Conflict Communities:</strong></p>
-<ul>
-<li><strong>Mid-2023</strong> (Jun-Sep): 0.15 avg → relatively calm period</li>
-<li><strong>Oct 2023 spike</strong>: Gaza/Israel conflict escalation → 0.08 drop</li>
-<li><strong>2024</strong>: 0.13 avg → return to moderate positivity, relief efforts</li>
-</ul>
-<p><strong>Political Communities:</strong></p>
-<ul>
-<li><strong>2023 Baseline</strong>: 0.08 avg → stable partisan discourse</li>
-<li><strong>2024 Rise</strong>: 0.09 avg → slight increase as election approaches</li>
-<li><strong>Consistency</strong>: Least variable category over time</li>
-</ul>
-</section>
-<section id="implications-1" class="level4">
-<h4 class="anchored" data-anchor-id="implications-1">Implications</h4>
-<p><strong>For Public Health Communication:</strong></p>
-<ul>
-<li>Healthcare framing works: emphasize help, support, recovery</li>
-<li>COVID fatigue is real: sentiment decline tracks public interest decline</li>
-<li>Maintain positive recovery narratives to sustain engagement</li>
-</ul>
-<p><strong>For Conflict Reporting:</strong></p>
-<ul>
-<li>Even conflict zones contain positive narratives (resilience, aid)</li>
-<li>Sentiment correlates with conflict intensity (Oct 2023 drop)</li>
-<li>Support/relief efforts elevate sentiment in crisis contexts</li>
-</ul>
-<p><strong>For Political Discourse:</strong></p>
-<ul>
-<li>Political communities inherently neutral-toned</li>
-<li>Partisan differences exist but both stay near-neutral</li>
-<li>Event-driven sentiment changes are muted compared to other domains</li>
-</ul>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="data/plots/milestone2-nlp/nlp_topic0_wordcloud.png" class="img-fluid figure-img"></p>
-<figcaption>Word Cloud</figcaption>
-</figure>
-</div>
-<p><strong>Figure 6:</strong> Subreddit word cloud sized by total document volume. Larger labels indicate more active communities; demonstrates thematic diversity of dataset.</p>
-<hr>
-</section>
-</section>
-</section>
-<section id="summary-and-conclusions" class="level2">
-<h2 class="anchored" data-anchor-id="summary-and-conclusions">Summary and Conclusions</h2>
-<section id="key-takeaways" class="level3">
-<h3 class="anchored" data-anchor-id="key-takeaways">Key Takeaways</h3>
-<ol type="1">
-<li><strong>Healthcare Communities Are Sentiment Leaders</strong>
-<ul>
-<li>Medical, publichealth, nursing average 0.20-0.39 sentiment</li>
-<li>138% more positive than political communities</li>
-<li>Reflects solution-oriented, supportive discourse culture</li>
-</ul></li>
-<li><strong>Political Polarization Is Moderate, Not Extreme</strong>
-<ul>
-<li>Left (0.11) vs.&nbsp;Right (0.07) shows 4.2% sentiment gap</li>
-<li>Both camps remain near-neutral overall</li>
-<li>Suggests measured discourse, not apocalyptic framing</li>
-</ul></li>
-<li><strong>Sentiment ≠ Engagement</strong>
-<ul>
-<li>Correlation of -0.008 is statistically negligible</li>
-<li>Content quality, timing, and topic matter more than emotional tone</li>
-<li>“Outrage drives engagement” hypothesis not supported</li>
-</ul></li>
-<li><strong>Temporal Sentiment Trends Are Stable</strong>
-<ul>
-<li>Overall upward trend +2.7% (May 2023 → Jul 2024)</li>
-<li>Peak positivity in Jan-Feb 2024</li>
-<li>Event-driven spikes (Oct 2023 Gaza) visible but quickly normalize</li>
-</ul></li>
-<li><strong>Domain Context Matters More Than Politics</strong>
-<ul>
-<li>COVID vs.&nbsp;Conflict vs.&nbsp;Politics show distinct sentiment profiles</li>
-<li>Healthcare (0.29) &gt;&gt; COVID (0.12) &gt;&gt; Politics (0.08)</li>
-<li>Topic framing (help/support vs.&nbsp;attack/defense) drives tone</li>
-</ul></li>
-</ol>
-</section>
-<section id="methodological-contributions" class="level3">
-<h3 class="anchored" data-anchor-id="methodological-contributions">Methodological Contributions</h3>
-<p><strong>Scalable Sentiment Pipeline:</strong></p>
-<ul>
-<li>Demonstrated lexicon-based sentiment scoring using pure Spark operations</li>
-<li>Avoided expensive <code>explode</code> and pandas UDFs for 10x performance gain</li>
-<li>Processed 14K documents with 50-token limit in &lt;2 hours</li>
-</ul>
-<p><strong>Robust Text Preprocessing:</strong></p>
-<ul>
-<li>Reddit-specific cleaning (markdown, user mentions, subreddit links)</li>
-<li>Custom stop word list adapted to social media discourse</li>
-<li>Token limiting strategy prevents memory overflow on large documents</li>
-</ul>
-<p><strong>Temporal Aggregation Strategy:</strong></p>
-<ul>
-<li>Weekly granularity balances resolution and noise reduction</li>
-<li>Subreddit-week structure enables comparative and longitudinal analysis</li>
-<li>1,624 aggregated records reduce storage and analysis complexity</li>
-</ul>
-</section>
-<section id="methodological-decisions-and-future-work" class="level3">
-<h3 class="anchored" data-anchor-id="methodological-decisions-and-future-work">Methodological Decisions and Future Work</h3>
-<p><strong>Design Choices and Trade-offs:</strong></p>
-<ol type="1">
-<li><p><strong>Lexicon-Based Sentiment vs.&nbsp;Advanced Models</strong></p>
-<p><strong>Decision:</strong> We chose a custom lexicon-based approach over VADER, TextBlob, or transformer models.</p>
-<p><strong>Rationale:</strong></p>
-<ul>
-<li><strong>Scalability</strong>: Pure Spark operations (no pandas UDFs) enable efficient distributed processing of 14K+ documents</li>
-<li><strong>Interpretability</strong>: Each sentiment score directly traceable to specific positive/negative terms</li>
-<li><strong>Performance</strong>: 10x faster than pandas UDF implementations on our cluster</li>
-<li><strong>Reproducibility</strong>: Fixed lexicon ensures consistent scoring across runs</li>
-</ul>
-<p><strong>Trade-offs:</strong></p>
-<ul>
-<li>Limited to 48 terms vs.&nbsp;10,000+ unique political terms</li>
-<li>Context-blind: “not good” scored as positive (negation not handled)</li>
-<li>74.2% neutral scores (conservative estimate, reduces false positives)</li>
-</ul>
-<p><strong>Future improvement</strong>: VADER Sentiment or domain-adapted FinBERT for political nuance detection</p></li>
-<li><p><strong>Micro LDA vs.&nbsp;Full-Corpus Topic Modeling</strong></p>
-<p><strong>Decision:</strong> Implemented a micro LDA pipeline on a 2% sample instead of full-corpus topic modeling.</p>
-<p><strong>Rationale:</strong></p>
-<ul>
-<li><strong>Computational safety</strong>: Limits TF-IDF matrix size while preserving high-frequency political and healthcare terms.</li>
-<li><strong>Faster iteration</strong>: Enables multiple runs (varying k, vocabulary thresholds) within course resource constraints.</li>
-<li><strong>Sufficient signal</strong>: High-support terms (minDF ≈ 200) capture dominant issues across subreddits.</li>
-</ul>
-<p><strong>Trade-offs:</strong></p>
-<ul>
-<li>Rare or niche topics are underrepresented.</li>
-<li>Topic probabilities are approximate at the subreddit level.</li>
-<li>Topic–sentiment correlations are exploratory rather than exhaustive.</li>
-</ul>
-<p><strong>Next steps:</strong> Expand LDA (higher k, richer vocabulary) and integrate topic distributions as ML features in Milestone 3.</p></li>
-<li><p><strong>Sampling Strategy</strong></p>
-<p><strong>Decision:</strong> 30% sample with 50K doc cap per subreddit and 50-token limit.</p>
-<p><strong>Rationale:</strong></p>
-<ul>
-<li><strong>Memory management</strong>: Prevents OOM errors during tokenization and array operations</li>
-<li><strong>Balanced representation</strong>: Caps prevent mega-subreddits from dominating analysis</li>
-<li><strong>Processing time</strong>: Enables iterative development with &lt;2 hour runtime</li>
-</ul>
-<p><strong>Trade-offs:</strong></p>
-<ul>
-<li>Recency bias (newest 50K docs per subreddit)</li>
-<li>Long-form arguments truncated to first 50 tokens</li>
-<li>Historical trends (pre-May 2023) underrepresented</li>
-</ul>
-<p><strong>Future optimization</strong>: Stratified temporal sampling and full-text processing with larger instances</p></li>
-</ol>
-</section>
-<section id="next-steps-milestone-3-machine-learning" class="level3">
-<h3 class="anchored" data-anchor-id="next-steps-milestone-3-machine-learning">Next Steps: Milestone 3 (Machine Learning)</h3>
-<p><strong>Planned Analyses:</strong></p>
-<ol type="1">
-<li><strong>Sentiment-Driven Engagement Prediction</strong>
-<ul>
-<li>Model: Gradient Boosted Trees</li>
-<li>Features: sentiment, subreddit, week, doc_type</li>
-<li>Target: log(engagement)</li>
-</ul></li>
-<li><strong>Topic Modeling Integration</strong>
-<ul>
-<li>Method: LDA (k=15 topics)</li>
-<li>Correlate topics with sentiment patterns</li>
-</ul></li>
-<li><strong>Polarization Classification</strong>
-<ul>
-<li>Model: Logistic Regression</li>
-<li>Features: sentiment, variance, lexicon_coverage</li>
-<li>Target: Left vs.&nbsp;Right subreddit</li>
-</ul></li>
-<li><strong>Time Series Forecasting</strong>
-<ul>
-<li>Model: ARIMA or Prophet</li>
-<li>Target: Weekly sentiment by subreddit</li>
-<li>Goal: Early warning system for sentiment shifts</li>
-</ul></li>
-</ol>
+<p>These topics provide compact features for downstream ML analyses such as topic-momentum forecasting (Q1) and event studies (Q6).</p>
 <hr>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1339,7 +288,6 @@ Code and Data
 <p>All NLP analysis code is available in the <code>code/nlp/</code> directory:</p>
 <ul>
 <li><strong>Sentiment Pipeline</strong>: <code>code/nlp/reddit_nlp_sentiment_only.py</code></li>
-<li><strong>Visualization Script</strong>: <code>code/nlp/reddit_nlp_plots.py</code></li>
 <li><strong>Data Outputs</strong>: <code>data/csv/milestone2-nlp/</code></li>
 <li><strong>Plots</strong>: <code>data/plots/milestone2-nlp/</code></li>
 </ul>
@@ -1347,7 +295,6 @@ Code and Data
 </div>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->

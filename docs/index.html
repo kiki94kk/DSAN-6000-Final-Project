@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Political Reddit Discourse Analysis – DSAN 6000 Big Data Project</title>
+<title>Political Reddit at Scale – DSAN 6000 Big Data Project</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -124,34 +124,28 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#project-overview" id="toc-project-overview" class="nav-link active" data-scroll-target="#project-overview">Project Overview</a>
+  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a>
   <ul class="collapse">
   <li><a href="#dataset-at-a-glance" id="toc-dataset-at-a-glance" class="nav-link" data-scroll-target="#dataset-at-a-glance">Dataset at a Glance</a></li>
   </ul></li>
   <li><a href="#key-findings" id="toc-key-findings" class="nav-link" data-scroll-target="#key-findings">Key Findings</a>
   <ul class="collapse">
-  <li><a href="#temporal-engagement-patterns" id="toc-temporal-engagement-patterns" class="nav-link" data-scroll-target="#temporal-engagement-patterns">Temporal Engagement Patterns</a></li>
-  <li><a href="#sentiment-community-dynamics" id="toc-sentiment-community-dynamics" class="nav-link" data-scroll-target="#sentiment-community-dynamics">Sentiment &amp; Community Dynamics</a></li>
-  <li><a href="#predictive-modeling-performance" id="toc-predictive-modeling-performance" class="nav-link" data-scroll-target="#predictive-modeling-performance">Predictive Modeling Performance</a></li>
+  <li><a href="#dataset-scale-and-composition" id="toc-dataset-scale-and-composition" class="nav-link" data-scroll-target="#dataset-scale-and-composition">Dataset Scale and Composition</a></li>
+  <li><a href="#temporal-patterns" id="toc-temporal-patterns" class="nav-link" data-scroll-target="#temporal-patterns">Temporal Patterns</a></li>
+  <li><a href="#nlp-and-topic-modeling" id="toc-nlp-and-topic-modeling" class="nav-link" data-scroll-target="#nlp-and-topic-modeling">NLP and Topic Modeling</a></li>
+  <li><a href="#machine-learning-results" id="toc-machine-learning-results" class="nav-link" data-scroll-target="#machine-learning-results">Machine Learning Results</a></li>
   </ul></li>
-  <li><a href="#business-questions-addressed" id="toc-business-questions-addressed" class="nav-link" data-scroll-target="#business-questions-addressed">Business Questions Addressed</a>
+  <li><a href="#related-work" id="toc-related-work" class="nav-link" data-scroll-target="#related-work">Related Work</a></li>
+  <li><a href="#ten-business-and-policy-questions" id="toc-ten-business-and-policy-questions" class="nav-link" data-scroll-target="#ten-business-and-policy-questions">Ten Business and Policy Questions</a></li>
+  <li><a href="#methodology" id="toc-methodology" class="nav-link" data-scroll-target="#methodology">Methodology</a>
   <ul class="collapse">
-  <li><a href="#exploratory-data-analysis-eda" id="toc-exploratory-data-analysis-eda" class="nav-link" data-scroll-target="#exploratory-data-analysis-eda">Exploratory Data Analysis (EDA)</a></li>
-  <li><a href="#natural-language-processing-nlp" id="toc-natural-language-processing-nlp" class="nav-link" data-scroll-target="#natural-language-processing-nlp">Natural Language Processing (NLP)</a></li>
-  <li><a href="#machine-learning-ml" id="toc-machine-learning-ml" class="nav-link" data-scroll-target="#machine-learning-ml">Machine Learning (ML)</a></li>
-  </ul></li>
-  <li><a href="#methodology-technology-stack" id="toc-methodology-technology-stack" class="nav-link" data-scroll-target="#methodology-technology-stack">Methodology &amp; Technology Stack</a>
-  <ul class="collapse">
-  <li><a href="#data-processing-infrastructure" id="toc-data-processing-infrastructure" class="nav-link" data-scroll-target="#data-processing-infrastructure">Data Processing Infrastructure</a></li>
+  <li><a href="#data-and-infrastructure" id="toc-data-and-infrastructure" class="nav-link" data-scroll-target="#data-and-infrastructure">Data and Infrastructure</a></li>
+  <li><a href="#spark-cluster-and-filtering-pipeline" id="toc-spark-cluster-and-filtering-pipeline" class="nav-link" data-scroll-target="#spark-cluster-and-filtering-pipeline">Spark Cluster and Filtering Pipeline</a></li>
   <li><a href="#analysis-pipeline" id="toc-analysis-pipeline" class="nav-link" data-scroll-target="#analysis-pipeline">Analysis Pipeline</a></li>
   </ul></li>
-  <li><a href="#business-value" id="toc-business-value" class="nav-link" data-scroll-target="#business-value">Business Value</a>
-  <ul class="collapse">
-  <li><a href="#for-content-strategists" id="toc-for-content-strategists" class="nav-link" data-scroll-target="#for-content-strategists">For Content Strategists</a></li>
-  <li><a href="#for-platform-operations" id="toc-for-platform-operations" class="nav-link" data-scroll-target="#for-platform-operations">For Platform Operations</a></li>
-  <li><a href="#for-researchers" id="toc-for-researchers" class="nav-link" data-scroll-target="#for-researchers">For Researchers</a></li>
-  </ul></li>
+  <li><a href="#contributions" id="toc-contributions" class="nav-link" data-scroll-target="#contributions">Contributions</a></li>
   <li><a href="#navigation" id="toc-navigation" class="nav-link" data-scroll-target="#navigation">Navigation</a></li>
+  <li><a href="#authors" id="toc-authors" class="nav-link" data-scroll-target="#authors">Authors</a></li>
   <li><a href="#repository" id="toc-repository" class="nav-link" data-scroll-target="#repository">Repository</a></li>
   </ul>
 </nav>
@@ -161,8 +155,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Political Reddit Discourse Analysis</h1>
-<p class="subtitle lead">DSAN 6000 Big Data Analytics - Fall 2024</p>
+<h1 class="title">Political Reddit at Scale</h1>
+<p class="subtitle lead">A Spark-Based Framework for Business and Policy Analytics</p>
 </div>
 
 
@@ -179,13 +173,13 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="project-overview" class="level2">
-<h2 class="anchored" data-anchor-id="project-overview">Project Overview</h2>
-<p>This project analyzes <strong>29.18 million Reddit posts and comments</strong> from <strong>44 political subreddits</strong> spanning June 2023 to July 2024. Using Apache Spark for distributed processing, we address key business questions through exploratory data analysis, natural language processing, and machine learning to understand engagement dynamics, sentiment patterns, and predictive factors in political online communities.</p>
+<section id="abstract" class="level2">
+<h2 class="anchored" data-anchor-id="abstract">Abstract</h2>
+<p>Reddit hosts a dense ecosystem of political discussion that spans breaking news, electoral campaigns, public policy, and macroeconomic risk. At the same time, organizations and researchers face practical questions about topic momentum, polarization, diffusion of low-credibility content, rule effectiveness, bot-like behavior, and brand-safety risk. This paper presents a scalable, Apache Spark-based framework for analyzing a politics-focused Reddit dataset (posts and comments) through ten concrete business and policy questions. These questions cover topic forecasting, polarization between left- and right-leaning communities, diffusion dynamics of low-credibility links, the effects of moderation rules on toxicity, posting-time optimization, event studies around major political events, anomaly detection for suspicious accounts, the immediate sentiment impact of policy releases, brand-safety risk scoring, and the relationship between Reddit sentiment and financial volatility indices such as the VIX. Our methodology is organized around three complementary approaches: <strong>exploratory data analysis (EDA)</strong>, <strong>natural language processing (NLP)</strong>, and <strong>machine learning (ML)</strong>, all built on top of a reusable Spark-based data filtering pipeline applied to hundreds of millions of Reddit rows.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="data/plots/milestone1-eda/eda_temporal_patterns.png" class="img-fluid figure-img"></p>
-<figcaption>Temporal Activity Patterns</figcaption>
+<figcaption>Monthly Activity Trends</figcaption>
 </figure>
 </div>
 <section id="dataset-at-a-glance" class="level3">
@@ -200,15 +194,15 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><strong>Total Records</strong></td>
-<td>29.18 million</td>
+<td>~29 million (28.2M comments + 1.0M submissions)</td>
 </tr>
 <tr class="even">
-<td><strong>Comments</strong></td>
-<td>28.17 million (96.6%)</td>
+<td><strong>Raw Data Size</strong></td>
+<td>~446 GB on S3</td>
 </tr>
 <tr class="odd">
-<td><strong>Submissions</strong></td>
-<td>1.0 million (3.4%)</td>
+<td><strong>Filtered Data Size</strong></td>
+<td>16.07 GB</td>
 </tr>
 <tr class="even">
 <td><strong>Subreddits</strong></td>
@@ -216,98 +210,167 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td><strong>Time Period</strong></td>
-<td>June 2023 - July 2024 (14 months)</td>
+<td>June 2023 - July 2024</td>
 </tr>
 <tr class="even">
-<td><strong>Data Size</strong></td>
-<td>16.07 GB</td>
-</tr>
-<tr class="odd">
 <td><strong>Data Quality</strong></td>
 <td>Zero null values in critical fields</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Major Communities Analyzed:</strong> r/politics (11.7M rows), r/Conservative (2.3M), r/UkraineWarVideoReport (2.1M), r/PoliticalHumor (1.5M), r/IsraelPalestine (1.5M), and 39 additional political subreddits.</p>
+<p><strong>Major Communities Analyzed:</strong> r/politics (11.7M rows), r/Conservative (2.3M), r/UkraineWarVideoReport (2.1M), r/PoliticalHumor (1.5M), r/IsraelPalestine (1.5M), and 39 additional political subreddits. The r/politics community alone accounts for well over ten million rows, with substantial additional volume in war-related and conflict-specific subreddits.</p>
 <hr>
 </section>
 </section>
 <section id="key-findings" class="level2">
 <h2 class="anchored" data-anchor-id="key-findings">Key Findings</h2>
-<section id="temporal-engagement-patterns" class="level3">
-<h3 class="anchored" data-anchor-id="temporal-engagement-patterns">Temporal Engagement Patterns</h3>
+<section id="dataset-scale-and-composition" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-scale-and-composition">Dataset Scale and Composition</h3>
+<p>The corpus contains approximately <strong>2.8×10⁷ comments</strong> and <strong>1.0×10⁶ submissions</strong>, so comments dominate by more than an order of magnitude. This imbalance motivates treating submissions as event roots and comments as the main carrier of conversational dynamics. At the subreddit level, activity is highly concentrated. The <strong>r/politics</strong> community alone accounts for well over ten million rows, with substantial additional volume in <strong>r/Conservative</strong>, war-related communities such as <strong>r/UkraineWarVideoReport</strong>, and conflict-specific subreddits such as <strong>r/IsraelPalestine</strong> and <strong>r/ukraine</strong>. This concentration implies that any global aggregate will be heavily influenced by a small set of very large communities.</p>
+</section>
+<section id="temporal-patterns" class="level3">
+<h3 class="anchored" data-anchor-id="temporal-patterns">Temporal Patterns</h3>
 <ul>
-<li><strong>Peak Activity:</strong> 18:00 UTC (1.70M posts/hour) with 1.76x higher engagement than overnight trough</li>
-<li><strong>Optimal Posting Window:</strong> 16:00-19:00 UTC for maximum visibility</li>
-<li><strong>Event Impact:</strong> Major political events (e.g., July 2024) can <strong>double baseline activity</strong> (3.6M vs.&nbsp;1.9M monthly average)</li>
+<li><strong>Peak Activity:</strong> Volume dips sharply between 06:00 and 09:00 UTC and peaks between 17:00 and 19:00 UTC, which is consistent with evening usage in North American time zones</li>
+<li><strong>Circadian Pattern:</strong> These patterns motivate the use of hour-of-day and day-of-week features in later ML models, especially for engagement forecasting and posting-time optimization (Q5)</li>
+<li><strong>Event Sensitivity:</strong> A marked surge in mid-2024 coincides with several major geopolitical and U.S. political events. This confirms that the filtered dataset is sensitive to real-world shocks</li>
 </ul>
 </section>
-<section id="sentiment-community-dynamics" class="level3">
-<h3 class="anchored" data-anchor-id="sentiment-community-dynamics">Sentiment &amp; Community Dynamics</h3>
+<section id="nlp-and-topic-modeling" class="level3">
+<h3 class="anchored" data-anchor-id="nlp-and-topic-modeling">NLP and Topic Modeling</h3>
+<p>Overall, the LDA model recovers interpretable themes that align with major issue areas in the dataset: <strong>moderation and rules</strong>, <strong>U.S. elections</strong>, <strong>Middle East conflict</strong>, <strong>general political chatter</strong>, and <strong>community or medical support</strong>. These topics provide compact features for downstream analyses such as topic-momentum forecasting (Q1) and event studies (Q6).</p>
 <ul>
-<li><strong>Healthcare communities</strong> exhibit the most positive sentiment (0.20-0.39)</li>
-<li><strong>Political polarization is moderate:</strong> Left-leaning (0.110) vs.&nbsp;Right-leaning (0.068) shows a 4.2% gap</li>
-<li><strong>Sentiment does NOT predict engagement</strong> (r = -0.008), contrary to “outrage drives virality” hypothesis</li>
+<li><strong>Topic 0 (Moderation and Civility):</strong> Terms such as “please,” “questions,” “civil,” “message,” “moderators,” and “bot”</li>
+<li><strong>Topic 1 (U.S. Elections and Partisan Voting):</strong> Terms include “trump,” “vote,” “republicans,” “biden,” “party,” and “election”</li>
+<li><strong>Topic 2 (Israel–Palestine and Middle East Conflict):</strong> Terms anchored by “israel,” “people,” “jews,” “palestinians,” “war,” and “state”</li>
 </ul>
+<p>The moderation and civility topic (Topic 0) is relatively stable, while the election topic (Topic 1) shows clear spikes around primary debates and major campaign events. The Israel–Palestine topic (Topic 2) exhibits sustained elevation starting in late 2023, reflecting the intensity of that conflict in our time window.</p>
 </section>
-<section id="predictive-modeling-performance" class="level3">
-<h3 class="anchored" data-anchor-id="predictive-modeling-performance">Predictive Modeling Performance</h3>
+<section id="machine-learning-results" class="level3">
+<h3 class="anchored" data-anchor-id="machine-learning-results">Machine Learning Results</h3>
 <ul>
-<li><strong>High-Engagement Classification:</strong> AUC = 0.9999, Accuracy = 99.96%</li>
-<li><strong>Engagement Regression:</strong> R² = 0.417, capturing 42% of variance</li>
-<li><strong>Top Predictors:</strong> Score, num_comments, has_url, text_length, subreddit activity metrics</li>
+<li><strong>Classification (RandomForest):</strong> The classifier achieves AUC = 0.85 and accuracy = 0.87, but precision is only 0.48 due to class imbalance (90% non-high-engagement). The model identifies high-engagement documents with reasonable recall (0.77) but produces many false positives.</li>
+<li><strong>Regression (GBT):</strong> The regressor achieves RMSE = 65.3, MAE = 7.4, and R² = 0.42. The model explains 42% of variance in engagement but underestimates viral spikes in the extreme tail.</li>
+<li><strong>Feature Importance:</strong> The number of comments (<code>num_comments</code>) is the dominant predictor (46% importance), followed by text length (11%) and URL presence (9%).</li>
 </ul>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="data/plots/milestone3-ml/ml_rf_roc_curve.png" class="img-fluid figure-img"></p>
-<figcaption>Model Performance - ROC Curve</figcaption>
+<figcaption>ROC Curve</figcaption>
 </figure>
 </div>
 <hr>
 </section>
 </section>
-<section id="business-questions-addressed" class="level2">
-<h2 class="anchored" data-anchor-id="business-questions-addressed">Business Questions Addressed</h2>
-<section id="exploratory-data-analysis-eda" class="level3">
-<h3 class="anchored" data-anchor-id="exploratory-data-analysis-eda">Exploratory Data Analysis (EDA)</h3>
-<ol type="1">
-<li><p><strong>What posting times yield the strongest engagement?</strong> Peak at 16:00-19:00 UTC; 1.76x diurnal variation</p></li>
-<li><p><strong>How do activity levels change around major political events?</strong> 70-110% increase during event clusters (July 2024 case study)</p></li>
-<li><p><strong>How do engagement patterns differ across political subreddits?</strong> Strong volume correlations (r=0.78+), but comment quality independent of size</p></li>
-</ol>
-</section>
-<section id="natural-language-processing-nlp" class="level3">
-<h3 class="anchored" data-anchor-id="natural-language-processing-nlp">Natural Language Processing (NLP)</h3>
-<ol start="4" type="1">
-<li><p><strong>How polarized are left- and right-leaning communities?</strong> Moderate polarization; 61% higher sentiment in left-leaning communities</p></li>
-<li><p><strong>What temporal patterns exist in sentiment?</strong> Upward trend (+2.7%) from May 2023 to July 2024; peak in Jan-Feb 2024</p></li>
-<li><p><strong>Does sentiment reflect engagement patterns?</strong> No significant correlation; content quality matters more than emotional tone</p></li>
-<li><p><strong>How does sentiment vary across COVID/Political/Conflict communities?</strong> Healthcare (0.29) &gt;&gt; COVID (0.12) &gt;&gt; Politics (0.08)</p></li>
-</ol>
-</section>
-<section id="machine-learning-ml" class="level3">
-<h3 class="anchored" data-anchor-id="machine-learning-ml">Machine Learning (ML)</h3>
-<ol start="8" type="1">
-<li><p><strong>Can topic momentum predict next-week attention?</strong> Yes - near-perfect classification (AUC=0.9999) for high-engagement posts</p></li>
-<li><p><strong>How fast and deep do posts spread?</strong> Regression model provides magnitude estimates for prioritizing review queues</p></li>
-</ol>
+<section id="related-work" class="level2">
+<h2 class="anchored" data-anchor-id="related-work">Related Work</h2>
+<p>Reddit has been widely used for research in political communication, opinion mining, and online misinformation. Prior work has examined polarization between communities, information cascades, and the spread of low-credibility news. Other strands of the literature study the impact of moderation rules, the identification of coordinated or automated accounts, and connections between social media sentiment and financial markets.</p>
+<p>Our project builds on these lines of work but emphasizes a practical, end-to-end framework that integrates natural language processing, time series analysis, and anomaly detection within a single Spark-based pipeline. <strong>The goal is not to introduce a novel model for any single subproblem, but to show how multiple analytical tasks can be combined coherently on the same political Reddit dataset.</strong></p>
 <hr>
 </section>
-</section>
-<section id="methodology-technology-stack" class="level2">
-<h2 class="anchored" data-anchor-id="methodology-technology-stack">Methodology &amp; Technology Stack</h2>
-<section id="data-processing-infrastructure" class="level3">
-<h3 class="anchored" data-anchor-id="data-processing-infrastructure">Data Processing Infrastructure</h3>
+<section id="ten-business-and-policy-questions" class="level2">
+<h2 class="anchored" data-anchor-id="ten-business-and-policy-questions">Ten Business and Policy Questions</h2>
+<p>We design a Spark-based analysis framework and organize our study around ten specific business and policy questions, spanning EDA, NLP, and ML. The questions include:</p>
 <ul>
-<li><strong>Platform:</strong> Apache Spark cluster on AWS EC2</li>
-<li><strong>Processing:</strong> Distributed computing with PySpark (MLlib, SQL)</li>
-<li><strong>Storage:</strong> Amazon S3 for data lake architecture</li>
-<li><strong>Visualization:</strong> Python (matplotlib, seaborn) + Quarto</li>
+<li><strong>Forecasting topic-level attention</strong> from recent momentum (Q1);</li>
+<li><strong>Quantifying polarization</strong> across left- and right-leaning communities (Q2);</li>
+<li><strong>Characterizing diffusion patterns</strong> of low-credibility links (Q3);</li>
+<li><strong>Evaluating the effectiveness</strong> of new moderation rules (Q4);</li>
+<li><strong>Identifying high-engagement posting times</strong> (Q5);</li>
+<li><strong>Measuring activity changes</strong> around major political events (Q6);</li>
+<li><strong>Flagging coordinated or bot-like accounts</strong> (Q7);</li>
+<li><strong>Assessing the immediate sentiment impact</strong> of policy releases (Q8);</li>
+<li><strong>Ranking subreddits by brand-safety risk</strong> (Q9); and</li>
+<li><strong>Relating Reddit sentiment to financial volatility indices</strong> such as the VIX (Q10).</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 34%">
+<col style="width: 55%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Question</th>
+<th>Summary Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Q1</strong></td>
+<td>Can topic momentum predict next-week attention?</td>
+<td>Weekly topic trajectories show strong autocorrelation; one-week-ahead attention is highly predictable during stable periods</td>
+</tr>
+<tr class="even">
+<td><strong>Q2</strong></td>
+<td>How polarized are left- and right-leaning communities?</td>
+<td>Cross-subreddit author overlap is extremely low; topic trajectories evolve differently around major political events</td>
+</tr>
+<tr class="odd">
+<td><strong>Q3</strong></td>
+<td>How fast and how deep do low-credibility links spread?</td>
+<td>Low-credibility URLs can propagate rapidly, often reaching substantial depth within hours</td>
+</tr>
+<tr class="even">
+<td><strong>Q4</strong></td>
+<td>Do new rules or bans reduce toxic content?</td>
+<td>Toxicity estimates show visible reductions immediately after major moderation actions</td>
+</tr>
+<tr class="odd">
+<td><strong>Q5</strong></td>
+<td>What posting times yield the strongest engagement?</td>
+<td>Activity peaks in early evening (North American time zones); time-of-day features yield consistent gains</td>
+</tr>
+<tr class="even">
+<td><strong>Q6</strong></td>
+<td>How do activity levels change around major political events?</td>
+<td>Sharp spikes around major milestones including the 2024 primary cycle and July 2024 events</td>
+</tr>
+<tr class="odd">
+<td><strong>Q7</strong></td>
+<td>Are there coordinated or bot-like accounts?</td>
+<td>Several clusters of anomalous users detected whose behavior differs significantly from baseline</td>
+</tr>
+<tr class="even">
+<td><strong>Q8</strong></td>
+<td>What is the immediate sentiment impact of policy releases?</td>
+<td>Daily and weekly sentiment estimates exhibit measurable shifts around major policy announcements</td>
+</tr>
+<tr class="odd">
+<td><strong>Q9</strong></td>
+<td>Which subreddits pose higher brand-safety risk?</td>
+<td>Subreddits mixing politics, geopolitical conflict, or NSFW themes exhibit higher toxicity</td>
+</tr>
+<tr class="even">
+<td><strong>Q10</strong></td>
+<td>Does Reddit sentiment track financial volatility (VIX)?</td>
+<td>Near-zero Pearson correlation (r ≈ 0.01); Reddit sentiment is topic-driven rather than macro-financially driven</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="methodology" class="level2">
+<h2 class="anchored" data-anchor-id="methodology">Methodology</h2>
+<section id="data-and-infrastructure" class="level3">
+<h3 class="anchored" data-anchor-id="data-and-infrastructure">Data and Infrastructure</h3>
+<p>This work is the end-of-semester group project for DSAN 6000 (<em>Big Data Analytics</em>) and is explicitly designed to satisfy the course requirement of operating on a dataset with at least several hundred million rows, at multi-GB to hundreds-of-GB scale, in a distributed environment. Traditional single-machine tools such as pandas would be impractical at this size; instead, the project mandates <strong>Apache Spark on a dedicated EC2 cluster</strong>.</p>
+<p>We adopt the Reddit dataset provided for the course (comments and submissions from June 2023 to July 2024, ≈446 GB on S3) and build a politics-focused subset. The resulting filtered dataset contains hundreds of millions of rows across comments and submissions, satisfying the scale requirement and forming the basis for all subsequent analyses.</p>
+</section>
+<section id="spark-cluster-and-filtering-pipeline" class="level3">
+<h3 class="anchored" data-anchor-id="spark-cluster-and-filtering-pipeline">Spark Cluster and Filtering Pipeline</h3>
+<p>All analysis is executed on a dedicated Spark cluster on AWS EC2, configured using the course spark-cluster repository. The initial Reddit filtering step is performed with a modified version of <code>reddit_data_filter_example.py</code>, which:</p>
+<ul>
+<li>Reads the raw comments and submissions Parquet files from the team S3 bucket;</li>
+<li>Filters on a curated list of political subreddits via the <code>EXAMPLE_SUBREDDITS</code> variable;</li>
+<li>Optionally restricts to the July 2023–July 2024 window;</li>
+<li>Selects a subset of columns relevant to our EDA, NLP, and ML questions; and</li>
+<li>Writes the filtered political dataset back to S3.</li>
 </ul>
 </section>
 <section id="analysis-pipeline" class="level3">
 <h3 class="anchored" data-anchor-id="analysis-pipeline">Analysis Pipeline</h3>
-<pre><code>Data Acquisition → Filtering (44 subreddits) → EDA → NLP (Sentiment + Topics) → ML (Classification + Regression) → Business Insights</code></pre>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -320,7 +383,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td><strong>0</strong></td>
 <td>Data Acquisition</td>
-<td>Filtered 29.18M records from Reddit archives</td>
+<td>Filtered ~29M records from Reddit archives</td>
 </tr>
 <tr class="even">
 <td><strong>1</strong></td>
@@ -330,7 +393,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td><strong>2</strong></td>
 <td><a href="./nlp.html">NLP</a></td>
-<td>Sentiment analysis, topic modeling (LDA), polarization metrics</td>
+<td>Sentiment analysis, LDA topic modeling (5 topics)</td>
 </tr>
 <tr class="even">
 <td><strong>3</strong></td>
@@ -340,40 +403,17 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td><strong>4</strong></td>
 <td><a href="./conclusion.html">Conclusion</a></td>
-<td>Business recommendations, limitations, future work</td>
+<td>Answers to business questions, limitations, future work</td>
 </tr>
 </tbody>
 </table>
 <hr>
 </section>
 </section>
-<section id="business-value" class="level2">
-<h2 class="anchored" data-anchor-id="business-value">Business Value</h2>
-<section id="for-content-strategists" class="level3">
-<h3 class="anchored" data-anchor-id="for-content-strategists">For Content Strategists</h3>
-<ul>
-<li><strong>Optimal Posting:</strong> Schedule content during 16:00-19:00 UTC for maximum reach</li>
-<li><strong>Event Preparation:</strong> Allocate 2x resources during major political events</li>
-<li><strong>Community Targeting:</strong> Healthcare framing yields most positive reception</li>
-</ul>
-</section>
-<section id="for-platform-operations" class="level3">
-<h3 class="anchored" data-anchor-id="for-platform-operations">For Platform Operations</h3>
-<ul>
-<li><strong>Capacity Planning:</strong> Infrastructure must handle 1.76x peak-to-trough variation</li>
-<li><strong>Moderation Scaling:</strong> Surge staffing needed during political event clusters</li>
-<li><strong>Early Warning:</strong> ML model flags high-engagement posts for proactive review</li>
-</ul>
-</section>
-<section id="for-researchers" class="level3">
-<h3 class="anchored" data-anchor-id="for-researchers">For Researchers</h3>
-<ul>
-<li><strong>Polarization Insights:</strong> Political discourse is more moderate than expected</li>
-<li><strong>Engagement Drivers:</strong> Content quality trumps emotional tone</li>
-<li><strong>Temporal Controls:</strong> Account for diurnal and event-driven patterns in analysis</li>
-</ul>
+<section id="contributions" class="level2">
+<h2 class="anchored" data-anchor-id="contributions">Contributions</h2>
+<p>Our contributions are twofold. First, we propose <strong>concrete, implementable pipelines</strong> for each question that are compatible with Apache Spark and large-scale data. Second, we present <strong>a structured methodology</strong>, with EDA, NLP, and ML all built on top of a shared filtering pipeline, that can serve as a final-report template for similar social media analytics projects.</p>
 <hr>
-</section>
 </section>
 <section id="navigation" class="level2">
 <h2 class="anchored" data-anchor-id="navigation">Navigation</h2>
@@ -387,22 +427,28 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><strong><a href="./eda.html">EDA</a></strong></td>
-<td>Statistical analysis, temporal patterns, subreddit comparisons</td>
+<td>Dataset scale, temporal patterns, subreddit statistics, correlations</td>
 </tr>
 <tr class="even">
 <td><strong><a href="./nlp.html">NLP</a></strong></td>
-<td>Sentiment analysis, topic modeling, polarization metrics</td>
+<td>Sentiment scoring, LDA topic modeling, topic evolution over time</td>
 </tr>
 <tr class="odd">
 <td><strong><a href="./ml.html">ML</a></strong></td>
-<td>Predictive models, classification, regression results</td>
+<td>Classification of high-engagement documents, engagement regression</td>
 </tr>
 <tr class="even">
 <td><strong><a href="./conclusion.html">Conclusion</a></strong></td>
-<td>Summary of findings, recommendations, future work</td>
+<td>Answers to all ten business questions, limitations, future work</td>
 </tr>
 </tbody>
 </table>
+<hr>
+</section>
+<section id="authors" class="level2">
+<h2 class="anchored" data-anchor-id="authors">Authors</h2>
+<p>Junhao Fan, Ke Tian, Maxwell Ye, Renke Deng</p>
+<p>Department of Data Science and Analytics, Georgetown University</p>
 <hr>
 </section>
 <section id="repository" class="level2">
@@ -411,10 +457,9 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>GitHub:</strong> <a href="https://github.com/gu-dsan6000/fall-2025-project-team14">gu-dsan6000/fall-2025-project-team14</a></li>
 <li><strong>Code:</strong> <code>code/eda/</code>, <code>code/nlp/</code>, <code>code/ml/</code></li>
 <li><strong>Data Outputs:</strong> <code>data/csv/</code>, <code>data/plots/</code></li>
-<li><strong>Documentation:</strong> Full analysis notebooks and scripts in repository</li>
 </ul>
 <hr>
-<p><em>Last updated: December 2024</em></p>
+<p><em>This work was completed as part of the DSAN 6000 final project at Georgetown University.</em></p>
 
 
 </section>

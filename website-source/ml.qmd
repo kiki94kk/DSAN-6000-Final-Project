@@ -1,82 +1,131 @@
 ---
 title: "Machine Learning"
-subtitle: "Predictive Models and Classification"
+subtitle: "Classification and Regression Models"
 ---
 
 ## Overview
 
-We built Spark ML pipelines to answer **2 ML business questions** from `BUSINESS_QUESTIONS.md`:
+Our ML pipeline consists of two complementary tasks:
 
-- **Q1 — Can topic momentum predict next‑week attention?**  
-  We predict which posts reach **high engagement** (top 10% by engagement) and their engagement level, using sentiment, topic distributions, subreddit activity, and timing features.
-- **Q3 — How fast and how deep do low-credibility links spread?**  
-  We approximate diffusion risk via **engagement regression** (expected interaction volume) and **high/low engagement classification**, providing early-warning signals for potentially viral content.
+- **Classification** of high-engagement documents (top 10% of engagement);
+- **Regression** to predict continuous engagement.
 
-## Data & Pipeline
+Both tasks are built on the same feature-engineering code and Spark ML training script described below.
 
-- **Input rows:** 14,258 doc-level records (comments + submissions) with sentiment and engagement labels from NLP outputs.  
-- **Platform:** Apache Spark on EC2 cluster (`spark-submit` pipelines).  
-- **Pipelines:** feature engineering → VectorAssembler → StandardScaler → model (RandomForestClassifier for classification, GBTRegressor for regression) → metrics export and plots in `data/plots/milestone3-ml/`.
+### Experimental Setup
 
-### Feature Engineering (code/ml/feature_engineering.py)
+| Parameter | Value |
+|-----------|-------|
+| **Train/Test Split** | 80% / 20% |
+| **Test Set Size** | 2,755 samples |
+| **Class Distribution** | ~90% negative (non-high-engagement), ~10% positive |
+| **Cross-Validation** | 3-fold CV for hyperparameter tuning |
+| **Evaluation Metric** | AUC (for classification), RMSE (for regression) |
 
-- **Text/Sentiment:** sentiment score; text length; URL flag; NSFW flag.  
-- **Reddit Metadata:** score, num_comments, controversiality, gilded; kind (submission/comment).  
-- **Temporal:** hour_of_day, day_of_week, month from `created_utc`.  
-- **Subreddit stats:** comment/submission volumes and average scores per subreddit.  
-- **Topics:** 20 topic proportions per subreddit (from NLP milestone).  
-- **Labels:**  
-  - `label_cls` = 1 if engagement ≥ 90th percentile (high engagement).  
-  - `label_reg` = numeric engagement.
+## Feature Engineering Pipeline
 
-### Models & Hyperparameters
+Feature engineering is implemented in `feature_engineering.py`. The script performs the following steps:
 
-- **Classifier:** RandomForestClassifier on scaled features.  
-  - Grid: numTrees ∈ {50, 100}, maxDepth ∈ {5, 10}; 3-fold CV.  
-  - Split: 80/20 train/test with seed 42.  
-- **Regressor:** GBTRegressor on scaled features.  
-  - Grid: maxDepth ∈ {5, 7}, maxIter ∈ {30, 50}; 3-fold CV.  
-  - Split: 80/20 train/test with seed 42.
+1. Load a docs table that contains `doc_id`, `subreddit`, `sentiment`, and `engagement`.
+2. Join docs with filtered comments and submissions, align schemas, and add structural fields such as `score`, number of comments, `controversiality`, `gilded`, URL, and `over_18`.
+3. Derive time features (`hour`, `day_of_week`, `month`) from the timestamp.
+4. Create text features (text length, has URL, `over_18` as an integer).
+5. Join subreddit-level statistics from the EDA stage (counts and average scores).
+6. Join topic features from the LDA output, renaming `avg(t0)` to `topic_0`, and so on.
+7. Define `label_reg` as engagement and `label_cls` as an indicator for whether engagement is above the empirical 90th percentile.
+8. Save the final ML table with identifiers, features, and labels to S3 in Parquet format.
 
-## Results — High Engagement Classification (Q1, Q3 proxy)
+---
 
-**Summary metrics (test set):**
+## Classification Model (RandomForest)
 
-- **AUC:** 0.999999  
-- **Accuracy:** 0.999638  
-- **Precision / Recall / F1:** 0.999639 / 0.999638 / 0.999638  
+For high-engagement prediction we use a **RandomForest classifier**. Categorical variables such as `subreddit` and `kind` are encoded with `StringIndexer`. All numeric and indexed features are assembled into a feature vector and scaled. We perform an 80/20 train-test split and tune the number of trees and depth using three-fold cross-validation with AUC as the objective. We compute accuracy, precision, recall, and F1, and we save confusion matrices, feature importance, and sample predictions.
+
+### Classification Results
+
+| Metric | Value |
+|--------|-------|
+| AUC | 0.85 |
+| Accuracy | 0.87 |
+| Precision | 0.48 |
+| Recall | 0.77 |
+| F1 | 0.59 |
+
+The classifier achieves an **AUC of 0.85** and **accuracy of 0.87**. However, precision is notably lower at **0.48**, while recall reaches **0.77** and F1 is **0.59**. The high accuracy is partly driven by class imbalance (90% of documents are non-high-engagement), while the moderate precision indicates that roughly half of predicted high-engagement documents are false positives.
+
+![Classification Metrics](data/plots/milestone3-ml/ml_rf_metrics.png)
+
+The confusion matrix reflects this pattern: the model correctly identifies most negative examples (TN=2197) but produces a substantial number of false positives (FP=251) relative to true positives (TP=239).
+
+![Confusion Matrix](data/plots/milestone3-ml/ml_rf_confusion_matrix.png)
+
+### ROC and Precision-Recall Curves
+
+The ROC curve shows an AUC of approximately **0.85**, indicating good discriminative ability.
 
 ![ROC Curve](data/plots/milestone3-ml/ml_rf_roc_curve.png)
+
 ![PR Curve](data/plots/milestone3-ml/ml_rf_pr_curve.png)
-![Confusion Matrix](data/plots/milestone3-ml/ml_rf_confusion_matrix.png)
-![Metrics](data/plots/milestone3-ml/ml_rf_metrics.png)
 
-**Feature importance (top signals):**
+### Feature Importance
 
-- Score (dominant), num_comments, has_url, text_length, avg_comment_score.  
+The feature importance analysis reveals that **`num_comments` is the dominant predictor** (importance = 0.46), followed by **`text_length`** (0.11) and **`has_url`** (0.09). Subreddit-level average scores also contribute meaningfully, while topic features, sentiment, and time-of-day features have relatively little importance.
+
 ![Feature Importance](data/plots/milestone3-ml/ml_rf_feature_importance.png)
 
-**Interpretation:** The model cleanly separates high vs. low engagement; content quality (score), early interaction (num_comments), and link presence are the strongest predictors. This answers **Q1** by forecasting which posts will draw next-week attention and supports **Q3** by flagging likely viral items (including low-credibility links if present) for moderation.
+| Rank | Feature | Importance |
+|------|---------|------------|
+| 1 | `num_comments` | 0.46 |
+| 2 | `text_length` | 0.11 |
+| 3 | `has_url` | 0.09 |
+| 4 | Subreddit avg scores | Moderate |
+| 5 | Topic features | Low |
+| 6 | Sentiment | Low |
 
-## Results — Engagement Regression (Q1, Q3 proxy)
+---
 
-- **RMSE:** 66.26  
-- **MAE:** 7.36  
-- **R²:** 0.417  
+## Regression Model (GBT)
 
-![True vs Predicted](data/plots/milestone3-ml/ml_regression_pred_vs_true.png)
+For engagement regression we use a **Gradient-Boosted Tree regressor**. The same feature set is used as in the classifier. We tune maximum depth and maximum iterations and evaluate on RMSE, MAE, and R². The best model and sample predictions are saved to S3.
+
+### Regression Results
+
+| Metric | Value |
+|--------|-------|
+| RMSE | 65.3 |
+| MAE | 7.4 |
+| R² | 0.42 |
+
+The model explains approximately **42% of the variance** in engagement (R² = 0.42). While this is a meaningful signal, substantial unexplained variance remains, particularly in the extreme tail of high-engagement posts.
+
 ![Regression Metrics](data/plots/milestone3-ml/ml_gbt_metrics.png)
 
-**Interpretation:** The regressor captures roughly 42% of engagement variance—accurate for low-to-mid engagement but underestimates viral spikes. It provides magnitude estimates to prioritize review queues and capacity planning.
+### True vs. Predicted Engagement
 
-## Business Impact and Answers
+The scatter plot compares true and predicted engagement. Most points lie near the origin, and the model **underestimates the highest engagement posts**, which reach into the thousands of interactions.
 
-- **Q1 — Predict attention:** Near-perfect classification enables reliable early identification of posts likely to surge; use to allocate moderation or outreach resources ahead of time.  
-- **Q3 — Diffusion risk:** Combining high-engagement classification with regression magnitude offers a two-tier alert (probability + expected volume) to triage low-credibility or risky content before deep diffusion.
+![True vs Predicted](data/plots/milestone3-ml/ml_regression_pred_vs_true.png)
 
-## Reproducibility
+The histogram of predicted values shows that the regressor tends to predict moderate engagement rather than the rare extremes, which is consistent with the heavy-tailed nature of engagement.
 
-- Training scripts: `code/ml/train_models.py` (Spark).  
-- Feature pipeline: `code/ml/feature_engineering.py`.  
-- Plots: `code/ml/ml_visualizations.py` reading `data/csv/milestone3-ml/`.  
-- Models saved to `code/ml/models/` on the cluster (not checked into repo due to size).  
+---
+
+## Summary
+
+The ML experiments demonstrate:
+
+1. **Classification:** The RandomForest classifier achieves AUC = 0.85 and accuracy = 0.87, but precision is only 0.48 due to class imbalance (90% negative class). The model identifies high-engagement documents with reasonable recall (0.77) but produces many false positives.
+2. **Feature importance:** `num_comments` is the dominant predictor (46% importance), followed by text length and URL presence.
+3. **Regression:** The GBT regressor explains 42% of variance (R² = 0.42) but underestimates viral spikes due to the heavy-tailed nature of engagement.
+
+---
+
+::: {.callout-tip}
+## Code and Data
+
+- **Training scripts:** `code/ml/train_models.py`
+- **Feature pipeline:** `code/ml/feature_engineering.py`
+- **Visualizations:** `code/ml/ml_visualizations.py`
+- **Data outputs:** `data/csv/milestone3-ml/`
+
+:::

@@ -124,16 +124,23 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
-  <li><a href="#data-pipeline" id="toc-data-pipeline" class="nav-link" data-scroll-target="#data-pipeline">Data &amp; Pipeline</a>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
   <ul class="collapse">
-  <li><a href="#feature-engineering-codemlfeature_engineering.py" id="toc-feature-engineering-codemlfeature_engineering.py" class="nav-link" data-scroll-target="#feature-engineering-codemlfeature_engineering.py">Feature Engineering (code/ml/feature_engineering.py)</a></li>
-  <li><a href="#models-hyperparameters" id="toc-models-hyperparameters" class="nav-link" data-scroll-target="#models-hyperparameters">Models &amp; Hyperparameters</a></li>
+  <li><a href="#experimental-setup" id="toc-experimental-setup" class="nav-link" data-scroll-target="#experimental-setup">Experimental Setup</a></li>
   </ul></li>
-  <li><a href="#results-high-engagement-classification-q1-q3-proxy" id="toc-results-high-engagement-classification-q1-q3-proxy" class="nav-link" data-scroll-target="#results-high-engagement-classification-q1-q3-proxy">Results — High Engagement Classification (Q1, Q3 proxy)</a></li>
-  <li><a href="#results-engagement-regression-q1-q3-proxy" id="toc-results-engagement-regression-q1-q3-proxy" class="nav-link" data-scroll-target="#results-engagement-regression-q1-q3-proxy">Results — Engagement Regression (Q1, Q3 proxy)</a></li>
-  <li><a href="#business-impact-and-answers" id="toc-business-impact-and-answers" class="nav-link" data-scroll-target="#business-impact-and-answers">Business Impact and Answers</a></li>
-  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a></li>
+  <li><a href="#feature-engineering-pipeline" id="toc-feature-engineering-pipeline" class="nav-link" data-scroll-target="#feature-engineering-pipeline">Feature Engineering Pipeline</a></li>
+  <li><a href="#classification-model-randomforest" id="toc-classification-model-randomforest" class="nav-link" data-scroll-target="#classification-model-randomforest">Classification Model (RandomForest)</a>
+  <ul class="collapse">
+  <li><a href="#classification-results" id="toc-classification-results" class="nav-link" data-scroll-target="#classification-results">Classification Results</a></li>
+  <li><a href="#roc-and-precision-recall-curves" id="toc-roc-and-precision-recall-curves" class="nav-link" data-scroll-target="#roc-and-precision-recall-curves">ROC and Precision-Recall Curves</a></li>
+  <li><a href="#feature-importance" id="toc-feature-importance" class="nav-link" data-scroll-target="#feature-importance">Feature Importance</a></li>
+  </ul></li>
+  <li><a href="#regression-model-gbt" id="toc-regression-model-gbt" class="nav-link" data-scroll-target="#regression-model-gbt">Regression Model (GBT)</a>
+  <ul class="collapse">
+  <li><a href="#regression-results" id="toc-regression-results" class="nav-link" data-scroll-target="#regression-results">Regression Results</a></li>
+  <li><a href="#true-vs.-predicted-engagement" id="toc-true-vs.-predicted-engagement" class="nav-link" data-scroll-target="#true-vs.-predicted-engagement">True vs.&nbsp;Predicted Engagement</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -143,7 +150,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Machine Learning</h1>
-<p class="subtitle lead">Predictive Models and Classification</p>
+<p class="subtitle lead">Classification and Regression Models</p>
 </div>
 
 
@@ -162,112 +169,259 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>We built Spark ML pipelines to answer <strong>2 ML business questions</strong> from <code>BUSINESS_QUESTIONS.md</code>:</p>
+<p>Our ML pipeline consists of two complementary tasks:</p>
 <ul>
-<li><strong>Q1 — Can topic momentum predict next‑week attention?</strong><br>
-We predict which posts reach <strong>high engagement</strong> (top 10% by engagement) and their engagement level, using sentiment, topic distributions, subreddit activity, and timing features.</li>
-<li><strong>Q3 — How fast and how deep do low-credibility links spread?</strong><br>
-We approximate diffusion risk via <strong>engagement regression</strong> (expected interaction volume) and <strong>high/low engagement classification</strong>, providing early-warning signals for potentially viral content.</li>
+<li><strong>Classification</strong> of high-engagement documents (top 10% of engagement);</li>
+<li><strong>Regression</strong> to predict continuous engagement.</li>
 </ul>
-</section>
-<section id="data-pipeline" class="level2">
-<h2 class="anchored" data-anchor-id="data-pipeline">Data &amp; Pipeline</h2>
-<ul>
-<li><strong>Input rows:</strong> 14,258 doc-level records (comments + submissions) with sentiment and engagement labels from NLP outputs.<br>
-</li>
-<li><strong>Platform:</strong> Apache Spark on EC2 cluster (<code>spark-submit</code> pipelines).<br>
-</li>
-<li><strong>Pipelines:</strong> feature engineering → VectorAssembler → StandardScaler → model (RandomForestClassifier for classification, GBTRegressor for regression) → metrics export and plots in <code>data/plots/milestone3-ml/</code>.</li>
-</ul>
-<section id="feature-engineering-codemlfeature_engineering.py" class="level3">
-<h3 class="anchored" data-anchor-id="feature-engineering-codemlfeature_engineering.py">Feature Engineering (code/ml/feature_engineering.py)</h3>
-<ul>
-<li><strong>Text/Sentiment:</strong> sentiment score; text length; URL flag; NSFW flag.<br>
-</li>
-<li><strong>Reddit Metadata:</strong> score, num_comments, controversiality, gilded; kind (submission/comment).<br>
-</li>
-<li><strong>Temporal:</strong> hour_of_day, day_of_week, month from <code>created_utc</code>.<br>
-</li>
-<li><strong>Subreddit stats:</strong> comment/submission volumes and average scores per subreddit.<br>
-</li>
-<li><strong>Topics:</strong> 20 topic proportions per subreddit (from NLP milestone).<br>
-</li>
-<li><strong>Labels:</strong>
-<ul>
-<li><code>label_cls</code> = 1 if engagement ≥ 90th percentile (high engagement).<br>
-</li>
-<li><code>label_reg</code> = numeric engagement.</li>
-</ul></li>
-</ul>
-</section>
-<section id="models-hyperparameters" class="level3">
-<h3 class="anchored" data-anchor-id="models-hyperparameters">Models &amp; Hyperparameters</h3>
-<ul>
-<li><strong>Classifier:</strong> RandomForestClassifier on scaled features.
-<ul>
-<li>Grid: numTrees ∈ {50, 100}, maxDepth ∈ {5, 10}; 3-fold CV.<br>
-</li>
-<li>Split: 80/20 train/test with seed 42.<br>
-</li>
-</ul></li>
-<li><strong>Regressor:</strong> GBTRegressor on scaled features.
-<ul>
-<li>Grid: maxDepth ∈ {5, 7}, maxIter ∈ {30, 50}; 3-fold CV.<br>
-</li>
-<li>Split: 80/20 train/test with seed 42.</li>
-</ul></li>
-</ul>
+<p>Both tasks are built on the same feature-engineering code and Spark ML training script described below.</p>
+<section id="experimental-setup" class="level3">
+<h3 class="anchored" data-anchor-id="experimental-setup">Experimental Setup</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 61%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Train/Test Split</strong></td>
+<td>80% / 20%</td>
+</tr>
+<tr class="even">
+<td><strong>Test Set Size</strong></td>
+<td>2,755 samples</td>
+</tr>
+<tr class="odd">
+<td><strong>Class Distribution</strong></td>
+<td>~90% negative (non-high-engagement), ~10% positive</td>
+</tr>
+<tr class="even">
+<td><strong>Cross-Validation</strong></td>
+<td>3-fold CV for hyperparameter tuning</td>
+</tr>
+<tr class="odd">
+<td><strong>Evaluation Metric</strong></td>
+<td>AUC (for classification), RMSE (for regression)</td>
+</tr>
+</tbody>
+</table>
 </section>
 </section>
-<section id="results-high-engagement-classification-q1-q3-proxy" class="level2">
-<h2 class="anchored" data-anchor-id="results-high-engagement-classification-q1-q3-proxy">Results — High Engagement Classification (Q1, Q3 proxy)</h2>
-<p><strong>Summary metrics (test set):</strong></p>
-<ul>
-<li><strong>AUC:</strong> 0.999999<br>
-</li>
-<li><strong>Accuracy:</strong> 0.999638<br>
-</li>
-<li><strong>Precision / Recall / F1:</strong> 0.999639 / 0.999638 / 0.999638</li>
-</ul>
-<p><img src="data/plots/milestone3-ml/ml_rf_roc_curve.png" class="img-fluid" alt="ROC Curve"> <img src="data/plots/milestone3-ml/ml_rf_pr_curve.png" class="img-fluid" alt="PR Curve"> <img src="data/plots/milestone3-ml/ml_rf_confusion_matrix.png" class="img-fluid" alt="Confusion Matrix"> <img src="data/plots/milestone3-ml/ml_rf_metrics.png" class="img-fluid" alt="Metrics"></p>
-<p><strong>Feature importance (top signals):</strong></p>
-<ul>
-<li>Score (dominant), num_comments, has_url, text_length, avg_comment_score.<br>
-<img src="data/plots/milestone3-ml/ml_rf_feature_importance.png" class="img-fluid" alt="Feature Importance"></li>
-</ul>
-<p><strong>Interpretation:</strong> The model cleanly separates high vs.&nbsp;low engagement; content quality (score), early interaction (num_comments), and link presence are the strongest predictors. This answers <strong>Q1</strong> by forecasting which posts will draw next-week attention and supports <strong>Q3</strong> by flagging likely viral items (including low-credibility links if present) for moderation.</p>
+<section id="feature-engineering-pipeline" class="level2">
+<h2 class="anchored" data-anchor-id="feature-engineering-pipeline">Feature Engineering Pipeline</h2>
+<p>Feature engineering is implemented in <code>feature_engineering.py</code>. The script performs the following steps:</p>
+<ol type="1">
+<li>Load a docs table that contains <code>doc_id</code>, <code>subreddit</code>, <code>sentiment</code>, and <code>engagement</code>.</li>
+<li>Join docs with filtered comments and submissions, align schemas, and add structural fields such as <code>score</code>, number of comments, <code>controversiality</code>, <code>gilded</code>, URL, and <code>over_18</code>.</li>
+<li>Derive time features (<code>hour</code>, <code>day_of_week</code>, <code>month</code>) from the timestamp.</li>
+<li>Create text features (text length, has URL, <code>over_18</code> as an integer).</li>
+<li>Join subreddit-level statistics from the EDA stage (counts and average scores).</li>
+<li>Join topic features from the LDA output, renaming <code>avg(t0)</code> to <code>topic_0</code>, and so on.</li>
+<li>Define <code>label_reg</code> as engagement and <code>label_cls</code> as an indicator for whether engagement is above the empirical 90th percentile.</li>
+<li>Save the final ML table with identifiers, features, and labels to S3 in Parquet format.</li>
+</ol>
+<hr>
 </section>
-<section id="results-engagement-regression-q1-q3-proxy" class="level2">
-<h2 class="anchored" data-anchor-id="results-engagement-regression-q1-q3-proxy">Results — Engagement Regression (Q1, Q3 proxy)</h2>
-<ul>
-<li><strong>RMSE:</strong> 66.26<br>
-</li>
-<li><strong>MAE:</strong> 7.36<br>
-</li>
-<li><strong>R²:</strong> 0.417</li>
-</ul>
-<p><img src="data/plots/milestone3-ml/ml_regression_pred_vs_true.png" class="img-fluid" alt="True vs Predicted"> <img src="data/plots/milestone3-ml/ml_gbt_metrics.png" class="img-fluid" alt="Regression Metrics"></p>
-<p><strong>Interpretation:</strong> The regressor captures roughly 42% of engagement variance—accurate for low-to-mid engagement but underestimates viral spikes. It provides magnitude estimates to prioritize review queues and capacity planning.</p>
+<section id="classification-model-randomforest" class="level2">
+<h2 class="anchored" data-anchor-id="classification-model-randomforest">Classification Model (RandomForest)</h2>
+<p>For high-engagement prediction we use a <strong>RandomForest classifier</strong>. Categorical variables such as <code>subreddit</code> and <code>kind</code> are encoded with <code>StringIndexer</code>. All numeric and indexed features are assembled into a feature vector and scaled. We perform an 80/20 train-test split and tune the number of trees and depth using three-fold cross-validation with AUC as the objective. We compute accuracy, precision, recall, and F1, and we save confusion matrices, feature importance, and sample predictions.</p>
+<section id="classification-results" class="level3">
+<h3 class="anchored" data-anchor-id="classification-results">Classification Results</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AUC</td>
+<td>0.85</td>
+</tr>
+<tr class="even">
+<td>Accuracy</td>
+<td>0.87</td>
+</tr>
+<tr class="odd">
+<td>Precision</td>
+<td>0.48</td>
+</tr>
+<tr class="even">
+<td>Recall</td>
+<td>0.77</td>
+</tr>
+<tr class="odd">
+<td>F1</td>
+<td>0.59</td>
+</tr>
+</tbody>
+</table>
+<p>The classifier achieves an <strong>AUC of 0.85</strong> and <strong>accuracy of 0.87</strong>. However, precision is notably lower at <strong>0.48</strong>, while recall reaches <strong>0.77</strong> and F1 is <strong>0.59</strong>. The high accuracy is partly driven by class imbalance (90% of documents are non-high-engagement), while the moderate precision indicates that roughly half of predicted high-engagement documents are false positives.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="data/plots/milestone3-ml/ml_rf_metrics.png" class="img-fluid figure-img"></p>
+<figcaption>Classification Metrics</figcaption>
+</figure>
+</div>
+<p>The confusion matrix reflects this pattern: the model correctly identifies most negative examples (TN=2197) but produces a substantial number of false positives (FP=251) relative to true positives (TP=239).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="data/plots/milestone3-ml/ml_rf_confusion_matrix.png" class="img-fluid figure-img"></p>
+<figcaption>Confusion Matrix</figcaption>
+</figure>
+</div>
 </section>
-<section id="business-impact-and-answers" class="level2">
-<h2 class="anchored" data-anchor-id="business-impact-and-answers">Business Impact and Answers</h2>
-<ul>
-<li><strong>Q1 — Predict attention:</strong> Near-perfect classification enables reliable early identification of posts likely to surge; use to allocate moderation or outreach resources ahead of time.<br>
-</li>
-<li><strong>Q3 — Diffusion risk:</strong> Combining high-engagement classification with regression magnitude offers a two-tier alert (probability + expected volume) to triage low-credibility or risky content before deep diffusion.</li>
-</ul>
+<section id="roc-and-precision-recall-curves" class="level3">
+<h3 class="anchored" data-anchor-id="roc-and-precision-recall-curves">ROC and Precision-Recall Curves</h3>
+<p>The ROC curve shows an AUC of approximately <strong>0.85</strong>, indicating good discriminative ability.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="data/plots/milestone3-ml/ml_rf_roc_curve.png" class="img-fluid figure-img"></p>
+<figcaption>ROC Curve</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="data/plots/milestone3-ml/ml_rf_pr_curve.png" class="img-fluid figure-img"></p>
+<figcaption>PR Curve</figcaption>
+</figure>
+</div>
 </section>
-<section id="reproducibility" class="level2">
-<h2 class="anchored" data-anchor-id="reproducibility">Reproducibility</h2>
+<section id="feature-importance" class="level3">
+<h3 class="anchored" data-anchor-id="feature-importance">Feature Importance</h3>
+<p>The feature importance analysis reveals that <strong><code>num_comments</code> is the dominant predictor</strong> (importance = 0.46), followed by <strong><code>text_length</code></strong> (0.11) and <strong><code>has_url</code></strong> (0.09). Subreddit-level average scores also contribute meaningfully, while topic features, sentiment, and time-of-day features have relatively little importance.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="data/plots/milestone3-ml/ml_rf_feature_importance.png" class="img-fluid figure-img"></p>
+<figcaption>Feature Importance</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Rank</th>
+<th>Feature</th>
+<th>Importance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>num_comments</code></td>
+<td>0.46</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>text_length</code></td>
+<td>0.11</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>has_url</code></td>
+<td>0.09</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Subreddit avg scores</td>
+<td>Moderate</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Topic features</td>
+<td>Low</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Sentiment</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="regression-model-gbt" class="level2">
+<h2 class="anchored" data-anchor-id="regression-model-gbt">Regression Model (GBT)</h2>
+<p>For engagement regression we use a <strong>Gradient-Boosted Tree regressor</strong>. The same feature set is used as in the classifier. We tune maximum depth and maximum iterations and evaluate on RMSE, MAE, and R². The best model and sample predictions are saved to S3.</p>
+<section id="regression-results" class="level3">
+<h3 class="anchored" data-anchor-id="regression-results">Regression Results</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RMSE</td>
+<td>65.3</td>
+</tr>
+<tr class="even">
+<td>MAE</td>
+<td>7.4</td>
+</tr>
+<tr class="odd">
+<td>R²</td>
+<td>0.42</td>
+</tr>
+</tbody>
+</table>
+<p>The model explains approximately <strong>42% of the variance</strong> in engagement (R² = 0.42). While this is a meaningful signal, substantial unexplained variance remains, particularly in the extreme tail of high-engagement posts.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="data/plots/milestone3-ml/ml_gbt_metrics.png" class="img-fluid figure-img"></p>
+<figcaption>Regression Metrics</figcaption>
+</figure>
+</div>
+</section>
+<section id="true-vs.-predicted-engagement" class="level3">
+<h3 class="anchored" data-anchor-id="true-vs.-predicted-engagement">True vs.&nbsp;Predicted Engagement</h3>
+<p>The scatter plot compares true and predicted engagement. Most points lie near the origin, and the model <strong>underestimates the highest engagement posts</strong>, which reach into the thousands of interactions.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="data/plots/milestone3-ml/ml_regression_pred_vs_true.png" class="img-fluid figure-img"></p>
+<figcaption>True vs Predicted</figcaption>
+</figure>
+</div>
+<p>The histogram of predicted values shows that the regressor tends to predict moderate engagement rather than the rare extremes, which is consistent with the heavy-tailed nature of engagement.</p>
+<hr>
+</section>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<p>The ML experiments demonstrate:</p>
+<ol type="1">
+<li><strong>Classification:</strong> The RandomForest classifier achieves AUC = 0.85 and accuracy = 0.87, but precision is only 0.48 due to class imbalance (90% negative class). The model identifies high-engagement documents with reasonable recall (0.77) but produces many false positives.</li>
+<li><strong>Feature importance:</strong> <code>num_comments</code> is the dominant predictor (46% importance), followed by text length and URL presence.</li>
+<li><strong>Regression:</strong> The GBT regressor explains 42% of variance (R² = 0.42) but underestimates viral spikes due to the heavy-tailed nature of engagement.</li>
+</ol>
+<hr>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Code and Data
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <ul>
-<li>Training scripts: <code>code/ml/train_models.py</code> (Spark).<br>
-</li>
-<li>Feature pipeline: <code>code/ml/feature_engineering.py</code>.<br>
-</li>
-<li>Plots: <code>code/ml/ml_visualizations.py</code> reading <code>data/csv/milestone3-ml/</code>.<br>
-</li>
-<li>Models saved to <code>code/ml/models/</code> on the cluster (not checked into repo due to size).</li>
+<li><strong>Training scripts:</strong> <code>code/ml/train_models.py</code></li>
+<li><strong>Feature pipeline:</strong> <code>code/ml/feature_engineering.py</code></li>
+<li><strong>Visualizations:</strong> <code>code/ml/ml_visualizations.py</code></li>
+<li><strong>Data outputs:</strong> <code>data/csv/milestone3-ml/</code></li>
 </ul>
+</div>
+</div>
 
 
 </section>

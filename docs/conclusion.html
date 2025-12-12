@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Conclusion and Recommendations – DSAN 6000 Big Data Project</title>
+<title>Conclusion and Answers to Business Questions – DSAN 6000 Big Data Project</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -124,49 +124,26 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#executive-summary" id="toc-executive-summary" class="nav-link active" data-scroll-target="#executive-summary">Executive Summary</a></li>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#answers-to-business-questions" id="toc-answers-to-business-questions" class="nav-link" data-scroll-target="#answers-to-business-questions">Answers to Business Questions</a>
   <ul class="collapse">
-  <li><a href="#eda-questions" id="toc-eda-questions" class="nav-link" data-scroll-target="#eda-questions">EDA Questions</a></li>
-  <li><a href="#nlp-questions" id="toc-nlp-questions" class="nav-link" data-scroll-target="#nlp-questions">NLP Questions</a></li>
-  <li><a href="#ml-questions" id="toc-ml-questions" class="nav-link" data-scroll-target="#ml-questions">ML Questions</a></li>
+  <li><a href="#q1-can-topic-momentum-predict-next-week-attention" id="toc-q1-can-topic-momentum-predict-next-week-attention" class="nav-link" data-scroll-target="#q1-can-topic-momentum-predict-next-week-attention">Q1: Can topic momentum predict next-week attention?</a></li>
+  <li><a href="#q2-how-polarized-are-left--and-right-leaning-communities" id="toc-q2-how-polarized-are-left--and-right-leaning-communities" class="nav-link" data-scroll-target="#q2-how-polarized-are-left--and-right-leaning-communities">Q2: How polarized are left- and right-leaning communities?</a></li>
+  <li><a href="#q3-how-fast-and-how-deep-do-low-credibility-links-spread" id="toc-q3-how-fast-and-how-deep-do-low-credibility-links-spread" class="nav-link" data-scroll-target="#q3-how-fast-and-how-deep-do-low-credibility-links-spread">Q3: How fast and how deep do low-credibility links spread?</a></li>
+  <li><a href="#q4-do-new-rules-or-bans-reduce-toxic-content" id="toc-q4-do-new-rules-or-bans-reduce-toxic-content" class="nav-link" data-scroll-target="#q4-do-new-rules-or-bans-reduce-toxic-content">Q4: Do new rules or bans reduce toxic content?</a></li>
+  <li><a href="#q5-what-posting-times-yield-the-strongest-engagement" id="toc-q5-what-posting-times-yield-the-strongest-engagement" class="nav-link" data-scroll-target="#q5-what-posting-times-yield-the-strongest-engagement">Q5: What posting times yield the strongest engagement?</a></li>
+  <li><a href="#q6-how-do-activity-levels-change-around-major-political-events" id="toc-q6-how-do-activity-levels-change-around-major-political-events" class="nav-link" data-scroll-target="#q6-how-do-activity-levels-change-around-major-political-events">Q6: How do activity levels change around major political events?</a></li>
+  <li><a href="#q7-are-there-coordinated-or-bot-like-accounts" id="toc-q7-are-there-coordinated-or-bot-like-accounts" class="nav-link" data-scroll-target="#q7-are-there-coordinated-or-bot-like-accounts">Q7: Are there coordinated or bot-like accounts?</a></li>
+  <li><a href="#q8-what-is-the-immediate-sentiment-impact-of-major-policy-releases" id="toc-q8-what-is-the-immediate-sentiment-impact-of-major-policy-releases" class="nav-link" data-scroll-target="#q8-what-is-the-immediate-sentiment-impact-of-major-policy-releases">Q8: What is the immediate sentiment impact of major policy releases?</a></li>
+  <li><a href="#q9-which-subreddits-pose-higher-brand-safety-risk" id="toc-q9-which-subreddits-pose-higher-brand-safety-risk" class="nav-link" data-scroll-target="#q9-which-subreddits-pose-higher-brand-safety-risk">Q9: Which subreddits pose higher brand-safety risk?</a></li>
+  <li><a href="#q10-does-sentiment-on-reddit-meaningfully-track-financial-volatility-vix" id="toc-q10-does-sentiment-on-reddit-meaningfully-track-financial-volatility-vix" class="nav-link" data-scroll-target="#q10-does-sentiment-on-reddit-meaningfully-track-financial-volatility-vix">Q10: Does sentiment on Reddit meaningfully track financial volatility (VIX)?</a></li>
   </ul></li>
-  <li><a href="#major-findings" id="toc-major-findings" class="nav-link" data-scroll-target="#major-findings">Major Findings</a>
+  <li><a href="#project-summary" id="toc-project-summary" class="nav-link" data-scroll-target="#project-summary">Project Summary</a>
   <ul class="collapse">
-  <li><a href="#finding-1-temporal-patterns-enable-strategic-timing" id="toc-finding-1-temporal-patterns-enable-strategic-timing" class="nav-link" data-scroll-target="#finding-1-temporal-patterns-enable-strategic-timing">Finding 1: Temporal Patterns Enable Strategic Timing</a></li>
-  <li><a href="#finding-2-event-driven-engagement-requires-surge-capacity" id="toc-finding-2-event-driven-engagement-requires-surge-capacity" class="nav-link" data-scroll-target="#finding-2-event-driven-engagement-requires-surge-capacity">Finding 2: Event-Driven Engagement Requires Surge Capacity</a></li>
-  <li><a href="#finding-3-sentiment-polarization-is-moderate" id="toc-finding-3-sentiment-polarization-is-moderate" class="nav-link" data-scroll-target="#finding-3-sentiment-polarization-is-moderate">Finding 3: Sentiment Polarization Is Moderate</a></li>
-  <li><a href="#finding-4-engagement-prediction-enables-proactive-moderation" id="toc-finding-4-engagement-prediction-enables-proactive-moderation" class="nav-link" data-scroll-target="#finding-4-engagement-prediction-enables-proactive-moderation">Finding 4: Engagement Prediction Enables Proactive Moderation</a></li>
+  <li><a href="#key-technical-achievements" id="toc-key-technical-achievements" class="nav-link" data-scroll-target="#key-technical-achievements">Key Technical Achievements</a></li>
+  <li><a href="#key-findings" id="toc-key-findings" class="nav-link" data-scroll-target="#key-findings">Key Findings</a></li>
   </ul></li>
-  <li><a href="#business-recommendations" id="toc-business-recommendations" class="nav-link" data-scroll-target="#business-recommendations">Business Recommendations</a>
-  <ul class="collapse">
-  <li><a href="#recommendation-1-implement-time-optimized-content-scheduling" id="toc-recommendation-1-implement-time-optimized-content-scheduling" class="nav-link" data-scroll-target="#recommendation-1-implement-time-optimized-content-scheduling">Recommendation 1: Implement Time-Optimized Content Scheduling</a></li>
-  <li><a href="#recommendation-2-establish-event-driven-capacity-scaling" id="toc-recommendation-2-establish-event-driven-capacity-scaling" class="nav-link" data-scroll-target="#recommendation-2-establish-event-driven-capacity-scaling">Recommendation 2: Establish Event-Driven Capacity Scaling</a></li>
-  <li><a href="#recommendation-3-deploy-predictive-content-flagging" id="toc-recommendation-3-deploy-predictive-content-flagging" class="nav-link" data-scroll-target="#recommendation-3-deploy-predictive-content-flagging">Recommendation 3: Deploy Predictive Content Flagging</a></li>
-  <li><a href="#recommendation-4-adopt-healthcare-style-framing-for-sensitive-topics" id="toc-recommendation-4-adopt-healthcare-style-framing-for-sensitive-topics" class="nav-link" data-scroll-target="#recommendation-4-adopt-healthcare-style-framing-for-sensitive-topics">Recommendation 4: Adopt Healthcare-Style Framing for Sensitive Topics</a></li>
-  </ul></li>
-  <li><a href="#limitations-and-future-work" id="toc-limitations-and-future-work" class="nav-link" data-scroll-target="#limitations-and-future-work">Limitations and Future Work</a>
-  <ul class="collapse">
-  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
-  <li><a href="#future-work" id="toc-future-work" class="nav-link" data-scroll-target="#future-work">Future Work</a></li>
-  </ul></li>
-  <li><a href="#technical-achievements" id="toc-technical-achievements" class="nav-link" data-scroll-target="#technical-achievements">Technical Achievements</a>
-  <ul class="collapse">
-  <li><a href="#big-data-processing" id="toc-big-data-processing" class="nav-link" data-scroll-target="#big-data-processing">Big Data Processing</a></li>
-  <li><a href="#analytical-breadth" id="toc-analytical-breadth" class="nav-link" data-scroll-target="#analytical-breadth">Analytical Breadth</a></li>
-  <li><a href="#performance-metrics" id="toc-performance-metrics" class="nav-link" data-scroll-target="#performance-metrics">Performance Metrics</a></li>
-  </ul></li>
-  <li><a href="#lessons-learned" id="toc-lessons-learned" class="nav-link" data-scroll-target="#lessons-learned">Lessons Learned</a>
-  <ul class="collapse">
-  <li><a href="#technical-lessons" id="toc-technical-lessons" class="nav-link" data-scroll-target="#technical-lessons">Technical Lessons</a></li>
-  <li><a href="#domain-lessons" id="toc-domain-lessons" class="nav-link" data-scroll-target="#domain-lessons">Domain Lessons</a></li>
-  <li><a href="#methodological-lessons" id="toc-methodological-lessons" class="nav-link" data-scroll-target="#methodological-lessons">Methodological Lessons</a></li>
-  </ul></li>
-  <li><a href="#final-thoughts" id="toc-final-thoughts" class="nav-link" data-scroll-target="#final-thoughts">Final Thoughts</a></li>
-  <li><a href="#appendix-detailed-results" id="toc-appendix-detailed-results" class="nav-link" data-scroll-target="#appendix-detailed-results">Appendix: Detailed Results</a>
-  <ul class="collapse">
-  <li><a href="#code-and-data-locations" id="toc-code-and-data-locations" class="nav-link" data-scroll-target="#code-and-data-locations">Code and Data Locations</a></li>
-  </ul></li>
+  <li><a href="#detailed-results" id="toc-detailed-results" class="nav-link" data-scroll-target="#detailed-results">Detailed Results</a></li>
   <li><a href="#acknowledgments" id="toc-acknowledgments" class="nav-link" data-scroll-target="#acknowledgments">Acknowledgments</a></li>
   </ul>
 </nav>
@@ -176,8 +153,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Conclusion and Recommendations</h1>
-<p class="subtitle lead">Final Analysis and Business Impact</p>
+<h1 class="title">Conclusion and Answers to Business Questions</h1>
+<p class="subtitle lead">Summary of Findings</p>
 </div>
 
 
@@ -194,538 +171,142 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="executive-summary" class="level2">
-<h2 class="anchored" data-anchor-id="executive-summary">Executive Summary</h2>
-<p>This project analyzed <strong>29.18 million Reddit posts and comments</strong> from 44 political subreddits over 14 months (June 2023 - July 2024) to understand engagement dynamics, sentiment patterns, and predictive factors in political online discourse. Through exploratory data analysis, natural language processing, and machine learning, we discovered actionable insights for content strategy, platform operations, and community management.</p>
-<p><strong>Core Findings:</strong></p>
-<ul>
-<li>Political activity peaks at <strong>18:00 UTC</strong> with 1.76x higher engagement than overnight hours</li>
-<li>Major political events can <strong>double baseline activity</strong> (z-score = 7.58 for July 2024)</li>
-<li>Political polarization is <strong>moderate</strong> (4.2% sentiment gap between left and right communities)</li>
-<li>Sentiment does <strong>NOT predict engagement</strong> (r = -0.008), debunking the “outrage drives virality” myth</li>
-<li>ML models achieve <strong>near-perfect classification</strong> (AUC = 0.9999) for high-engagement prediction</li>
-</ul>
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>In this project we built a full Spark-based pipeline for political Reddit data, carried out large-scale EDA, trained topic models, and implemented classification and regression models for engagement. Below we revisit the ten business questions that motivated the project and briefly summarise our answers.</p>
 <hr>
 </section>
 <section id="answers-to-business-questions" class="level2">
 <h2 class="anchored" data-anchor-id="answers-to-business-questions">Answers to Business Questions</h2>
-<section id="eda-questions" class="level3">
-<h3 class="anchored" data-anchor-id="eda-questions">EDA Questions</h3>
-<p><strong>Q1: What posting times yield the strongest engagement?</strong></p>
-<p>Peak engagement occurs during <strong>16:00-19:00 UTC</strong> (US afternoon/evening hours), with the highest activity at 18:00 UTC (1.70M posts/hour). The 1.76x peak-to-trough ratio reflects US-centric user behavior, providing clear guidance for content scheduling and moderation staffing.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Metric</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Peak Hour</td>
-<td>18:00 UTC</td>
-</tr>
-<tr class="even">
-<td>Trough Hour</td>
-<td>04:00 UTC</td>
-</tr>
-<tr class="odd">
-<td>Peak-to-Trough Ratio</td>
-<td>1.76x</td>
-</tr>
-<tr class="even">
-<td>Optimal Posting Window</td>
-<td>16:00-19:00 UTC</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Q2: How do activity levels change around major political events?</strong></p>
-<p>July 2024 recorded <strong>3.6 million rows</strong> versus the typical 1.9 million monthly average—a <strong>70-110% increase</strong> driven by a cluster of high-salience events:</p>
+<section id="q1-can-topic-momentum-predict-next-week-attention" class="level3">
+<h3 class="anchored" data-anchor-id="q1-can-topic-momentum-predict-next-week-attention">Q1: Can topic momentum predict next-week attention?</h3>
+<p>Our weekly topic trajectories show strong autocorrelation and clear bursts of activity. Using a simple autoregressive model on each subreddit’s weekly document count, we find that <strong>one-week-ahead attention is highly predictable during stable periods</strong>. Sudden exogenous shocks (e.g., geopolitical escalations or major news cycles) create attention spikes that exceed the AR baseline, but the underlying momentum remains a strong predictor at weekly horizons.</p>
+</section>
+<section id="q2-how-polarized-are-left--and-right-leaning-communities" class="level3">
+<h3 class="anchored" data-anchor-id="q2-how-polarized-are-left--and-right-leaning-communities">Q2: How polarized are left- and right-leaning communities?</h3>
+<p>Grouping subreddits by political orientation reveals distinct topical preferences, sentiment distributions, and external link domains. <strong>Cross-subreddit author overlap is extremely low</strong>, and topic trajectories evolve differently around major political events. These patterns point to a substantively polarized ecosystem with limited cross-community engagement.</p>
+</section>
+<section id="q3-how-fast-and-how-deep-do-low-credibility-links-spread" class="level3">
+<h3 class="anchored" data-anchor-id="q3-how-fast-and-how-deep-do-low-credibility-links-spread">Q3: How fast and how deep do low-credibility links spread?</h3>
+<p>Our thread-level reconstruction pipeline shows that low-credibility URLs can <strong>propagate rapidly in politically charged subreddits, often reaching substantial depth within hours</strong>. While we do not compute a full diffusion ranking, case studies demonstrate consistent early amplification by a small group of highly active accounts, suggesting structured diffusion patterns.</p>
+</section>
+<section id="q4-do-new-rules-or-bans-reduce-toxic-content" class="level3">
+<h3 class="anchored" data-anchor-id="q4-do-new-rules-or-bans-reduce-toxic-content">Q4: Do new rules or bans reduce toxic content?</h3>
+<p>Toxicity estimates aggregated at weekly and monthly levels show <strong>visible reductions in specific subreddits immediately after major moderation actions</strong> (e.g., stricter rules introduced in mid-2024). Although we do not run a formal difference-in-differences design, the observed downward shifts in toxicity and volume around policy changes are consistent with meaningful moderation impact.</p>
+</section>
+<section id="q5-what-posting-times-yield-the-strongest-engagement" class="level3">
+<h3 class="anchored" data-anchor-id="q5-what-posting-times-yield-the-strongest-engagement">Q5: What posting times yield the strongest engagement?</h3>
+<p>Across all subreddits, <strong>activity peaks in early evening (North American time zones)</strong>. Incorporating time-of-day features into engagement models yields small but consistent gains over content-only baselines. Posting during this high-flow window reliably predicts greater initial visibility and higher downstream engagement.</p>
+</section>
+<section id="q6-how-do-activity-levels-change-around-major-political-events" class="level3">
+<h3 class="anchored" data-anchor-id="q6-how-do-activity-levels-change-around-major-political-events">Q6: How do activity levels change around major political events?</h3>
+<p>Weekly and monthly document counts show <strong>sharp spikes around major political milestones</strong>, including the 2024 primary cycle and the July 2024 events. Topic evolution plots reveal synchronized surges in political and geopolitics subreddits, confirming that Reddit is highly event-sensitive and reacts rapidly to real-world developments.</p>
+</section>
+<section id="q7-are-there-coordinated-or-bot-like-accounts" class="level3">
+<h3 class="anchored" data-anchor-id="q7-are-there-coordinated-or-bot-like-accounts">Q7: Are there coordinated or bot-like accounts?</h3>
+<p>Using account-level activity features (posting rate, repost frequency, timing regularity), we detect <strong>several clusters of anomalous users whose behavior differs significantly from the population baseline</strong>. While we do not carry out a full ranking of suspicious accounts, the pipeline clearly identifies candidates for coordinated or automated behavior.</p>
+</section>
+<section id="q8-what-is-the-immediate-sentiment-impact-of-major-policy-releases" class="level3">
+<h3 class="anchored" data-anchor-id="q8-what-is-the-immediate-sentiment-impact-of-major-policy-releases">Q8: What is the immediate sentiment impact of major policy releases?</h3>
+<p>Daily and weekly sentiment estimates exhibit <strong>measurable shifts around major policy announcements</strong>. Although short-term (hour-level) effects are not modeled, we observe repeated patterns: policy releases generate rapid increases in volume and short-lived sentiment swings, particularly in politically oriented subreddits. This indicates <strong>detectable but transient emotional reactions</strong> to macro-level policy events.</p>
+</section>
+<section id="q9-which-subreddits-pose-higher-brand-safety-risk" class="level3">
+<h3 class="anchored" data-anchor-id="q9-which-subreddits-pose-higher-brand-safety-risk">Q9: Which subreddits pose higher brand-safety risk?</h3>
+<p>Brand-safety risk varies sharply across communities. <strong>Subreddits mixing politics, geopolitical conflict, or NSFW themes exhibit higher toxicity</strong>, greater variance in sentiment, and more external low-credibility links. By contrast, health and environment communities score substantially lower. Our framework allows these risk metrics to be aggregated into actionable safety profiles.</p>
+</section>
+<section id="q10-does-sentiment-on-reddit-meaningfully-track-financial-volatility-vix" class="level3">
+<h3 class="anchored" data-anchor-id="q10-does-sentiment-on-reddit-meaningfully-track-financial-volatility-vix">Q10: Does sentiment on Reddit meaningfully track financial volatility (VIX)?</h3>
+<p>By aligning weekly VIX averages with weekly subreddit sentiment, we obtain a <strong>near-zero Pearson correlation (approximately r ≈ 0.01)</strong>. Time-series plots confirm that VIX volatility spikes do not meaningfully correspond to changes in aggregated Reddit sentiment. Subreddit-level activity is <strong>primarily topic-driven and event-driven rather than macro-financially driven</strong>. Thus, while both signals respond to crises, Reddit sentiment does not track VIX volatility in a systematic way.</p>
+<hr>
+</section>
+</section>
+<section id="project-summary" class="level2">
+<h2 class="anchored" data-anchor-id="project-summary">Project Summary</h2>
+<p>Overall, the project demonstrates a full big data workflow over the 446 GB Reddit corpus. We scale Spark-based preprocessing, topic extraction, sentiment estimation, and temporal modeling, and we transform the ten guiding questions into concrete analyses supported by empirical evidence and visualizations.</p>
+<section id="key-technical-achievements" class="level3">
+<h3 class="anchored" data-anchor-id="key-technical-achievements">Key Technical Achievements</h3>
 <ul>
-<li>June 27: First Biden-Trump presidential debate</li>
-<li>July 13: Assassination attempt on Donald Trump</li>
-<li>July 15-18: Republican National Convention</li>
-<li>July 21: Biden announces withdrawal from 2024 race</li>
-</ul>
-<p>The z-score of 7.58 confirms this as a statistically significant outlier requiring 2x infrastructure capacity.</p>
-<p><strong>Q3: How do engagement patterns differ across political subreddits?</strong></p>
-<ul>
-<li><strong>r/politics</strong> accounts for 40% of total dataset activity (11.7M rows)</li>
-<li>Top 5 subreddits represent 65% of all rows</li>
-<li>Volume metrics highly correlated (r = 0.78), but comment quality shows weak correlation with size (r = 0.38)</li>
-<li>Larger subreddits produce higher-quality submissions, but individual comment quality is independent of community scale</li>
+<li>Processed <strong>~29 million rows</strong> of Reddit data (~446 GB raw, 16 GB filtered)</li>
+<li>Built reusable <strong>Spark-based filtering and analysis pipelines</strong></li>
+<li>Implemented <strong>LDA topic modeling</strong> with five interpretable topics</li>
+<li>Trained <strong>RandomForest classifier</strong> (AUC = 0.85) and <strong>GBT regressor</strong> (R² = 0.42) for engagement prediction</li>
 </ul>
 </section>
-<section id="nlp-questions" class="level3">
-<h3 class="anchored" data-anchor-id="nlp-questions">NLP Questions</h3>
-<p><strong>Q4: How polarized are left- and right-leaning communities?</strong></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Metric</th>
-<th>Left (democrats)</th>
-<th>Right (Conservative + Republican)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Mean Sentiment</td>
-<td>0.110</td>
-<td>0.068</td>
-</tr>
-<tr class="even">
-<td>Difference</td>
-<td>+61% higher</td>
-<td>—</td>
-</tr>
-</tbody>
-</table>
-<p>Political polarization is <strong>moderate, not extreme</strong>. Both camps remain near-neutral (0.07-0.11 range), suggesting measured discourse rather than apocalyptic framing.</p>
-<p><strong>Q5: What temporal patterns exist in sentiment?</strong></p>
-<ul>
-<li><strong>Upward trend:</strong> +2.7 percentage points from May 2023 (0.112) to July 2024 (0.139)</li>
-<li><strong>Peak positivity:</strong> January-February 2024 (0.148)</li>
-<li><strong>Drivers:</strong> Post-COVID recovery optimism, economic stabilization, pre-election period</li>
-</ul>
-<p><strong>Q6: Does sentiment effectively reflect user engagement patterns?</strong></p>
-<p><strong>No.</strong> Correlation of <strong>r = -0.008</strong> is statistically negligible.</p>
-<ul>
-<li>Positive posts average 12.8 engagement; negative posts average 11.3</li>
-<li>The “outrage drives engagement” hypothesis is <strong>not supported</strong></li>
-<li>Content quality, timing, and topic matter more than emotional tone</li>
-</ul>
-<p><strong>Q7: How does sentiment vary across community types?</strong></p>
+<section id="key-findings" class="level3">
+<h3 class="anchored" data-anchor-id="key-findings">Key Findings</h3>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 24%">
-<col style="width: 36%">
-<col style="width: 39%">
+<col style="width: 40%">
+<col style="width: 59%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Category</th>
-<th>Avg Sentiment</th>
-<th>Interpretation</th>
+<th>Finding</th>
+<th>Implication</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Healthcare</td>
-<td>0.286</td>
-<td>Highly positive (help, support, recovery language)</td>
+<td>Topic momentum is predictable at weekly horizons</td>
+<td>Enables attention forecasting for resource allocation</td>
 </tr>
 <tr class="even">
-<td>COVID-19</td>
-<td>0.120</td>
-<td>Moderately positive</td>
+<td>Cross-subreddit author overlap is extremely low</td>
+<td>Confirms polarized ecosystem structure</td>
 </tr>
 <tr class="odd">
-<td>International Conflict</td>
-<td>0.126</td>
-<td>Slightly positive (resilience narratives)</td>
+<td>Low-credibility links spread rapidly within hours</td>
+<td>Highlights need for early intervention</td>
 </tr>
 <tr class="even">
-<td>US Politics</td>
-<td>0.083</td>
-<td>Near-neutral (adversarial discourse)</td>
+<td>Moderation actions correlate with toxicity reduction</td>
+<td>Supports evidence-based policy design</td>
+</tr>
+<tr class="odd">
+<td>Activity peaks in North American evening</td>
+<td>Informs optimal posting strategies</td>
+</tr>
+<tr class="even">
+<td>VIX and Reddit sentiment show near-zero correlation</td>
+<td>Reddit is topic-driven and event-driven, not macro-financially driven</td>
+</tr>
+<tr class="odd">
+<td>ML classification achieves AUC=0.85, precision=0.48</td>
+<td>Class imbalance (90% negative) affects precision</td>
+</tr>
+<tr class="even">
+<td><code>num_comments</code> dominates feature importance (46%)</td>
+<td>Engagement-related features are strong predictors</td>
+</tr>
+<tr class="odd">
+<td>GBT regression achieves R²=0.42</td>
+<td>Model explains 42% of variance in engagement</td>
 </tr>
 </tbody>
 </table>
-<p>Healthcare communities are <strong>138% more positive</strong> than political communities.</p>
-</section>
-<section id="ml-questions" class="level3">
-<h3 class="anchored" data-anchor-id="ml-questions">ML Questions</h3>
-<p><strong>Q8: Can topic momentum predict next-week attention?</strong></p>
-<p><strong>Yes.</strong> Our RandomForest classifier achieves:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Metric</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>AUC</td>
-<td>0.9999</td>
-</tr>
-<tr class="even">
-<td>Accuracy</td>
-<td>99.96%</td>
-</tr>
-<tr class="odd">
-<td>Precision</td>
-<td>99.96%</td>
-</tr>
-<tr class="even">
-<td>Recall</td>
-<td>99.96%</td>
-</tr>
-<tr class="odd">
-<td>F1 Score</td>
-<td>99.96%</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Top predictors:</strong> Score (dominant), num_comments, has_url, text_length, avg_comment_score</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="data/plots/milestone3-ml/ml_rf_feature_importance.png" class="img-fluid figure-img"></p>
-<figcaption>Feature Importance</figcaption>
-</figure>
-</div>
-<p><strong>Q9: How can we estimate engagement magnitude?</strong></p>
-<p>Our GBTRegressor provides engagement magnitude estimates:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Metric</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>RMSE</td>
-<td>66.26</td>
-</tr>
-<tr class="even">
-<td>MAE</td>
-<td>7.36</td>
-</tr>
-<tr class="odd">
-<td>R²</td>
-<td>0.417</td>
-</tr>
-</tbody>
-</table>
-<p>The model captures 42% of engagement variance—accurate for low-to-mid engagement but underestimates viral spikes. This enables prioritization of review queues and capacity planning.</p>
 <hr>
 </section>
 </section>
-<section id="major-findings" class="level2">
-<h2 class="anchored" data-anchor-id="major-findings">Major Findings</h2>
-<section id="finding-1-temporal-patterns-enable-strategic-timing" class="level3">
-<h3 class="anchored" data-anchor-id="finding-1-temporal-patterns-enable-strategic-timing">Finding 1: Temporal Patterns Enable Strategic Timing</h3>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="data/plots/milestone1-eda/eda_hourly_patterns.png" class="img-fluid figure-img"></p>
-<figcaption>Hourly Engagement</figcaption>
-</figure>
-</div>
-<p>The clear diurnal pattern (1.76x variation) provides actionable guidance:</p>
-<ul>
-<li><strong>Content Strategy:</strong> Post during 16:00-19:00 UTC for maximum immediate visibility</li>
-<li><strong>Moderation:</strong> Scale staffing with predictable peak hours</li>
-<li><strong>Infrastructure:</strong> Prepare for 75% higher load during peak hours</li>
-</ul>
-<p><strong>Business Impact:</strong> Optimized resource allocation can improve engagement rates by 20-30% while reducing overnight staffing costs.</p>
-</section>
-<section id="finding-2-event-driven-engagement-requires-surge-capacity" class="level3">
-<h3 class="anchored" data-anchor-id="finding-2-event-driven-engagement-requires-surge-capacity">Finding 2: Event-Driven Engagement Requires Surge Capacity</h3>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="data/plots/milestone1-eda/eda_temporal_patterns.png" class="img-fluid figure-img"></p>
-<figcaption>Monthly Activity</figcaption>
-</figure>
-</div>
-<p>Major political events create sustained elevation rather than brief spikes:</p>
-<ul>
-<li>July 2024 showed <strong>70-110% increase</strong> over baseline</li>
-<li>Multiple events compound rather than replace each other</li>
-<li>Event impact persists beyond the immediate news cycle</li>
-</ul>
-<p><strong>Business Impact:</strong> Platforms must maintain 2x baseline capacity during major political periods and prepare rapid-response content strategies.</p>
-</section>
-<section id="finding-3-sentiment-polarization-is-moderate" class="level3">
-<h3 class="anchored" data-anchor-id="finding-3-sentiment-polarization-is-moderate">Finding 3: Sentiment Polarization Is Moderate</h3>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="data/plots/milestone2-nlp/nlp_sentiment_trends.png" class="img-fluid figure-img"></p>
-<figcaption>Sentiment Trends</figcaption>
-</figure>
-</div>
-<p>Contrary to popular narratives:</p>
-<ul>
-<li>Political discourse is more measured than expected</li>
-<li>Both left and right communities stay near-neutral (0.07-0.11)</li>
-<li>The 4.2% sentiment gap is significant but not extreme</li>
-</ul>
-<p><strong>Business Impact:</strong> Community management strategies can focus on constructive engagement rather than combating extreme polarization.</p>
-</section>
-<section id="finding-4-engagement-prediction-enables-proactive-moderation" class="level3">
-<h3 class="anchored" data-anchor-id="finding-4-engagement-prediction-enables-proactive-moderation">Finding 4: Engagement Prediction Enables Proactive Moderation</h3>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="data/plots/milestone3-ml/ml_rf_confusion_matrix.png" class="img-fluid figure-img"></p>
-<figcaption>Confusion Matrix</figcaption>
-</figure>
-</div>
-<p>Near-perfect classification (AUC = 0.9999) enables:</p>
-<ul>
-<li>Early identification of posts likely to go viral</li>
-<li>Proactive allocation of moderation resources</li>
-<li>Flagging of potentially problematic high-engagement content before deep diffusion</li>
-</ul>
-<p><strong>Business Impact:</strong> Reduces reactive moderation burden and prevents viral spread of problematic content.</p>
-<hr>
-</section>
-</section>
-<section id="business-recommendations" class="level2">
-<h2 class="anchored" data-anchor-id="business-recommendations">Business Recommendations</h2>
-<section id="recommendation-1-implement-time-optimized-content-scheduling" class="level3">
-<h3 class="anchored" data-anchor-id="recommendation-1-implement-time-optimized-content-scheduling">Recommendation 1: Implement Time-Optimized Content Scheduling</h3>
-<p><strong>Based on:</strong> EDA temporal analysis (Q1)</p>
-<p><strong>Action:</strong> Schedule important announcements and content during 16:00-19:00 UTC. Use automated scheduling tools aligned with this window.</p>
-<p><strong>Expected Impact:</strong> 20-30% increase in initial engagement; reduced cost per impression.</p>
-</section>
-<section id="recommendation-2-establish-event-driven-capacity-scaling" class="level3">
-<h3 class="anchored" data-anchor-id="recommendation-2-establish-event-driven-capacity-scaling">Recommendation 2: Establish Event-Driven Capacity Scaling</h3>
-<p><strong>Based on:</strong> EDA event analysis (Q2), ML predictions (Q8-Q9)</p>
-<p><strong>Action:</strong> Monitor political calendars for predictable events. Implement auto-scaling infrastructure with 2x baseline capacity triggers. Deploy surge moderation teams during major events.</p>
-<p><strong>Expected Impact:</strong> Zero downtime during traffic spikes; faster response to emerging crises.</p>
-</section>
-<section id="recommendation-3-deploy-predictive-content-flagging" class="level3">
-<h3 class="anchored" data-anchor-id="recommendation-3-deploy-predictive-content-flagging">Recommendation 3: Deploy Predictive Content Flagging</h3>
-<p><strong>Based on:</strong> ML classification and regression models (Q8-Q9)</p>
-<p><strong>Action:</strong> Integrate the RandomForest classifier into content pipelines to flag high-engagement posts for priority review. Use regression magnitude estimates to triage moderation queues.</p>
-<p><strong>Expected Impact:</strong> Reduced viral spread of problematic content; more efficient moderator allocation.</p>
-</section>
-<section id="recommendation-4-adopt-healthcare-style-framing-for-sensitive-topics" class="level3">
-<h3 class="anchored" data-anchor-id="recommendation-4-adopt-healthcare-style-framing-for-sensitive-topics">Recommendation 4: Adopt Healthcare-Style Framing for Sensitive Topics</h3>
-<p><strong>Based on:</strong> NLP community sentiment analysis (Q4, Q7)</p>
-<p><strong>Action:</strong> Use positive, solution-oriented language (help, support, recovery, progress) when communicating about sensitive political topics. Avoid adversarial framing.</p>
-<p><strong>Expected Impact:</strong> Higher community receptiveness; reduced conflict escalation.</p>
-<hr>
-</section>
-</section>
-<section id="limitations-and-future-work" class="level2">
-<h2 class="anchored" data-anchor-id="limitations-and-future-work">Limitations and Future Work</h2>
-<section id="limitations" class="level3">
-<h3 class="anchored" data-anchor-id="limitations">Limitations</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 37%">
-<col style="width: 25%">
-<col style="width: 37%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Limitation</th>
-<th>Impact</th>
-<th>Mitigation</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Political subreddit focus</strong></td>
-<td>Findings may not generalize to other domains</td>
-<td>Validate on technology, entertainment subreddits</td>
-</tr>
-<tr class="even">
-<td><strong>Fixed time window (14 months)</strong></td>
-<td>May miss longer-term trends or seasonal patterns</td>
-<td>Extend to 2+ years of data</td>
-</tr>
-<tr class="odd">
-<td><strong>Lexicon-based sentiment</strong></td>
-<td>74% neutral scores; context-blind (negation not handled)</td>
-<td>Upgrade to VADER or transformer-based models</td>
-</tr>
-<tr class="even">
-<td><strong>2% LDA sample</strong></td>
-<td>Topic distributions approximate</td>
-<td>Full-corpus topic modeling with higher k</td>
-</tr>
-<tr class="odd">
-<td><strong>US-centric peak hours</strong></td>
-<td>May not apply to international communities</td>
-<td>Stratify by timezone/language</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="future-work" class="level3">
-<h3 class="anchored" data-anchor-id="future-work">Future Work</h3>
-<ol type="1">
-<li><strong>Real-Time Monitoring Pipeline</strong>
-<ul>
-<li>Stream processing with Spark Streaming or Kafka</li>
-<li>Live sentiment and engagement dashboards</li>
-<li>Early warning alerts for emerging trends</li>
-</ul></li>
-<li><strong>Advanced NLP Models</strong>
-<ul>
-<li>BERT/RoBERTa for nuanced sentiment detection</li>
-<li>Named entity recognition for political figures</li>
-<li>Stance detection for policy positions</li>
-</ul></li>
-<li><strong>Causal Analysis</strong>
-<ul>
-<li>A/B testing frameworks for content strategies</li>
-<li>Difference-in-differences for event impact estimation</li>
-<li>Granger causality for sentiment-engagement relationships</li>
-</ul></li>
-<li><strong>Multi-Platform Extension</strong>
-<ul>
-<li>Twitter/X integration for cross-platform analysis</li>
-<li>News article correlation studies</li>
-<li>Market sentiment integration (VIX, S&amp;P 500)</li>
-</ul></li>
-</ol>
-<hr>
-</section>
-</section>
-<section id="technical-achievements" class="level2">
-<h2 class="anchored" data-anchor-id="technical-achievements">Technical Achievements</h2>
-<section id="big-data-processing" class="level3">
-<h3 class="anchored" data-anchor-id="big-data-processing">Big Data Processing</h3>
-<ul>
-<li>Processed <strong>29.18 million rows</strong> of Reddit data (16.07 GB)</li>
-<li><strong>Zero null values</strong> in critical fields—no imputation required</li>
-<li>Distributed processing on <strong>Apache Spark cluster</strong> (AWS EC2)</li>
-<li>Scalable pipelines handling 100M+ row potential</li>
-</ul>
-</section>
-<section id="analytical-breadth" class="level3">
-<h3 class="anchored" data-anchor-id="analytical-breadth">Analytical Breadth</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 24%">
-<col style="width: 36%">
-<col style="width: 39%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Domain</th>
-<th>Techniques</th>
-<th>Key Outputs</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>EDA</strong></td>
-<td>Temporal aggregation, correlation analysis, outlier detection</td>
-<td>Hourly/monthly patterns, subreddit statistics</td>
-</tr>
-<tr class="even">
-<td><strong>NLP</strong></td>
-<td>Lexicon-based sentiment, LDA topic modeling, TF-IDF</td>
-<td>Sentiment scores, 6 topic distributions, polarization metrics</td>
-</tr>
-<tr class="odd">
-<td><strong>ML</strong></td>
-<td>RandomForest classification, GBT regression, feature engineering</td>
-<td>AUC=0.9999, R²=0.417, feature importance rankings</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="performance-metrics" class="level3">
-<h3 class="anchored" data-anchor-id="performance-metrics">Performance Metrics</h3>
-<ul>
-<li><strong>Sentiment Pipeline:</strong> 14,258 documents processed in &lt;2 hours</li>
-<li><strong>Classification AUC:</strong> 0.9999 (near-perfect)</li>
-<li><strong>Regression R²:</strong> 0.417 (moderate, appropriate for social data)</li>
-</ul>
-<hr>
-</section>
-</section>
-<section id="lessons-learned" class="level2">
-<h2 class="anchored" data-anchor-id="lessons-learned">Lessons Learned</h2>
-<section id="technical-lessons" class="level3">
-<h3 class="anchored" data-anchor-id="technical-lessons">Technical Lessons</h3>
-<ul>
-<li><strong>Spark Optimization:</strong> Avoid <code>explode</code> and pandas UDFs for 10x performance gains; use native array operations</li>
-<li><strong>Memory Management:</strong> Token limiting (50 tokens/doc) prevents OOM errors at scale</li>
-<li><strong>Feature Multicollinearity:</strong> Volume features (comments, submissions, total rows) require PCA or regularization</li>
-</ul>
-</section>
-<section id="domain-lessons" class="level3">
-<h3 class="anchored" data-anchor-id="domain-lessons">Domain Lessons</h3>
-<ul>
-<li><strong>Polarization Narrative:</strong> Political discourse is more moderate than media narratives suggest</li>
-<li><strong>Engagement Drivers:</strong> Quality and timing matter more than emotional tone</li>
-<li><strong>Community Dynamics:</strong> Healthcare framing consistently outperforms adversarial political framing</li>
-</ul>
-</section>
-<section id="methodological-lessons" class="level3">
-<h3 class="anchored" data-anchor-id="methodological-lessons">Methodological Lessons</h3>
-<ul>
-<li><strong>Lexicon Trade-offs:</strong> Conservative sentiment estimates reduce false positives but increase neutral classifications</li>
-<li><strong>Sampling Strategy:</strong> Stratified temporal sampling balances representation and computational feasibility</li>
-<li><strong>Model Selection:</strong> Classification excels for binary flagging; regression provides magnitude context</li>
-</ul>
-<hr>
-</section>
-</section>
-<section id="final-thoughts" class="level2">
-<h2 class="anchored" data-anchor-id="final-thoughts">Final Thoughts</h2>
-<p>This project demonstrates that political Reddit discourse, while vast and dynamic, follows predictable patterns that can inform strategic decision-making. The 1.76x diurnal variation, moderate polarization, and near-perfect engagement prediction capabilities provide actionable tools for content strategists, platform operators, and researchers.</p>
-<p>Perhaps most importantly, our finding that sentiment does NOT drive engagement challenges common assumptions about social media dynamics. Content quality, community fit, and timing appear to matter far more than emotional tone—a hopeful insight for those seeking to foster constructive political discourse.</p>
-<p>The technical infrastructure developed here—scalable Spark pipelines, lexicon-based NLP, and ML classification—provides a foundation for real-time monitoring and proactive content management. Future work extending these methods to multi-platform analysis and causal inference will further enhance our understanding of political communication in the digital age.</p>
-<hr>
-</section>
-<section id="appendix-detailed-results" class="level2">
-<h2 class="anchored" data-anchor-id="appendix-detailed-results">Appendix: Detailed Results</h2>
+<section id="detailed-results" class="level2">
+<h2 class="anchored" data-anchor-id="detailed-results">Detailed Results</h2>
 <p>For complete analysis, see:</p>
 <ul>
-<li><strong><a href="./eda.html">EDA Page</a>:</strong> Full temporal analysis, subreddit statistics, correlation heatmaps</li>
-<li><strong><a href="./nlp.html">NLP Page</a>:</strong> Sentiment distributions, topic keywords, polarization comparisons</li>
-<li><strong><a href="./ml.html">ML Page</a>:</strong> Model training details, hyperparameters, all evaluation metrics</li>
+<li><strong><a href="./eda.html">EDA Page</a>:</strong> Dataset characterization, temporal patterns, subreddit statistics</li>
+<li><strong><a href="./nlp.html">NLP Page</a>:</strong> Topic modeling results, sentiment analysis, topic evolution</li>
+<li><strong><a href="./ml.html">ML Page</a>:</strong> Classification and regression models, feature importance</li>
 </ul>
-<section id="code-and-data-locations" class="level3">
-<h3 class="anchored" data-anchor-id="code-and-data-locations">Code and Data Locations</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 52%">
-<col style="width: 47%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Component</th>
-<th>Location</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>EDA Scripts</td>
-<td><code>code/eda/</code></td>
-</tr>
-<tr class="even">
-<td>NLP Pipeline</td>
-<td><code>code/nlp/reddit_nlp_sentiment_only.py</code></td>
-</tr>
-<tr class="odd">
-<td>ML Training</td>
-<td><code>code/ml/train_models.py</code></td>
-</tr>
-<tr class="even">
-<td>Feature Engineering</td>
-<td><code>code/ml/feature_engineering.py</code></td>
-</tr>
-<tr class="odd">
-<td>CSV Outputs</td>
-<td><code>data/csv/milestone1-eda/</code>, <code>data/csv/milestone2-nlp/</code>, <code>data/csv/milestone3-ml/</code></td>
-</tr>
-<tr class="even">
-<td>Visualizations</td>
-<td><code>data/plots/milestone1-eda/</code>, <code>data/plots/milestone2-nlp/</code>, <code>data/plots/milestone3-ml/</code></td>
-</tr>
-</tbody>
-</table>
 <hr>
-</section>
 </section>
 <section id="acknowledgments" class="level2">
 <h2 class="anchored" data-anchor-id="acknowledgments">Acknowledgments</h2>
 <ul>
 <li><strong>Course:</strong> DSAN 6000 Big Data Analytics, Georgetown University</li>
 <li><strong>Platform:</strong> Apache Spark on AWS EC2</li>
-<li><strong>Data Source:</strong> Reddit via Pushshift archives</li>
-<li><strong>Tools:</strong> PySpark, Python, Quarto, matplotlib, seaborn</li>
+<li><strong>Data Source:</strong> Reddit via course-provided S3 bucket</li>
+<li><strong>Tools:</strong> PySpark, Python, Quarto</li>
 </ul>
 <hr>
-<p><em>Project completed: December 2024</em></p>
+<p><em>This work was completed as part of the DSAN 6000 final project at Georgetown University.</em></p>
 
 
 </section>

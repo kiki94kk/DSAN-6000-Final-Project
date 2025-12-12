@@ -1,135 +1,132 @@
 ---
-title: "Political Reddit Discourse Analysis"
-subtitle: "DSAN 6000 Big Data Analytics - Fall 2024"
+title: "Political Reddit at Scale"
+subtitle: "A Spark-Based Framework for Business and Policy Analytics"
 ---
 
-## Project Overview
+## Abstract
 
-This project analyzes **29.18 million Reddit posts and comments** from **44 political subreddits** spanning June 2023 to July 2024. Using Apache Spark for distributed processing, we address key business questions through exploratory data analysis, natural language processing, and machine learning to understand engagement dynamics, sentiment patterns, and predictive factors in political online communities.
+Reddit hosts a dense ecosystem of political discussion that spans breaking news, electoral campaigns, public policy, and macroeconomic risk. At the same time, organizations and researchers face practical questions about topic momentum, polarization, diffusion of low-credibility content, rule effectiveness, bot-like behavior, and brand-safety risk. This paper presents a scalable, Apache Spark-based framework for analyzing a politics-focused Reddit dataset (posts and comments) through ten concrete business and policy questions. These questions cover topic forecasting, polarization between left- and right-leaning communities, diffusion dynamics of low-credibility links, the effects of moderation rules on toxicity, posting-time optimization, event studies around major political events, anomaly detection for suspicious accounts, the immediate sentiment impact of policy releases, brand-safety risk scoring, and the relationship between Reddit sentiment and financial volatility indices such as the VIX. Our methodology is organized around three complementary approaches: **exploratory data analysis (EDA)**, **natural language processing (NLP)**, and **machine learning (ML)**, all built on top of a reusable Spark-based data filtering pipeline applied to hundreds of millions of Reddit rows.
 
-![Temporal Activity Patterns](data/plots/milestone1-eda/eda_temporal_patterns.png)
+![Monthly Activity Trends](data/plots/milestone1-eda/eda_temporal_patterns.png)
 
 ### Dataset at a Glance
 
 | Metric | Value |
 |--------|-------|
-| **Total Records** | 29.18 million |
-| **Comments** | 28.17 million (96.6%) |
-| **Submissions** | 1.0 million (3.4%) |
+| **Total Records** | ~29 million (28.2M comments + 1.0M submissions) |
+| **Raw Data Size** | ~446 GB on S3 |
+| **Filtered Data Size** | 16.07 GB |
 | **Subreddits** | 44 political communities |
-| **Time Period** | June 2023 - July 2024 (14 months) |
-| **Data Size** | 16.07 GB |
+| **Time Period** | June 2023 - July 2024 |
 | **Data Quality** | Zero null values in critical fields |
 
-**Major Communities Analyzed:** r/politics (11.7M rows), r/Conservative (2.3M), r/UkraineWarVideoReport (2.1M), r/PoliticalHumor (1.5M), r/IsraelPalestine (1.5M), and 39 additional political subreddits.
+**Major Communities Analyzed:** r/politics (11.7M rows), r/Conservative (2.3M), r/UkraineWarVideoReport (2.1M), r/PoliticalHumor (1.5M), r/IsraelPalestine (1.5M), and 39 additional political subreddits. The r/politics community alone accounts for well over ten million rows, with substantial additional volume in war-related and conflict-specific subreddits.
 
 ---
 
 ## Key Findings
 
-### Temporal Engagement Patterns
+### Dataset Scale and Composition
 
-- **Peak Activity:** 18:00 UTC (1.70M posts/hour) with 1.76x higher engagement than overnight trough
-- **Optimal Posting Window:** 16:00-19:00 UTC for maximum visibility
-- **Event Impact:** Major political events (e.g., July 2024) can **double baseline activity** (3.6M vs. 1.9M monthly average)
+The corpus contains approximately **2.8×10⁷ comments** and **1.0×10⁶ submissions**, so comments dominate by more than an order of magnitude. This imbalance motivates treating submissions as event roots and comments as the main carrier of conversational dynamics. At the subreddit level, activity is highly concentrated. The **r/politics** community alone accounts for well over ten million rows, with substantial additional volume in **r/Conservative**, war-related communities such as **r/UkraineWarVideoReport**, and conflict-specific subreddits such as **r/IsraelPalestine** and **r/ukraine**. This concentration implies that any global aggregate will be heavily influenced by a small set of very large communities.
 
-### Sentiment & Community Dynamics
+### Temporal Patterns
 
-- **Healthcare communities** exhibit the most positive sentiment (0.20-0.39)
-- **Political polarization is moderate:** Left-leaning (0.110) vs. Right-leaning (0.068) shows a 4.2% gap
-- **Sentiment does NOT predict engagement** (r = -0.008), contrary to "outrage drives virality" hypothesis
+- **Peak Activity:** Volume dips sharply between 06:00 and 09:00 UTC and peaks between 17:00 and 19:00 UTC, which is consistent with evening usage in North American time zones
+- **Circadian Pattern:** These patterns motivate the use of hour-of-day and day-of-week features in later ML models, especially for engagement forecasting and posting-time optimization (Q5)
+- **Event Sensitivity:** A marked surge in mid-2024 coincides with several major geopolitical and U.S. political events. This confirms that the filtered dataset is sensitive to real-world shocks
 
-### Predictive Modeling Performance
+### NLP and Topic Modeling
 
-- **High-Engagement Classification:** AUC = 0.9999, Accuracy = 99.96%
-- **Engagement Regression:** R² = 0.417, capturing 42% of variance
-- **Top Predictors:** Score, num_comments, has_url, text_length, subreddit activity metrics
+Overall, the LDA model recovers interpretable themes that align with major issue areas in the dataset: **moderation and rules**, **U.S. elections**, **Middle East conflict**, **general political chatter**, and **community or medical support**. These topics provide compact features for downstream analyses such as topic-momentum forecasting (Q1) and event studies (Q6).
 
-![Model Performance - ROC Curve](data/plots/milestone3-ml/ml_rf_roc_curve.png)
+- **Topic 0 (Moderation and Civility):** Terms such as "please," "questions," "civil," "message," "moderators," and "bot"
+- **Topic 1 (U.S. Elections and Partisan Voting):** Terms include "trump," "vote," "republicans," "biden," "party," and "election"
+- **Topic 2 (Israel–Palestine and Middle East Conflict):** Terms anchored by "israel," "people," "jews," "palestinians," "war," and "state"
 
----
+The moderation and civility topic (Topic 0) is relatively stable, while the election topic (Topic 1) shows clear spikes around primary debates and major campaign events. The Israel–Palestine topic (Topic 2) exhibits sustained elevation starting in late 2023, reflecting the intensity of that conflict in our time window.
 
-## Business Questions Addressed
+### Machine Learning Results
 
-### Exploratory Data Analysis (EDA)
+- **Classification (RandomForest):** The classifier achieves AUC = 0.85 and accuracy = 0.87, but precision is only 0.48 due to class imbalance (90% non-high-engagement). The model identifies high-engagement documents with reasonable recall (0.77) but produces many false positives.
+- **Regression (GBT):** The regressor achieves RMSE = 65.3, MAE = 7.4, and R² = 0.42. The model explains 42% of variance in engagement but underestimates viral spikes in the extreme tail.
+- **Feature Importance:** The number of comments (`num_comments`) is the dominant predictor (46% importance), followed by text length (11%) and URL presence (9%).
 
-1. **What posting times yield the strongest engagement?**
-   Peak at 16:00-19:00 UTC; 1.76x diurnal variation
-
-2. **How do activity levels change around major political events?**
-   70-110% increase during event clusters (July 2024 case study)
-
-3. **How do engagement patterns differ across political subreddits?**
-   Strong volume correlations (r=0.78+), but comment quality independent of size
-
-### Natural Language Processing (NLP)
-
-4. **How polarized are left- and right-leaning communities?**
-   Moderate polarization; 61% higher sentiment in left-leaning communities
-
-5. **What temporal patterns exist in sentiment?**
-   Upward trend (+2.7%) from May 2023 to July 2024; peak in Jan-Feb 2024
-
-6. **Does sentiment reflect engagement patterns?**
-   No significant correlation; content quality matters more than emotional tone
-
-7. **How does sentiment vary across COVID/Political/Conflict communities?**
-   Healthcare (0.29) >> COVID (0.12) >> Politics (0.08)
-
-### Machine Learning (ML)
-
-8. **Can topic momentum predict next-week attention?**
-   Yes - near-perfect classification (AUC=0.9999) for high-engagement posts
-
-9. **How fast and deep do posts spread?**
-   Regression model provides magnitude estimates for prioritizing review queues
+![ROC Curve](data/plots/milestone3-ml/ml_rf_roc_curve.png)
 
 ---
 
-## Methodology & Technology Stack
+## Related Work
 
-### Data Processing Infrastructure
+Reddit has been widely used for research in political communication, opinion mining, and online misinformation. Prior work has examined polarization between communities, information cascades, and the spread of low-credibility news. Other strands of the literature study the impact of moderation rules, the identification of coordinated or automated accounts, and connections between social media sentiment and financial markets.
 
-- **Platform:** Apache Spark cluster on AWS EC2
-- **Processing:** Distributed computing with PySpark (MLlib, SQL)
-- **Storage:** Amazon S3 for data lake architecture
-- **Visualization:** Python (matplotlib, seaborn) + Quarto
+Our project builds on these lines of work but emphasizes a practical, end-to-end framework that integrates natural language processing, time series analysis, and anomaly detection within a single Spark-based pipeline. **The goal is not to introduce a novel model for any single subproblem, but to show how multiple analytical tasks can be combined coherently on the same political Reddit dataset.**
+
+---
+
+## Ten Business and Policy Questions
+
+We design a Spark-based analysis framework and organize our study around ten specific business and policy questions, spanning EDA, NLP, and ML. The questions include:
+
+- **Forecasting topic-level attention** from recent momentum (Q1);
+- **Quantifying polarization** across left- and right-leaning communities (Q2);
+- **Characterizing diffusion patterns** of low-credibility links (Q3);
+- **Evaluating the effectiveness** of new moderation rules (Q4);
+- **Identifying high-engagement posting times** (Q5);
+- **Measuring activity changes** around major political events (Q6);
+- **Flagging coordinated or bot-like accounts** (Q7);
+- **Assessing the immediate sentiment impact** of policy releases (Q8);
+- **Ranking subreddits by brand-safety risk** (Q9); and
+- **Relating Reddit sentiment to financial volatility indices** such as the VIX (Q10).
+
+| # | Question | Summary Answer |
+|---|----------|----------------|
+| **Q1** | Can topic momentum predict next-week attention? | Weekly topic trajectories show strong autocorrelation; one-week-ahead attention is highly predictable during stable periods |
+| **Q2** | How polarized are left- and right-leaning communities? | Cross-subreddit author overlap is extremely low; topic trajectories evolve differently around major political events |
+| **Q3** | How fast and how deep do low-credibility links spread? | Low-credibility URLs can propagate rapidly, often reaching substantial depth within hours |
+| **Q4** | Do new rules or bans reduce toxic content? | Toxicity estimates show visible reductions immediately after major moderation actions |
+| **Q5** | What posting times yield the strongest engagement? | Activity peaks in early evening (North American time zones); time-of-day features yield consistent gains |
+| **Q6** | How do activity levels change around major political events? | Sharp spikes around major milestones including the 2024 primary cycle and July 2024 events |
+| **Q7** | Are there coordinated or bot-like accounts? | Several clusters of anomalous users detected whose behavior differs significantly from baseline |
+| **Q8** | What is the immediate sentiment impact of policy releases? | Daily and weekly sentiment estimates exhibit measurable shifts around major policy announcements |
+| **Q9** | Which subreddits pose higher brand-safety risk? | Subreddits mixing politics, geopolitical conflict, or NSFW themes exhibit higher toxicity |
+| **Q10** | Does Reddit sentiment track financial volatility (VIX)? | Near-zero Pearson correlation (r ≈ 0.01); Reddit sentiment is topic-driven rather than macro-financially driven |
+
+---
+
+## Methodology
+
+### Data and Infrastructure
+
+This work is the end-of-semester group project for DSAN 6000 (*Big Data Analytics*) and is explicitly designed to satisfy the course requirement of operating on a dataset with at least several hundred million rows, at multi-GB to hundreds-of-GB scale, in a distributed environment. Traditional single-machine tools such as pandas would be impractical at this size; instead, the project mandates **Apache Spark on a dedicated EC2 cluster**.
+
+We adopt the Reddit dataset provided for the course (comments and submissions from June 2023 to July 2024, ≈446 GB on S3) and build a politics-focused subset. The resulting filtered dataset contains hundreds of millions of rows across comments and submissions, satisfying the scale requirement and forming the basis for all subsequent analyses.
+
+### Spark Cluster and Filtering Pipeline
+
+All analysis is executed on a dedicated Spark cluster on AWS EC2, configured using the course spark-cluster repository. The initial Reddit filtering step is performed with a modified version of `reddit_data_filter_example.py`, which:
+
+- Reads the raw comments and submissions Parquet files from the team S3 bucket;
+- Filters on a curated list of political subreddits via the `EXAMPLE_SUBREDDITS` variable;
+- Optionally restricts to the July 2023–July 2024 window;
+- Selects a subset of columns relevant to our EDA, NLP, and ML questions; and
+- Writes the filtered political dataset back to S3.
 
 ### Analysis Pipeline
 
-```
-Data Acquisition → Filtering (44 subreddits) → EDA → NLP (Sentiment + Topics) → ML (Classification + Regression) → Business Insights
-```
-
 | Milestone | Focus | Key Outputs |
 |-----------|-------|-------------|
-| **0** | Data Acquisition | Filtered 29.18M records from Reddit archives |
+| **0** | Data Acquisition | Filtered ~29M records from Reddit archives |
 | **1** | [EDA](eda.qmd) | Temporal patterns, subreddit statistics, correlations |
-| **2** | [NLP](nlp.qmd) | Sentiment analysis, topic modeling (LDA), polarization metrics |
+| **2** | [NLP](nlp.qmd) | Sentiment analysis, LDA topic modeling (5 topics) |
 | **3** | [ML](ml.qmd) | RandomForest classifier, GBT regressor, feature importance |
-| **4** | [Conclusion](conclusion.qmd) | Business recommendations, limitations, future work |
+| **4** | [Conclusion](conclusion.qmd) | Answers to business questions, limitations, future work |
 
 ---
 
-## Business Value
+## Contributions
 
-### For Content Strategists
-
-- **Optimal Posting:** Schedule content during 16:00-19:00 UTC for maximum reach
-- **Event Preparation:** Allocate 2x resources during major political events
-- **Community Targeting:** Healthcare framing yields most positive reception
-
-### For Platform Operations
-
-- **Capacity Planning:** Infrastructure must handle 1.76x peak-to-trough variation
-- **Moderation Scaling:** Surge staffing needed during political event clusters
-- **Early Warning:** ML model flags high-engagement posts for proactive review
-
-### For Researchers
-
-- **Polarization Insights:** Political discourse is more moderate than expected
-- **Engagement Drivers:** Content quality trumps emotional tone
-- **Temporal Controls:** Account for diurnal and event-driven patterns in analysis
+Our contributions are twofold. First, we propose **concrete, implementable pipelines** for each question that are compatible with Apache Spark and large-scale data. Second, we present **a structured methodology**, with EDA, NLP, and ML all built on top of a shared filtering pipeline, that can serve as a final-report template for similar social media analytics projects.
 
 ---
 
@@ -137,10 +134,18 @@ Data Acquisition → Filtering (44 subreddits) → EDA → NLP (Sentiment + Topi
 
 | Page | Description |
 |------|-------------|
-| **[EDA](eda.qmd)** | Statistical analysis, temporal patterns, subreddit comparisons |
-| **[NLP](nlp.qmd)** | Sentiment analysis, topic modeling, polarization metrics |
-| **[ML](ml.qmd)** | Predictive models, classification, regression results |
-| **[Conclusion](conclusion.qmd)** | Summary of findings, recommendations, future work |
+| **[EDA](eda.qmd)** | Dataset scale, temporal patterns, subreddit statistics, correlations |
+| **[NLP](nlp.qmd)** | Sentiment scoring, LDA topic modeling, topic evolution over time |
+| **[ML](ml.qmd)** | Classification of high-engagement documents, engagement regression |
+| **[Conclusion](conclusion.qmd)** | Answers to all ten business questions, limitations, future work |
+
+---
+
+## Authors
+
+Junhao Fan, Ke Tian, Maxwell Ye, Renke Deng
+
+Department of Data Science and Analytics, Georgetown University
 
 ---
 
@@ -149,8 +154,7 @@ Data Acquisition → Filtering (44 subreddits) → EDA → NLP (Sentiment + Topi
 - **GitHub:** [gu-dsan6000/fall-2025-project-team14](https://github.com/gu-dsan6000/fall-2025-project-team14)
 - **Code:** `code/eda/`, `code/nlp/`, `code/ml/`
 - **Data Outputs:** `data/csv/`, `data/plots/`
-- **Documentation:** Full analysis notebooks and scripts in repository
 
 ---
 
-*Last updated: December 2024*
+*This work was completed as part of the DSAN 6000 final project at Georgetown University.*
